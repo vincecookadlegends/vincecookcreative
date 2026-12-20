@@ -1,5 +1,58 @@
 ---
-import Placeholder from '../layouts/Placeholder.astro';
+import Base from '../layouts/Base.astro';
 ---
 
-<Placeholder title="Ad Legends" note="Why Vince co-founded Ad Legends, what he built, and Ad Legends Academy. Copy in progress." />
+<Base title="Ad Legends" description="Why Vince Cook co-founded Ad Legends, what he built there, and Ad Legends Academy.">
+	<header class="page-head wrap">
+		<p class="label">Ad Legends</p>
+		<h1>Everyone has AI now. Almost no one has the big idea.</h1>
+	</header>
+
+	<div class="prose wrap">
+		<p>
+			For thirty years I watched great ideas die in conference rooms and good brands settle for fine. Then AI
+			showed up and made fine free.
+		</p>
+		<p>
+			So in 2025 I co-founded Ad Legends with Dave Metcalf and Steve Metcalf. It’s an AI ad agency built on
+			the judgment of the people who built this business: Jimmy Smith, Cheryl Berman, Rick Boyko, Chuck
+			Porter and more. Their thinking, their standards, their taste. It writes the brief, finds the big idea
+			and builds the campaign, in minutes instead of months.
+		</p>
+		<p>
+			My job is creative director of the thing itself: what it does, how it looks, how it feels to use, and
+			whether the work it makes is good enough to put a Legend’s name on.
+		</p>
+		<p>
+			What I believe: AI is the best tool this business has ever had, and the worst substitute for an idea.
+		</p>
+		<p><a href="https://adlegends.ai/">See Ad Legends</a></p>
+	</div>
+
+	<section class="section wrap" aria-labelledby="academy">
+		<h2 id="academy">Ad Legends Academy</h2>
+		<div class="prose academy">
+			<p class="big">Answers are cheap now. Knowing which question is worth asking isn’t.</p>
+			<p>
+				Rick Boyko and I built Ad Legends Academy so the next generation can learn from the people who built
+				this business, in their own words. Master classes from Lee Clow, Sir John Hegarty, Chuck Porter,
+				Jimmy Smith, Susan Hoffman and more. Students who finish earn Legend Certified, a credential with The
+				Advertising Club of New York. We’re working with universities on pilots for spring 2027.
+			</p>
+			<p><a href="https://adlegends.ai/academy">See the Academy</a></p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.academy {
+		padding: 0;
+	}
+
+	.big {
+		font-size: clamp(1.5rem, 3vw, 2.25rem);
+		font-weight: 600;
+		letter-spacing: -0.025em;
+		line-height: 1.12;
+	}
+</style>

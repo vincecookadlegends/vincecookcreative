@@ -8,6 +8,9 @@ legacyPath: "/mcdonalds-sundial"
 films:
   - vimeo: "122500436"
   - vimeo: "122500842"
+awards:
+  - "Clio Hall of Fame"
+  - "Several Grand Prix"
 ---
 
 "Can that thing actually work?", when I presented the idea to the head of creative. I naively said, "of course it can". Six months later and a team of many amazing minds collaborated to to create this accurate working Sundial to showcase McDonald's breakfast items throughout different times of the morning. Since then, it globally changed the possibility of what could be done in this medium. I'd like to pay honor to the late Chris Huff, the Nasa engineer whose efforts helped prototype and create something almost impossible.

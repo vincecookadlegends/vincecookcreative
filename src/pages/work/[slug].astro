@@ -4,6 +4,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Film from '../../components/Film.astro';
+import Laurel from '../../components/Laurel.astro';
 import { getWork, stillFor, type Work } from '../../lib/work';
 import { curly } from '../../lib/typeset';
 
@@ -32,6 +33,18 @@ const facts = [data.client, data.project, data.year, data.agency, data.role].fil
 		<header class="head wrap">
 			<p class="label">{facts.join(' · ')}</p>
 			<h1>{curly(data.cant)}</h1>
+			{
+				data.awards.length > 0 && (
+					<ul class="awards" role="list" aria-label="Awards">
+						{data.awards.map((a) => (
+							<li>
+								<Laurel />
+								{a}
+							</li>
+						))}
+					</ul>
+				)
+			}
 		</header>
 
 		{
@@ -52,19 +65,6 @@ const facts = [data.client, data.project, data.year, data.agency, data.role].fil
 					{more.map((f) => (
 						<Film vimeo={f.vimeo} title={f.title} caption={f.caption} />
 					))}
-				</section>
-			)
-		}
-
-		{
-			data.awards.length > 0 && (
-				<section class="awards wrap">
-					<h2 class="label">Awards</h2>
-					<ul>
-						{data.awards.map((a) => (
-							<li>{a}</li>
-						))}
-					</ul>
 				</section>
 			)
 		}
@@ -97,8 +97,11 @@ const facts = [data.client, data.project, data.year, data.agency, data.role].fil
 		max-width: 100rem;
 	}
 
+	.story :global(> *) {
+		max-width: var(--measure);
+	}
+
 	.story {
-		max-width: calc(var(--measure) + 2 * var(--gutter));
 		margin-top: clamp(2.5rem, 6vw, 4.5rem);
 		font-size: 1.05rem;
 	}
@@ -120,13 +123,23 @@ const facts = [data.client, data.project, data.year, data.agency, data.role].fil
 	}
 
 	.awards {
-		margin-top: clamp(3rem, 7vw, 5rem);
-	}
-
-	.awards ul {
-		margin: 0.75rem 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.75rem;
+		margin: 1.5rem 0 0;
 		padding: 0;
 		list-style: none;
+		font-weight: 600;
+	}
+
+	.awards li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+	}
+
+	.awards :global(svg) {
+		font-size: 1.6em;
 	}
 
 	.next {

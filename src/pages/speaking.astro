@@ -1,5 +1,148 @@
 ---
-import Placeholder from '../layouts/Placeholder.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+
+const talks = [
+	{
+		title: 'Everyone has AI. Almost no one has the big idea.',
+		text: 'The tools are now the same for everyone, so the idea is the last unfair advantage. What that means for agencies, brands and anyone who makes things for a living.',
+	},
+	{
+		title: 'Paradise breeds complacency.',
+		text: 'Marketing is being seen; branding is being chosen. Built for destinations and hospitality, ending with a full campaign made live on stage. First given in the Maldives.',
+	},
+	{
+		title: 'Do what you can’t.',
+		text: 'The stories behind the ostrich, the Sundial and UnitedHealthcare, and how to sell an idea everyone in the room says is impossible.',
+	},
+];
+
+const record = [
+	{
+		when: '2026',
+		where: 'MATI Insight, Malé, Maldives',
+		what: 'Keynote and workshop: “Paradise Breeds Complacency: How the Maldives Wins the Battle for Attention.” Two hours with the country’s resort owners, ending with a full Visit Maldives campaign built live on stage.',
+	},
+	{
+		when: '2026',
+		where: 'Tennessee Land Title Association convention, Nashville',
+		what: 'Panel on AI and marketing.',
+	},
+	{ when: '2026', where: 'Fidelity National Financial: THRIVE seminar', what: 'Speaker.' },
+	{ when: '2026', where: 'Fidelity National Financial: Level Up, Nashville', what: 'Speaker.' },
+	{
+		when: '2026',
+		where: 'Virginia Commonwealth University, Storytelling with AI',
+		what: 'Guest lecture: “Your personal AI strategy: learnings from the Legends,” with Rick Boyko and Dave Metcalf.',
+	},
+	{ when: '2026', where: 'Indiana University', what: 'Guest lecture.' },
+	{
+		when: '2025',
+		where: 'IMAGINE AI LIVE ’25, Las Vegas',
+		what: 'Speaker, and honorary co-founder of the conference. Ad Legends’ first public preview.',
+	},
+	{ when: '', where: 'Cannes Lions, Ecuador', what: 'Keynote.' },
+	{ when: '', where: '15 Second Conference, Istanbul', what: 'Keynote.' },
+	{ when: '', where: 'SC Johnson Young Marketers Association', what: 'Keynote.' },
+	{ when: '', where: 'Creighton University', what: 'Marketing and creative keynote.' },
+	{ when: '', where: 'Technology and UV print convention, Las Vegas', what: 'Keynote.' },
+	{
+		when: '',
+		where: 'The Pentagon',
+		what: 'Briefing to members of the Joint Chiefs and four-star generals on U.S. Army marketing.',
+	},
+];
+
+const teaching = [
+	'University of Texas: portfolio reviews, where I studied advertising',
+	'Indiana University',
+	'Virginia Commonwealth University',
+	'University of Alabama',
+	'Loyola University Chicago',
+	'Chicago Portfolio School',
+];
 ---
 
-<Placeholder title="Speaking" note="Talks and keynotes, topics, and teaching. Copy in progress." />
+<Base title="Speaking" description="Vince Cook speaks on big ideas in the age of AI, branding, and selling the impossible. Talks, record and booking.">
+	<header class="page-head wrap">
+		<p class="label">Speaking</p>
+		<h1>I’ve been told “you can’t” more times than I can count.</h1>
+	</header>
+
+	<div class="prose wrap">
+		<p>
+			On stage I show people why it’s the best brief they’ll ever get, and what to do with it now that
+			everyone has the same AI.
+		</p>
+		<p><a href={`mailto:${site.email}?subject=Speaking`}>Book a talk</a></p>
+	</div>
+
+	<section class="section wrap" aria-labelledby="talks">
+		<h2 id="talks">Talks</h2>
+		<ul class="talks" role="list">
+			{
+				talks.map((t) => (
+					<li>
+						<h3>{t.title}</h3>
+						<p>{t.text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="section wrap" aria-labelledby="record">
+		<h2 id="record">On stage</h2>
+		<ol class="entries" role="list">
+			{
+				record.map((r) => (
+					<li>
+						<span class="when">{r.when}</span>
+						<div>
+							<h3>{r.where}</h3>
+							<p>{r.what}</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="section wrap" aria-labelledby="teaching">
+		<h2 id="teaching">Teaching</h2>
+		<ul class="plain" role="list">{teaching.map((t) => <li>{t}</li>)}</ul>
+	</section>
+</Base>
+
+<style>
+	.talks {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: 2rem clamp(1.5rem, 4vw, 3rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.talks h3 {
+		font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+		letter-spacing: -0.025em;
+		line-height: 1.1;
+	}
+
+	.talks p {
+		margin: 0.75rem 0 0;
+		color: var(--quiet);
+	}
+
+	.plain {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.plain li {
+		padding-block: 0.6rem;
+		border-bottom: 1px solid var(--rule);
+	}
+</style>

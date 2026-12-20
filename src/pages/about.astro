@@ -1,5 +1,265 @@
 ---
-import Placeholder from '../layouts/Placeholder.astro';
+import Base from '../layouts/Base.astro';
+import Laurel from '../components/Laurel.astro';
+import { awards, recognition, judging } from '../data/awards';
+import { site } from '../site';
+
+const career = [
+	{
+		when: '2025 to now',
+		where: 'Ad Legends',
+		role: 'Co-founder, co-chief creative officer',
+		text: 'I creative direct the product itself: what it does, how it looks, how it feels to use, and whether the work it makes is good enough to put a Legend’s name on. Built Ad Legends Academy with Rick Boyko, and brought together the company’s Board of Advisors.',
+	},
+	{
+		when: '2021 to 2025',
+		where: 'Independent',
+		role: 'Executive creative lead and brand consultant',
+		text: 'Creative lead for national and international brands, hired directly by clients and as a SWAT team by agencies for the hard briefs. Won pitches against Chiat, 72andSunny, Droga5 and VML. Named honorary co-founder of Imagine AI Live, and spoke at IMAGINE AI LIVE ’25 in Las Vegas.',
+	},
+	{
+		when: '2019 to 2021',
+		where: 'Laughlin Constable',
+		role: 'Executive creative director',
+		text: 'Hired to raise the creative bar across the Chicago and Milwaukee offices. Brought in AstraZeneca, Los Cabos Tourism, Grand Craft boats and Vienna Beef.',
+	},
+	{
+		when: '2017 to 2019',
+		where: 'Energy BBDO',
+		role: 'SVP, global executive creative director',
+		text: 'Global creative lead for SC Johnson’s Ziploc, Windex, Raid, OFF! and Drano across 90 markets, with BBDO teams in Argentina, Brazil, China, India and the Philippines. Creative lead on AT&T projects.',
+	},
+	{
+		when: '2002 to 2017',
+		where: 'Leo Burnett',
+		role: 'SVP, creative director',
+		text: 'Global creative lead on Samsung Mobile: wrote “Do What You Can’t” and led the Galaxy S8 launch, the brand’s first single global launch. Made UnitedHealthcare famous (Gold Lion, integrated, 2016). Creative lead on McDonald’s, Sprint, the U.S. Army, Nintendo and Allstate. Helped win Dog Chow and UnitedHealthcare.',
+	},
+	{
+		when: '1998 to 2002',
+		where: 'Leap Partnership',
+		role: 'Creative partner',
+		text: 'Michelob, Budweiser, Hardee’s, NEC and MSNBC.com. Helped turn a TV shop into a digital one.',
+	},
+	{
+		when: '1995 to 1998',
+		where: 'BBDO Chicago',
+		role: 'Art director to senior art director',
+		text: 'Where I learned and unlearned. Wrigley, Motorola, Ziploc, Smirnoff and the Rock and Roll Hall of Fame.',
+	},
+];
+
+const boards = [
+	'2026 AICP Awards Curator',
+	'Built the Ad Legends Board of Advisors, with Rick Boyko, Lisa Cochrane, Jimmy Smith and others',
+	'Clio executive judge; International ANDY judge, twice',
+	'Briefed the Pentagon, members of the Joint Chiefs and four-star generals on U.S. Army marketing',
+];
 ---
 
-<Placeholder title="About" note="Bio, career timeline, boards and advisory, and the award record. Copy in progress." />
+<Base title="About" description="Vince Cook: creative director, co-founder of Ad Legends, Clio Hall of Famer. Bio, career and the full award record.">
+	<header class="page-head wrap">
+		<p class="label">About</p>
+		<h1>I was told twice that I shouldn’t get into this business.</h1>
+	</header>
+
+	<div class="prose wrap">
+		<p>I’ve been ignoring advice like that ever since.</p>
+		<p>
+			For thirty years I’ve made ideas people said couldn’t be made: an ostrich that learned to fly for
+			Samsung, a billboard that told time for McDonald’s, a health insurer people actually liked. The work
+			has been honored more than 350 times by 20 of the world’s biggest award shows, put me in the Clio Hall
+			of Fame, and landed me on Adweek’s Creative 100 and its list of 22 creative directors reimagining
+			what’s possible in advertising.
+		</p>
+		<p>
+			I studied advertising at the University of Texas, came up at BBDO and Leo Burnett, ran global creative
+			for SC Johnson’s brands at Energy BBDO, and was executive creative director at Laughlin Constable.
+			Today I’m co-founder and co-chief creative officer of <a href="/ad-legends/">Ad Legends</a>, where we
+			pair AI with the judgment of the people who built this business. Everyone has AI now. Almost no one has
+			the big idea.
+		</p>
+		<p>
+			I’m a proud dad, a native Texan, and terrified of heights. I’m working on it. My babysitter was Melinda
+			Gates. Mom and Dad still owe her a few bucks.
+		</p>
+	</div>
+
+	<section class="section wrap" aria-labelledby="career">
+		<h2 id="career">Career</h2>
+		<ol class="entries" role="list">
+			{
+				career.map((c) => (
+					<li>
+						<span class="when">{c.when}</span>
+						<div>
+							<h3>{c.where}</h3>
+							<p class="role">{c.role}</p>
+							<p>{c.text}</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="section wrap" aria-labelledby="boards">
+		<h2 id="boards">Boards and advisory</h2>
+		<div class="prose boards-intro">
+			<p>
+				I’ve spent my career in the rooms where a brand’s future gets decided. I’d like to sit in a few more of
+				them, on the boards and advisory councils of companies that treat creativity as a growth engine, not a
+				line item. <a href={`mailto:${site.email}?subject=Board%20and%20advisory`}>Let’s talk.</a>
+			</p>
+		</div>
+		<ul class="plain" role="list">
+			{boards.map((b) => <li>{b}</li>)}
+		</ul>
+	</section>
+
+	<section class="section wrap" aria-labelledby="awards">
+		<h2 id="awards">The record</h2>
+		<ul class="headline" role="list">
+			{
+				site.credentials.map((c) => (
+					<li>
+						<span class="figure">{c.figure}</span>
+						<span class="what">{c.label}</span>
+					</li>
+				))
+			}
+		</ul>
+
+		<table class="record">
+			<caption class="visually-hidden">Awards by show, across the career</caption>
+			<tbody>
+				{
+					awards.map((a) => (
+						<tr>
+							<th scope="row">
+								<Laurel /> {a.show}
+							</th>
+							<td>{a.result}</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+
+		<div class="more-record">
+			<div>
+				<h3>Recognition</h3>
+				<ul role="list">{recognition.map((r) => <li>{r}</li>)}</ul>
+			</div>
+			<div>
+				<h3>Judging</h3>
+				<ul role="list">{judging.map((j) => <li>{j}</li>)}</ul>
+				<h3>Also</h3>
+				<ul role="list">
+					<li>Mt. Carmel pie-eating champion</li>
+					<li>Eagle Scout</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.boards-intro {
+		padding: 0;
+	}
+
+	.plain {
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.plain li {
+		padding-block: 0.6rem;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.headline {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+		gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+		margin: 0 0 2.5rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.figure {
+		display: block;
+		font-size: clamp(1.6rem, 3vw, 2.5rem);
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.05;
+	}
+
+	.what {
+		display: block;
+		margin-top: 0.35rem;
+		font-size: 0.9rem;
+		color: var(--quiet);
+	}
+
+	.record {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	.record th,
+	.record td {
+		padding: 0.7rem 0;
+		border-bottom: 1px solid var(--rule);
+		text-align: left;
+		vertical-align: baseline;
+	}
+
+	.record th {
+		width: 34%;
+		padding-right: 1.5rem;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.record th :global(svg) {
+		font-size: 1.3em;
+		vertical-align: -0.25em;
+		margin-right: 0.2em;
+	}
+
+	.more-record {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+		gap: 2rem clamp(2rem, 5vw, 4rem);
+		margin-top: 3rem;
+	}
+
+	.more-record h3 {
+		margin: 0 0 0.75rem;
+		font-size: 1.05rem;
+	}
+
+	.more-record h3:not(:first-child) {
+		margin-top: 2rem;
+	}
+
+	.more-record ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.more-record li {
+		padding-block: 0.45rem;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	@media (max-width: 40rem) {
+		.record th {
+			white-space: normal;
+		}
+	}
+</style>

@@ -2,6 +2,7 @@
 cant: "You can't heal health insurance with comedy."
 format: campaign
 order: 3
+year: 2015
 client: "UnitedHealthcare"
 project: "Our Song"
 legacyPath: "/united-healtcare-our-song"
@@ -13,6 +14,8 @@ films:
   - vimeo: "145445565"
   - vimeo: "207563887"
   - vimeo: "207559274"
+awards:
+  - "Cannes Gold Lion, Integrated, 2016"
 ---
 
 Man do people hate health insurance companies. They see them as the enemy—piling costs, denying claims and barriers to care - a giant pain when you're trying to heal. A nice bit of research identified the complexity of the health care system and a wall to building trust. The whole industry was sick. Other brands in the category ignored the complexty, offering vague promises of wellness and scenes of happy people walking on beaches or jumping off of docks. We tried something unheard of in the health category, humor. And we used the most complicated part of the system—over 76,000 government medical codes—to tell funny stories of how people got injured. Then we showed how UnitedHealthcare helped make it simpler, and way more human. It seemed to work pretty well, have a look at the case study for the integrated campaign.

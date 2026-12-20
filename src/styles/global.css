@@ -108,3 +108,89 @@ h3 {
 		animation: none !important;
 	}
 }
+
+/* Text pages: About, Speaking, Ad Legends */
+.page-head {
+	padding-block: clamp(3rem, 10vw, 7rem) clamp(2rem, 5vw, 3.5rem);
+}
+
+.page-head .label {
+	margin: 0 0 1rem;
+}
+
+.page-head h1 {
+	max-width: 18ch;
+	font-size: clamp(2.25rem, 6vw, 5.25rem);
+	letter-spacing: -0.035em;
+	line-height: 1.02;
+	text-wrap: balance;
+}
+
+.prose {
+	font-size: 1.1rem;
+}
+
+.prose > * {
+	max-width: var(--measure);
+}
+
+.prose p {
+	margin: 0 0 1.15rem;
+}
+
+.section {
+	margin-top: clamp(3.5rem, 9vw, 6rem);
+}
+
+.section > h2 {
+	margin-bottom: 1.5rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--rule);
+	font-size: 0.8rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--quiet);
+}
+
+.entries {
+	display: grid;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.entries > li {
+	display: grid;
+	grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+	gap: 0.25rem 2rem;
+	padding-block: 1.25rem;
+	border-bottom: 1px solid var(--rule);
+}
+
+.entries .when {
+	color: var(--quiet);
+	font-variant-numeric: tabular-nums;
+}
+
+.entries h3 {
+	font-size: 1.25rem;
+	letter-spacing: -0.015em;
+}
+
+.entries .role {
+	margin: 0.2rem 0 0;
+	color: var(--quiet);
+}
+
+.entries p:not(.role) {
+	max-width: var(--measure);
+	margin: 0.6rem 0 0;
+}
+
+@media (max-width: 40rem) {
+	.entries > li {
+		grid-template-columns: 1fr;
+	}
+}

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { getWork, runs, stillFor } from '../lib/work';
 import { curly } from '../lib/typeset';
+import Laurel from '../components/Laurel.astro';
 import { site } from '../site';
 
 const work = await getWork();
@@ -14,6 +15,20 @@ const work = await getWork();
 		<p class="lede">
 			I’ve been told you can’t many times in my career. Maybe I’m a poor listener.
 		</p>
+	</section>
+
+	<section class="record wrap" aria-label="Awards">
+		<ul role="list">
+			{
+				site.credentials.map((c) => (
+					<li>
+						<span class="figure">{c.figure}</span>
+						<span class="what">{c.label}</span>
+					</li>
+				))
+			}
+		</ul>
+		<a class="record-link" href="/about/#awards">The full record</a>
 	</section>
 
 	{
@@ -32,8 +47,16 @@ const work = await getWork();
 									<a class="line" href={`/work/${w.id}/`}>
 										<span class="cant">{curly(w.data.cant)}</span>
 										<span class="meta">
-											{w.data.client}
-											{w.data.year && <> · {w.data.year}</>}
+											{w.data.awards[0] && (
+												<span class="honor">
+													<Laurel class="laurel" />
+													{w.data.awards[0]}
+												</span>
+											)}
+											<span>
+												{w.data.client}
+												{w.data.year && <> · {w.data.year}</>}
+											</span>
 										</span>
 										{still && (
 											<Image
@@ -76,8 +99,50 @@ const work = await getWork();
 		letter-spacing: -0.025em;
 	}
 
+	.record {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1.5rem 3rem;
+		padding-block: 1.5rem;
+		border-block: 1px solid var(--ink);
+	}
+
+	.record ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+		gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+		flex: 1 1 40rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.figure {
+		display: block;
+		font-size: clamp(1.6rem, 3vw, 2.5rem);
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.05;
+	}
+
+	.what {
+		display: block;
+		margin-top: 0.35rem;
+		font-size: 0.9rem;
+		line-height: 1.35;
+		color: var(--quiet);
+	}
+
+	.record-link {
+		font-size: 0.9rem;
+		font-weight: 500;
+		white-space: nowrap;
+	}
+
 	.run {
-		margin-top: clamp(2rem, 6vw, 4rem);
+		margin-top: clamp(3rem, 8vw, 5.5rem);
 	}
 
 	.run-label {
@@ -118,8 +183,24 @@ const work = await getWork();
 	}
 
 	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
 		font-size: 0.9rem;
 		color: var(--quiet);
+	}
+
+	.honor {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--ink);
+	}
+
+	.laurel {
+		font-size: 1.6em;
 	}
 
 	/* Pointer screens: the still appears beside the list while a line is hovered or focused. */

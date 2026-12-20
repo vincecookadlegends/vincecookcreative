@@ -86,8 +86,17 @@ compared with big images. The hover stills and one large still for the top piece
 With all 19 lines in, the list is long; that is a reason to cut later, not to change the idea.
 
 Look: typography-led, a lot of white space, black type on an off-white ground, one typeface family
-in two or three sizes. The work's own pictures and films bring the color. No italics. No gold, no
-laurels, no award-logo rows; awards appear as plain text.
+in two or three sizes. The work's own pictures and films bring the color. No italics.
+
+Awards stay front and center (Vince, 2026-12-20: they are his credibility, and people should see
+that these are award-winning projects at a glance, even if they never read the list). They are set
+as type, not as logos or gold:
+- A band of four headline figures right under the opening line (350+ awards from 20 shows; 20
+  Cannes Lions, 7 Gold; Clio Hall of Fame; D&AD Yellow Pencil), linking to the full record.
+- Every line on the list carries its top award, marked with a small one-color laurel.
+- Every case study lists its awards right under the headline.
+- About ends with the full record by show, cleaned up from the old awards page.
+The first award in a case study's `awards` list is the one shown on the home list.
 
 ## Pages
 
@@ -195,8 +204,12 @@ Films:
   each under a new `/work/<slug>/` address, with redirects from every old address plus `/awards`.
 - Home: the Can't List, with hover stills on desktop and small stills on phones.
 - A first-pass case study page (headline, lead film, story, more films, next line).
-- Placeholder pages for About, Speaking and Ad Legends; the "You can't find this page." 404.
-- Copy for those pages is drafted in `docs/copy-draft.md` (kept out of git until Vince approves).
+- About, Speaking and Ad Legends with first-draft copy for Vince to review (written from the old
+  site, his Gmail and his Claude sessions); the "You can't find this page." 404.
+- Awards: headline band, laurel-marked award on each line, awards under each case study headline,
+  and the full record on About (`src/data/awards.ts`).
+- Awards are filled in for six case studies only (Samsung, Sundial, UHC, Academy Awards, Baygon,
+  Windex); the rest were only ever in the old thumbnails' baked-in logos and need Vince's list.
 
 Line wording: where the old grid, the old page and the home manifesto disagreed, the manifesto
 wording won, then the page's. Changed from the old page: Windex is "over a glass cleaner", Fresh
@@ -222,7 +235,8 @@ Stills to replace with real photos: Ziploc and Army (none), Baygon and Windex Gr
 
 1. Final cut and order of case studies (Vince, after review).
 2. Confirm "Campaigns" / "Films" on one page reads right once built.
-3. New copy from Vince: bio (recent ten years), timeline since 2021, Ad Legends page, Academy.
+3. Vince's review of the draft copy on About, Speaking and Ad Legends; a portrait for About.
+   Awards for the other 12 case studies.
 4. Talks: the Maldives keynote (MATI Insight, 2026) is separate from the "Cannes Lions Ecuador"
    keynote; year and title still needed for that one. Open fact checks are listed in
    `docs/copy-draft.md`.
