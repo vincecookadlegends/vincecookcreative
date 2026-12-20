@@ -1,5 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import portrait from '../assets/portrait.jpg';
+import { link } from '../lib/link';
 import Laurel from '../components/Laurel.astro';
 import { awards, recognition, judging } from '../data/awards';
 import { site } from '../site';
@@ -63,7 +66,8 @@ const boards = [
 		<h1>I was told twice that I shouldn’t get into this business.</h1>
 	</header>
 
-	<div class="prose wrap">
+	<div class="bio wrap">
+	<div class="prose">
 		<p>I’ve been ignoring advice like that ever since.</p>
 		<p>
 			For thirty years I’ve made ideas people said couldn’t be made: an ostrich that learned to fly for
@@ -75,7 +79,7 @@ const boards = [
 		<p>
 			I studied advertising at the University of Texas, came up at BBDO and Leo Burnett, ran global creative
 			for SC Johnson’s brands at Energy BBDO, and was executive creative director at Laughlin Constable.
-			Today I’m co-founder and co-chief creative officer of <a href="/ad-legends/">Ad Legends</a>, where we
+			Today I’m co-founder and co-chief creative officer of <a href={link('/ad-legends/')}>Ad Legends</a>, where we
 			pair AI with the judgment of the people who built this business. Everyone has AI now. Almost no one has
 			the big idea.
 		</p>
@@ -83,6 +87,14 @@ const boards = [
 			I’m a proud dad, a native Texan, and terrified of heights. I’m working on it. My babysitter was Melinda
 			Gates. Mom and Dad still owe her a few bucks.
 		</p>
+	</div>
+	<Image
+		class="portrait"
+		src={portrait}
+		alt="Vince Cook, smiling, sitting cross-legged on a white chair"
+		widths={[400, 820]}
+		sizes="(min-width: 60rem) 26rem, 80vw"
+	/>
 	</div>
 
 	<section class="section wrap" aria-labelledby="career">
@@ -165,6 +177,32 @@ const boards = [
 </Base>
 
 <style>
+	.bio {
+		display: grid;
+		grid-template-columns: minmax(0, var(--measure)) minmax(14rem, 26rem);
+		justify-content: space-between;
+		align-items: start;
+		gap: 2rem clamp(2rem, 6vw, 6rem);
+	}
+
+	.portrait {
+		width: 100%;
+		margin-top: -4rem;
+		/* The photo's white backdrop melts into the page's off-white. */
+		mix-blend-mode: multiply;
+	}
+
+	@media (max-width: 60rem) {
+		.bio {
+			grid-template-columns: 1fr;
+		}
+
+		.portrait {
+			max-width: 22rem;
+			margin-top: 0;
+		}
+	}
+
 	.boards-intro {
 		padding: 0;
 	}

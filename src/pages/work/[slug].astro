@@ -7,6 +7,7 @@ import Film from '../../components/Film.astro';
 import Laurel from '../../components/Laurel.astro';
 import { getWork, stillFor, type Work } from '../../lib/work';
 import { curly } from '../../lib/typeset';
+import { link } from '../../lib/link';
 
 export async function getStaticPaths() {
 	const work = await getWork();
@@ -71,7 +72,7 @@ const facts = [data.client, data.project, data.year, data.agency, data.role].fil
 
 		<nav class="next wrap" aria-label="Next case study">
 			<p class="label">Next</p>
-			<a href={`/work/${next.id}/`}>{curly(next.data.cant)}</a>
+			<a href={link(`/work/${next.id}/`)}>{curly(next.data.cant)}</a>
 		</nav>
 	</article>
 </Base>

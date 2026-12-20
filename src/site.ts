@@ -19,8 +19,8 @@ export const site = {
 	],
 	nav: [
 		{ label: 'Work', href: '/' },
-		{ label: 'Speaking', href: '/speaking' },
-		{ label: 'Ad Legends', href: '/ad-legends' },
-		{ label: 'About', href: '/about' },
+		{ label: 'Speaking', href: '/speaking/' },
+		{ label: 'Ad Legends', href: '/ad-legends/' },
+		{ label: 'About', href: '/about/' },
 	],
 };

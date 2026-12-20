@@ -8,6 +8,8 @@ legacyPath: "/off-the-street-club-chicago"
 films:
   - vimeo: "207751016"
   - vimeo: "159839790"
+awards:
+  - "American Advertising Awards"
 ---
 
 There are over 5000 shootings and 500 murders a year that occur in one side of city and the other, barely a few. In the middle The Off the Street Club was a haven In the heart of Chicago's deadliest neighborhood. We set out to bring the two world's together and make one Chicago. For our annual fundraiser we forced donors to confront the other side of Chicago by bringing them face-to-face with something they did care about: imagining it with their own kids. We created a simple plea for our city to come together to give every kid in Chicago a chance to grow up the same way.

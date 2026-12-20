@@ -208,8 +208,16 @@ Films:
   site, his Gmail and his Claude sessions); the "You can't find this page." 404.
 - Awards: headline band, laurel-marked award on each line, awards under each case study headline,
   and the full record on About (`src/data/awards.ts`).
-- Awards are filled in for six case studies only (Samsung, Sundial, UHC, Academy Awards, Baygon,
-  Windex); the rest were only ever in the old thumbnails' baked-in logos and need Vince's list.
+- Awards: six case studies (Samsung, Sundial, UHC, Academy Awards, Baygon, Windex) name the
+  awards their old text gave. Nine more list the shows whose logos were on their old home-page
+  thumbnails (show only: the logos never said Gold or Bronze). Abbott, AT&T, Ziploc and Windex
+  Graffiti had none. Vince decided (2026-12-20) that this is enough; going deeper isn't worth it.
+- Portrait on About: the seated photo from the old site, cropped to the figure.
+- Test site: https://vincecookadlegends.github.io/vincecookcreative/, published by
+  `.github/workflows/test-site.yml` on every push to main and hidden from search engines.
+  Internal links go through `link()` in `src/lib/link.ts` so they work under that sub-folder.
+  Films won't play there until vincecookadlegends.github.io is allowed in each film's Vimeo
+  embed settings.
 
 Line wording: where the old grid, the old page and the home manifesto disagreed, the manifesto
 wording won, then the page's. Changed from the old page: Windex is "over a glass cleaner", Fresh

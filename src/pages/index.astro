@@ -5,6 +5,7 @@ import { getWork, runs, stillFor } from '../lib/work';
 import { curly } from '../lib/typeset';
 import Laurel from '../components/Laurel.astro';
 import { site } from '../site';
+import { link } from '../lib/link';
 
 const work = await getWork();
 ---
@@ -28,7 +29,7 @@ const work = await getWork();
 				))
 			}
 		</ul>
-		<a class="record-link" href="/about/#awards">The full record</a>
+		<a class="record-link" href={link('/about/#awards')}>The full record</a>
 	</section>
 
 	{
@@ -44,7 +45,7 @@ const work = await getWork();
 							const still = stillFor(w.id);
 							return (
 								<li>
-									<a class="line" href={`/work/${w.id}/`}>
+									<a class="line" href={link(`/work/${w.id}/`)}>
 										<span class="cant">{curly(w.data.cant)}</span>
 										<span class="meta">
 											{w.data.awards[0] && (

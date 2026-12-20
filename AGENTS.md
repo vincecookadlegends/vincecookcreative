@@ -10,7 +10,9 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
   outside iCloud. Never move it into Desktop or Documents: iCloud evicts `.git` files.
 - Stack: Astro, static output. Each case study will be one content file laid out by one shared
   template.
-- Hosting: GitHub Pages, like Lake Huyck (`~/Projects/lake-huyck-resort`). Not deployed yet.
+- Hosting: GitHub Pages, like Lake Huyck (`~/Projects/lake-huyck-resort`). A test copy, hidden
+  from search, publishes on every push to main at https://vincecookadlegends.github.io/vincecookcreative/.
+  Build internal links with `link()` from `src/lib/link.ts`, never a bare `/path`.
   The Squarespace site stays live until the new site is ready; then the domain moves over.
 - Films stay on Vimeo and are embedded.
 

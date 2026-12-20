@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../site';
+import { link, sitePath } from '../lib/link';
 
 interface Props {
 	/** Page title; the site name is added after it. Leave out on the home page. */
@@ -10,7 +11,7 @@ interface Props {
 
 const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = sitePath(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>
 	href === '/' ? path === '/' || path.startsWith('/work') : path.startsWith(href);
 const year = new Date().getFullYear();
@@ -24,7 +25,8 @@ const year = new Date().getFullYear();
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+		{import.meta.env.PUBLIC_NOINDEX === 'true' && <meta name="robots" content="noindex, nofollow" />}
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
@@ -33,13 +35,13 @@ const year = new Date().getFullYear();
 	<body>
 		<a class="skip visually-hidden" href="#main">Skip to content</a>
 		<header class="site-header wrap">
-			<a class="name" href="/">{site.name}</a>
+			<a class="name" href={link('/')}>{site.name}</a>
 			<nav aria-label="Main">
 				<ul>
 					{
 						site.nav.map((item) => (
 							<li>
-								<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+								<a href={link(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
 									{item.label}
 								</a>
 							</li>

@@ -4,6 +4,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 // Every old Squarespace address keeps working: each case study's `legacyPath` redirects to its
 // new page. GitHub Pages has no server redirects, so Astro writes a small redirect page for each.
+// A test deploy sets SITE_URL and SITE_BASE (for example a GitHub Pages project address).
+const site = process.env.SITE_URL || 'https://www.vincecookcreative.com';
+const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+const to = (path) => base.replace(/\/$/, '') + path;
+
 const workDir = new URL('./src/content/work/', import.meta.url);
 const legacy = Object.fromEntries(
 	readdirSync(workDir)
@@ -12,16 +17,18 @@ const legacy = Object.fromEntries(
 			const text = readFileSync(new URL(f, workDir), 'utf8');
 			const from = text.match(/^legacyPath:\s*"?([^"\n]+)"?/m)?.[1];
 			const draft = /^draft:\s*true/m.test(text);
-			return from && !draft ? [[from, `/work/${f.replace(/\.md$/, '')}/`]] : [];
+			return from && !draft ? [[from, to(`/work/${f.replace(/\.md$/, '')}/`)]] : [];
 		}),
 );
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://www.vincecookcreative.com',
+	site,
+	base,
+	trailingSlash: 'ignore',
 	redirects: {
 		...legacy,
-		'/awards': '/about/',
-		'/home': '/',
+		'/awards': to('/about/'),
+		'/home': to('/'),
 	},
 });
