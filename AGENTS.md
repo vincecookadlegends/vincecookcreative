@@ -19,9 +19,24 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
 - Home: a manifesto of "you can't" lines (an ostrich, a sundial, a glass cleaner, a salad) over a
   featured-work grid. Bio line links to AdLegends.ai.
 - awards + bio (`/awards`): bio, career timeline, talks, awards by year, portrait.
-- About 20 case studies in two groups, "integrated" and "content + film", each headed
-  "You can't …". Two nav entries go straight to Vimeo.
+- 18 case study pages in two groups, "integrated" and "content + film", each headed
+  "You can't …" (19 tiles on the home grid). Ziploc and Baygon are ordinary pages at mangled
+  slugs (`/https/vimeocom/347349891`, `/https/vimeocom/637609916`), not links out to Vimeo.
 - No contact form, blog or store. Contact is the email and phone in the footer.
+
+## The redesign (agreed 2026-12-20)
+
+The plan is in `docs/redesign-plan.md`: read it before building anything. In short:
+
+- Direction "The Can't List": the home page is a typographic list of the "You can't …" lines,
+  campaigns first, then films; each line links to its case study.
+- Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/about`, `/404`, plus redirects from
+  every old Squarespace URL.
+- Case studies are an Astro content collection with a `format` of `campaign` or `film`; films are
+  Vimeo embeds that load only on play.
+- Contact is an email link only: no form, no public phone number.
+- Keep every case study for now; Vince cuts later. Most copy is about ten years old and needs his
+  update before launch.
 
 ## Working with Vince
 
