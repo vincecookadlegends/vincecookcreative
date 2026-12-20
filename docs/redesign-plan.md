@@ -9,9 +9,10 @@ Items still open are listed at the bottom.
 - Case studies: all of them stay for now (19 on the current home grid). Vince will cut after he
   has been through them. Adding or removing one is one content file.
 - Split: kept, renamed. Vince's real distinction is a full campaign case study versus a single
-  film, so the two groups are "Campaigns" and "Films" instead of "integrated" / "content + film".
-  Both run on the home page, campaigns first, under small headings. No dropdown menus. (Claude's
-  recommendation; Vince was unsure, so change it if it reads wrong once built.)
+  execution, so the two groups are "Campaigns" and "Single pieces" instead of "integrated" /
+  "content + film". ("Films" was the first idea, but the Sundial, Fresh Salads and Army pieces are
+  billboards.) Both run on the home page, campaigns first, under small headings. No dropdown menus.
+  (Claude's recommendation; Vince was unsure, so change it if it reads wrong once built.)
 - Contact: email link only. No form, no public phone number.
 - Audience: all of it. Clients for creative direction, event bookers, press, board recruiters,
   and a record of the career.
@@ -55,8 +56,8 @@ Items still open are listed at the bottom.
    (Squarespace turned a pasted Vimeo link into a page address), `/united-healtcare-our-song` has
    a typo, `/the-woodhouse` is the Art Institute, `/the-country-annex` is Sprint Times Square.
 8. Heavy pages: the Samsung page loads 7 Vimeo players at once.
-9. The Rebel + Abbott page thanks "a large global tech company" as the client. Abbott is a
-   health-care company; check what that line should say.
+9. The Rebel + Abbott page thanked "a large global tech company" as the client. Fixed: it names
+   Abbott.
 
 ## Direction: "The Can't List"
 
@@ -71,7 +72,7 @@ The home page is the list. Each case study is one line set large in type:
 Each line links to its case study. On hover or focus the line shows that piece's still (or a short
 silent loop) behind or beside it; on a phone each line gets a small still under it. The page opens
 with the "I've been told you can't…" paragraph and closes with "Do what you can't." as the sign-off,
-not the headline. Campaigns run first, films second, each under a small heading.
+not the headline. Campaigns run first, single pieces second, each under a small heading.
 
 Why this one:
 - It turns the site's best idea into the navigation itself, instead of captions on thumbnails.
@@ -92,7 +93,7 @@ laurels, no award-logo rows; awards appear as plain text.
 
 | Path | Page |
 | --- | --- |
-| `/` | The Can't List: opening paragraph, campaigns, films, sign-off, footer with email |
+| `/` | The Can't List: opening line, campaigns, single pieces, sign-off, footer with email |
 | `/work/[slug]` | One case study, one shared template, from one content file each |
 | `/speaking` | Talks and keynotes, topics, teaching, and how to book (email) |
 | `/ad-legends` | The Ad Legends story in Vince's words: what he built, his role, Ad Legends Academy |
@@ -138,7 +139,7 @@ media in `src/assets/work/<slug>/`.
 | Field | Type | Use |
 | --- | --- | --- |
 | `cant` | string, required | The "You can't …" line. The one source for the list, the page headline and the page title. |
-| `format` | `campaign` or `film`, required | Which run on the home list, and which page layout |
+| `format` | `campaign` or `piece`, required | Which run on the home list, and which page layout |
 | `client` | string | Brand name, plain text (no logo image) |
 | `project` | string | Project name, e.g. "Sundial" |
 | `year` | number | Year it ran |
@@ -155,20 +156,28 @@ media in `src/assets/work/<slug>/`.
 | `draft` | boolean | Hidden from the list while it is being rewritten or reviewed |
 | body | Markdown | The story in his voice, with films and images placed inline |
 
-Inside the body, two components: `<Film vimeo="…" caption="…" />` and `<Gallery>` for stills with
-captions. Every image has real alt text.
+Films are listed in the frontmatter (`films: [{ vimeo, title, caption }]`), the first one leading
+the page, rather than placed inside the body: plain Markdown stays easy to edit. Galleries of stills
+come later. Every image has real alt text.
+
+Stills: `src/assets/work/<slug>/still.jpg`. `npm run stills` fills any gap with a frame from the
+piece's first Vimeo film; a real photo dropped in by hand always wins.
 
 Layouts:
 - `campaign`: line as headline, hero film, client / year / agency / role, the story, results as
   large figures, more films and stills, awards, then "Next: You can't …".
-- `film`: line as headline, the film large, client / year / agency / role, a short note, awards,
-  "Next: You can't …". No results block required.
+- `piece`: line as headline, the film or photo large, client / year / agency / role, a short note,
+  awards, "Next: You can't …". No results block required.
 
 Films:
 - Stay on Vimeo (Vince's account). Each film shows as a poster with a play button; the Vimeo
   player loads only when someone presses play (`player.vimeo.com/video/<id>?dnt=1`). Pages stay
   light and no Vimeo tracking runs until a film is played.
-- Poster: a still Vince picks if there is one; otherwise the Vimeo thumbnail fetched at build time.
+- Poster: the case study's still for the lead film; otherwise the Vimeo thumbnail, read at build
+  time from Vimeo's oEmbed API.
+- Most of the films are set in Vimeo to embed only on vincecookcreative.com. They will not play on
+  localhost or on a GitHub Pages test address until that address is added to each film's allowed
+  domains in Vimeo (or the domain moves). Posters and stills still work.
 - No autoplaying films with sound. Short silent loops for the home list only if he has them.
 
 ## Other content collections
@@ -178,6 +187,26 @@ Films:
 - `timeline`: company, title, years, a short paragraph. Feeds `/about`.
 - Awards: one data file (`src/data/awards.ts` or YAML), show / level / count / year, so the
   headline numbers on About are counted, not typed.
+
+## Built so far (2026-12-20)
+
+- Site shell: Instrument Sans (upright only), off-white ground, header nav, footer with email.
+- Content collection with all 18 live case studies imported from Squarespace (text and film ids),
+  each under a new `/work/<slug>/` address, with redirects from every old address plus `/awards`.
+- Home: the Can't List, with hover stills on desktop and small stills on phones.
+- A first-pass case study page (headline, lead film, story, more films, next line).
+- Placeholder pages for About, Speaking and Ad Legends; the "You can't find this page." 404.
+- Copy for those pages is drafted in `docs/copy-draft.md` (kept out of git until Vince approves).
+
+Line wording: where the old grid, the old page and the home manifesto disagreed, the manifesto
+wording won, then the page's. Changed from the old page: Windex is "over a glass cleaner", Fresh
+Salads is "grow a salad on an ad". The Abbott story now names Abbott as the client.
+
+Not imported: the Sprint helicopter tile ("You can't broadcast a live call under a helicopter")
+links to an empty page on the old site, so it is a draft with no film yet; a hidden
+`/allstate-fatherhood` page is also empty.
+
+Stills to replace with real photos: Ziploc and Army (none), Baygon and Windex Graffiti (title cards).
 
 ## Build order
 
@@ -194,8 +223,10 @@ Films:
 1. Final cut and order of case studies (Vince, after review).
 2. Confirm "Campaigns" / "Films" on one page reads right once built.
 3. New copy from Vince: bio (recent ten years), timeline since 2021, Ad Legends page, Academy.
-4. Talks: is the "Cannes Lions Ecuador" keynote the same event as the Maldives one, or a separate
-   talk? Dates and titles for each.
+4. Talks: the Maldives keynote (MATI Insight, 2026) is separate from the "Cannes Lions Ecuador"
+   keynote; year and title still needed for that one. Open fact checks are listed in
+   `docs/copy-draft.md`.
 5. Any recent work (2019 onward) that should become new case studies.
 6. Finding the clean stills and source photos on the laptop.
-7. What the Rebel + Abbott "large global tech company" line should say.
+7. The Sprint helicopter piece: Vimeo id and a few lines, or drop it.
+8. Confirm the public email address in `src/site.ts`.

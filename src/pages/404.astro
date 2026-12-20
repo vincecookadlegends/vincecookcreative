@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found">
+	<section class="wrap missing">
+		<h1>You can’t find this page.</h1>
+		<p>Maybe it moved when the site did. <a href="/">Here is everything that can be found.</a></p>
+	</section>
+</Base>
+
+<style>
+	.missing {
+		padding-block: clamp(3rem, 12vw, 10rem);
+	}
+
+	h1 {
+		max-width: 16ch;
+		font-size: clamp(2.5rem, 7vw, 6rem);
+		letter-spacing: -0.035em;
+		line-height: 1.02;
+	}
+
+	p {
+		margin-top: 1.5rem;
+		font-size: 1.1rem;
+	}
+</style>

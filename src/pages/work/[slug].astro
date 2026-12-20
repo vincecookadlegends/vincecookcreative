@@ -1,0 +1,155 @@
+---
+// One case study. A first pass: headline, lead film, the story, the other films, and the next line.
+// The full campaign / single-piece layouts in docs/redesign-plan.md come next.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Film from '../../components/Film.astro';
+import { getWork, stillFor, type Work } from '../../lib/work';
+import { curly } from '../../lib/typeset';
+
+export async function getStaticPaths() {
+	const work = await getWork();
+	return work.map((entry, i) => ({
+		params: { slug: entry.id },
+		props: { entry, next: work[(i + 1) % work.length] },
+	}));
+}
+
+interface Props {
+	entry: Work;
+	next: Work;
+}
+
+const { entry, next } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const [lead, ...more] = data.films;
+const facts = [data.client, data.project, data.year, data.agency, data.role].filter(Boolean);
+---
+
+<Base title={`${data.client}: ${data.project}`} description={data.summary ?? curly(data.cant)}>
+	<article>
+		<header class="head wrap">
+			<p class="label">{facts.join(' · ')}</p>
+			<h1>{curly(data.cant)}</h1>
+		</header>
+
+		{
+			lead && (
+				<div class="lead wrap">
+					<Film vimeo={lead.vimeo} title={lead.title} caption={lead.caption} poster={stillFor(entry.id)} />
+				</div>
+			)
+		}
+
+		<div class="story wrap">
+			<Content />
+		</div>
+
+		{
+			more.length > 0 && (
+				<section class="more wrap" aria-label="More films">
+					{more.map((f) => (
+						<Film vimeo={f.vimeo} title={f.title} caption={f.caption} />
+					))}
+				</section>
+			)
+		}
+
+		{
+			data.awards.length > 0 && (
+				<section class="awards wrap">
+					<h2 class="label">Awards</h2>
+					<ul>
+						{data.awards.map((a) => (
+							<li>{a}</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		<nav class="next wrap" aria-label="Next case study">
+			<p class="label">Next</p>
+			<a href={`/work/${next.id}/`}>{curly(next.data.cant)}</a>
+		</nav>
+	</article>
+</Base>
+
+<style>
+	.head {
+		padding-block: clamp(2.5rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem);
+	}
+
+	.head .label {
+		margin: 0 0 1rem;
+	}
+
+	h1 {
+		max-width: 20ch;
+		font-size: clamp(2.25rem, 6vw, 5.5rem);
+		letter-spacing: -0.035em;
+		line-height: 1.02;
+		text-wrap: balance;
+	}
+
+	.lead {
+		max-width: 100rem;
+	}
+
+	.story {
+		max-width: calc(var(--measure) + 2 * var(--gutter));
+		margin-top: clamp(2.5rem, 6vw, 4.5rem);
+		font-size: 1.05rem;
+	}
+
+	.story :global(h2) {
+		margin: 2.5rem 0 0.75rem;
+		font-size: 1.35rem;
+	}
+
+	.story :global(p) {
+		margin: 0 0 1.1rem;
+	}
+
+	.more {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+		gap: clamp(1.5rem, 3vw, 2.5rem);
+		margin-top: clamp(3rem, 7vw, 5rem);
+	}
+
+	.awards {
+		margin-top: clamp(3rem, 7vw, 5rem);
+	}
+
+	.awards ul {
+		margin: 0.75rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.next {
+		margin-top: clamp(4rem, 10vw, 7rem);
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	.next .label {
+		margin: 0 0 0.5rem;
+	}
+
+	.next a {
+		display: inline-block;
+		max-width: 24ch;
+		font-size: clamp(1.6rem, 3.6vw, 3.25rem);
+		font-weight: 600;
+		line-height: 1.06;
+		letter-spacing: -0.03em;
+		text-decoration: none;
+	}
+
+	.next a:hover {
+		color: var(--quiet);
+	}
+</style>

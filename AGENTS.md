@@ -29,10 +29,10 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
 The plan is in `docs/redesign-plan.md`: read it before building anything. In short:
 
 - Direction "The Can't List": the home page is a typographic list of the "You can't …" lines,
-  campaigns first, then films; each line links to its case study.
+  campaigns first, then single pieces; each line links to its case study.
 - Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/about`, `/404`, plus redirects from
   every old Squarespace URL.
-- Case studies are an Astro content collection with a `format` of `campaign` or `film`; films are
+- Case studies are an Astro content collection with a `format` of `campaign` or `piece`; films are
   Vimeo embeds that load only on play.
 - Contact is an email link only: no form, no public phone number.
 - Keep every case study for now; Vince cuts later. Most copy is about ten years old and needs his
@@ -48,6 +48,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 ## Commands
 
 - `npm run dev`: dev server. `npm run build`: static build into `dist/`.
+- `npm run stills`: fill missing case study stills with a frame from each piece's first Vimeo film.
 
 ## Astro notes
 

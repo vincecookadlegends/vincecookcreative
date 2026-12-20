@@ -1,16 +1,192 @@
 ---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { getWork, runs, stillFor } from '../lib/work';
+import { curly } from '../lib/typeset';
+import { site } from '../site';
+
+const work = await getWork();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Vince Cook</title>
-	</head>
-	<body>
-		<h1>vince cook</h1>
-	</body>
-</html>
+<Base>
+	<section class="intro wrap">
+		<p class="label">{site.role}</p>
+		<p class="lede">
+			I’ve been told you can’t many times in my career. Maybe I’m a poor listener.
+		</p>
+	</section>
+
+	{
+		runs.map((run) => {
+			const items = work.filter((w) => w.data.format === run.format);
+			return (
+				<section class="run wrap" aria-labelledby={`run-${run.format}`}>
+					<h2 class="label run-label" id={`run-${run.format}`}>
+						{run.label} <span class="count">{items.length}</span>
+					</h2>
+					<ol class="cant-list" role="list">
+						{items.map((w) => {
+							const still = stillFor(w.id);
+							return (
+								<li>
+									<a class="line" href={`/work/${w.id}/`}>
+										<span class="cant">{curly(w.data.cant)}</span>
+										<span class="meta">
+											{w.data.client}
+											{w.data.year && <> · {w.data.year}</>}
+										</span>
+										{still && (
+											<Image
+												class="still"
+												src={still}
+												alt=""
+												widths={[320, 720, 1120]}
+												sizes="(hover: hover) and (min-width: 64rem) 36vw, 7rem"
+												loading="lazy"
+											/>
+										)}
+									</a>
+								</li>
+							);
+						})}
+					</ol>
+				</section>
+			);
+		})
+	}
+
+	<p class="sign-off wrap">Do what you can’t.</p>
+</Base>
+
+<style>
+	.intro {
+		padding-block: clamp(3rem, 10vw, 8rem) clamp(2.5rem, 7vw, 5rem);
+	}
+
+	.intro .label {
+		margin: 0 0 1rem;
+	}
+
+	.lede {
+		margin: 0;
+		max-width: 22ch;
+		font-size: clamp(1.75rem, 4.2vw, 3.6rem);
+		font-weight: 500;
+		line-height: 1.12;
+		letter-spacing: -0.025em;
+	}
+
+	.run {
+		margin-top: clamp(2rem, 6vw, 4rem);
+	}
+
+	.run-label {
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.count {
+		margin-left: 0.4em;
+		color: var(--rule);
+	}
+
+	.cant-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.cant-list li {
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.line {
+		display: grid;
+		gap: 0.35rem;
+		padding-block: clamp(0.9rem, 2vw, 1.4rem);
+		text-decoration: none;
+	}
+
+	.cant {
+		max-width: 24ch;
+		font-size: clamp(1.6rem, 3.6vw, 3.25rem);
+		font-weight: 600;
+		line-height: 1.06;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+		transition: color 0.2s ease;
+	}
+
+	.meta {
+		font-size: 0.9rem;
+		color: var(--quiet);
+	}
+
+	/* Pointer screens: the still appears beside the list while a line is hovered or focused. */
+	@media (hover: hover) and (min-width: 64rem) {
+		.line {
+			padding-right: 40vw;
+		}
+
+		.cant {
+			max-width: 26ch;
+		}
+
+		.cant-list:hover .line:not(:hover) .cant {
+			color: var(--quiet);
+		}
+
+		.still {
+			position: fixed;
+			right: var(--gutter);
+			top: 50%;
+			width: 34vw;
+			aspect-ratio: 16 / 9;
+			object-fit: cover;
+			transform: translateY(-50%);
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.25s ease;
+		}
+
+		.line:hover .still,
+		.line:focus-visible .still {
+			opacity: 1;
+		}
+	}
+
+	/* Touch and narrow screens: a small still sits beside the client name. */
+	@media not ((hover: hover) and (min-width: 64rem)) {
+		.line {
+			grid-template-columns: 7rem minmax(0, 1fr);
+			grid-template-areas:
+				'cant cant'
+				'still meta';
+			align-items: center;
+			column-gap: 0.9rem;
+		}
+
+		.cant {
+			grid-area: cant;
+		}
+
+		.meta {
+			grid-area: meta;
+		}
+
+		.still {
+			grid-area: still;
+			width: 7rem;
+			aspect-ratio: 16 / 9;
+			object-fit: cover;
+		}
+	}
+
+	.sign-off {
+		margin-block: clamp(4rem, 12vw, 9rem) 0;
+		font-size: clamp(2.25rem, 7vw, 6rem);
+		font-weight: 600;
+		letter-spacing: -0.035em;
+		line-height: 1;
+	}
+</style>
