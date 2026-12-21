@@ -1,16 +1,21 @@
 ---
-// One case study. A first pass: headline, lead film, the story, the other films, and the next line.
-// The full campaign / single-piece layouts in docs/redesign-plan.md come next.
+// One case study, told as a story you scroll through:
+//   the opener (the client's name, huge, with a photo cutting across it, and the can't),
+//   the turn (the can't answered in gold, the opening paragraph and the results),
+//   the story's blocks, or, for a case without a story yet, its films and its Markdown text,
+//   and the next case, waiting at the bottom.
+// The blocks and their layouts are described in src/content.config.ts.
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Film from '../../components/Film.astro';
 import Laurel from '../../components/Laurel.astro';
-import { getWork, stillFor, brandOf, type Work } from '../../lib/work';
-import { curly } from '../../lib/typeset';
+import { getWall, stillFor, brandOf, type Work } from '../../lib/work';
+import { curly, inline } from '../../lib/typeset';
 import { link } from '../../lib/link';
 
 export async function getStaticPaths() {
-	const work = await getWork();
+	const work = await getWall();
 	return work.map((entry, i) => ({
 		params: { slug: entry.id },
 		props: { entry, next: work[(i + 1) % work.length] },
@@ -25,115 +30,498 @@ interface Props {
 const { entry, next } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
-const [lead, ...more] = data.films;
-const facts = [data.client, data.project, data.year, data.agency, data.role].filter(Boolean);
+const story = data.story;
+const hasStory = story.length > 0;
+
+// The client's name, set to fill the width: long names with spaces break onto two lines.
+const brand = curly(brandOf(entry)).toUpperCase();
+const words = brand.split(' ');
+let lines = [brand];
+if (brand.length > 10 && words.length > 1) {
+	let best = Infinity;
+	for (let i = 1; i < words.length; i++) {
+		const pair = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+		const longest = Math.max(...pair.map((l) => l.length));
+		if (longest < best) [best, lines] = [longest, pair];
+	}
+}
+// A first guess at the size, in vw; a script on the page makes it fit exactly.
+const fs = Math.min(31.5, 184 / Math.max(...lines.map((l) => l.length)));
+// How far the photo rides up over the name: less when one long name is set small, so it stays readable.
+const ov = lines.length === 1 && fs < 18 ? 0.3 : 0.5;
+
+const hero = data.hero?.src ?? stillFor(entry.id);
+const heroPosition = data.hero?.position ?? '50% 25%';
+const facts = [data.client, data.project, data.year].filter(Boolean);
+
+// Number the chapters: a block with a title starts one.
+let n = 0;
+const blocks = story.map((b) => {
+	const num = String(b.title ? ++n : n).padStart(2, '0');
+	return { ...b, n: b.title ? num : '', ch: n ? num : '' };
+});
+const chapters = blocks.filter((b) => b.n);
+
+// Films a story doesn't play itself go in a band of their own.
+const played = new Set(story.filter((b) => b.layout === 'film').map((b) => b.vimeo ?? data.films[0]?.vimeo));
+const films = hasStory ? data.films.filter((f) => !played.has(f.vimeo)) : data.films;
+const filmFor = (vimeo?: string) => data.films.find((f) => f.vimeo === vimeo) ?? data.films[0];
+
+const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 ---
 
 <Base title={`${data.client}: ${data.project}`} description={data.summary ?? curly(data.cant)}>
+	<nav class="bar" aria-label="Chapters">
+		<span class="brand-caps who">{curly(brandOf(entry))}</span>
+		{
+			chapters.map((c) => (
+				<a href={`#c${c.n}`}>
+					<span class="cn">{c.n}</span> <span class="ct">{c.short ?? c.title}</span>
+				</a>
+			))
+		}
+		<span class="line" aria-hidden="true"></span>
+	</nav>
+
 	<article>
-		<header class="head wrap">
-			<p class="brand-caps brand">{curly(brandOf(entry))}</p>
-			<p class="label">{facts.join(' · ')}</p>
-			<h1>{curly(data.cant)}</h1>
-			{
-				data.awards.length > 0 && (
-					<ul class="awards" role="list" aria-label="Awards">
-						{data.awards.map((a) => (
-							<li>
-								<Laurel />
-								{a}
-							</li>
-						))}
-					</ul>
-				)
-			}
+		<header class="open" style={`--fs: ${fs.toFixed(2)}; --ov: ${ov}`}>
+			<p class="word brand-caps" aria-hidden="true">
+				{lines.map((l) => <span>{l}</span>)}
+			</p>
+			<div class="open-row">
+				{
+					hero && (
+						<figure class="hero">
+							<Image
+								src={hero}
+								alt={data.hero?.alt ?? ''}
+								widths={[480, 800, 1200]}
+								sizes="(min-width: 52rem) 32vw, 100vw"
+								loading="eager"
+								fetchpriority="high"
+								style={`object-position: ${heroPosition}`}
+							/>
+						</figure>
+					)
+				}
+				<div class="open-copy">
+					<p class="eyebrow">{facts.join(' · ')}</p>
+					<h1>{curly(data.cant)}</h1>
+					{
+						data.awards.length > 0 && (
+							<ul class="awards" role="list" aria-label="Awards">
+								{data.awards.map((a) => (
+									<li>
+										<Laurel />
+										{a}
+									</li>
+								))}
+							</ul>
+						)
+					}
+				</div>
+			</div>
 		</header>
 
 		{
-			lead && (
-				<div class="lead wrap">
-					<Film vimeo={lead.vimeo} title={lead.title} caption={lead.caption} poster={stillFor(entry.id)} />
-				</div>
-			)
-		}
-
-		<div class="story wrap">
-			<Content />
-		</div>
-
-		{
-			more.length > 0 && (
-				<section class="more wrap" aria-label="More films">
-					{more.map((f) => (
-						<Film vimeo={f.vimeo} title={f.title} caption={f.caption} />
-					))}
+			(data.turn || data.lede || data.results.length > 0) && (
+				<section class="turn">
+					{data.turn && <p class="yup brand-caps foil slam">{curly(data.turn)}</p>}
+					{data.lede && <p class="lede rise" set:html={inline(data.lede)} />}
+					{data.results.length > 0 && (
+						<ul class="stats rise" role="list">
+							{data.results.map((r) => (
+								<li>
+									<span class="sn brand-caps">{r.figure}</span>
+									<span class="st">{curly(r.label)}</span>
+								</li>
+							))}
+						</ul>
+					)}
 				</section>
 			)
 		}
 
-		<nav class="next wrap" aria-label="Next case study">
-			<p class="label">Next</p>
-			<a href={link(`/work/${next.id}/`)}>{curly(next.data.cant)}</a>
-		</nav>
+		{
+			!hasStory && (
+				<section class="read">
+					<div class="copy">
+						<Content />
+					</div>
+				</section>
+			)
+		}
+
+		{
+			blocks.map((b) => {
+				const id = b.n ? `c${b.n}` : undefined;
+				const ch = b.ch || undefined;
+				const head = b.title && (
+					<div class="chead rise">
+						<span class="num brand-caps">{b.n}</span>
+						<h2>{curly(b.title)}</h2>
+					</div>
+				);
+				const text = b.text.map((t) => <p class="rise" set:html={inline(t)} />);
+				const [p1, p2, p3] = b.pictures;
+				const pic = (p: typeof p1, sizes: string, cls = '') =>
+					p && (
+						<figure class={cls}>
+							<Image
+								src={p.src}
+								alt={p.alt}
+								widths={[480, 800, 1200, 1800]}
+								sizes={sizes}
+								style={p.position && `object-position: ${p.position}`}
+							/>
+						</figure>
+					);
+
+				if (b.layout === 'film') {
+					const film = filmFor(b.vimeo);
+					return (
+						<section class="blk dark" id={id} data-ch={ch}>
+							{head}
+							{film && (
+								<div class="film-wide reveal">
+									<Film
+										vimeo={film.vimeo}
+										title={film.title}
+										posters={b.pictures}
+										poster={b.pictures.length ? undefined : stillFor(entry.id)}
+										shape="16 / 9"
+									/>
+								</div>
+							)}
+							{(b.label || text.length > 0) && (
+								<div class="film-note">
+									<p class="tag rise">{b.label ?? 'Film'}</p>
+									<div class="film-text">{text}</div>
+								</div>
+							)}
+						</section>
+					);
+				}
+				if (b.layout === 'flow') {
+					return (
+						<section class:list={['blk', 'flow', { cont: !b.n }]} id={id} data-ch={ch}>
+							{head}
+							<div class="flow-body">
+								{pic(p1, '(min-width: 52rem) 30vw, 100vw', 'reveal')}
+								{text}
+								{b.ask && <p class="ask rise">{curly(b.ask)}</p>}
+							</div>
+						</section>
+					);
+				}
+				if (b.layout === 'shout') {
+					return (
+						<section class="blk shout" id={id} data-ch={ch}>
+							{head}
+							<div class="shout-row">
+								<p class="brand-caps foil slam">{curly(b.shout ?? '')}</p>
+								{b.after && <p class="after rise">{curly(b.after)}</p>}
+							</div>
+						</section>
+					);
+				}
+				if (b.layout === 'strip') {
+					return (
+						<section class="blk strip" id={id} data-ch={ch} style={b.color && `--band: ${b.color}`}>
+							{head}
+							{b.ticker.length > 0 && (
+								<div class="ticker brand-caps" aria-hidden="true">
+									{[...b.ticker, ...b.ticker].map((t) => (
+										<span>{t}</span>
+									))}
+								</div>
+							)}
+							<div class="row" tabindex="0" aria-label={b.label ?? 'Pictures'}>
+								{b.pictures.map((p) => pic(p, '(min-width: 52rem) 26vw, 72vw'))}
+							</div>
+							{b.label && (
+								<div class="strip-foot">
+									<span class="brand-caps count">{b.label}</span>
+									<span class="drag">Swipe</span>
+								</div>
+							)}
+						</section>
+					);
+				}
+				if (b.layout === 'stagger') {
+					return (
+						<section class:list={['blk', 'stagger', { cont: !b.n }]} id={id} data-ch={ch}>
+							{head}
+							<div class="stagger-grid">
+								{pic(p1, '(min-width: 52rem) 40vw, 66vw', 's1 reveal')}
+								{pic(p2, '(min-width: 52rem) 32vw, 66vw', 's2 float')}
+								{pic(p3, '(min-width: 52rem) 24vw, 50vw', 's3 reveal')}
+								{b.label && <p class="note rise">{b.label}</p>}
+							</div>
+						</section>
+					);
+				}
+				if (b.layout === 'bleed') {
+					return (
+						<section class="blk bleed" id={id} data-ch={ch}>
+							{p1 && (
+								<Image
+									src={p1.src}
+									alt={p1.alt}
+									widths={[800, 1200, 1800, 2400]}
+									sizes="100vw"
+									style={p1.position && `object-position: ${p1.position}`}
+								/>
+							)}
+							<div class="bleed-in">
+								{head}
+								<div class="bleed-text">{text}</div>
+							</div>
+						</section>
+					);
+				}
+				return (
+					<section class="blk pair" id={id} data-ch={ch}>
+						{head}
+						<div class="pair-grid">
+							{pic(p1, '(min-width: 52rem) 64vw, 100vw', 'p1 reveal')}
+							{pic(p2, '(min-width: 52rem) 48vw, 84vw', 'p2 float')}
+							<div class="pair-text">{text}</div>
+						</div>
+					</section>
+				);
+			})
+		}
+
+		{
+			films.length > 0 && (
+				<section class="blk dark films" aria-label="Films">
+					<p class="tag films-tag">{hasStory ? 'More films' : films.length > 1 ? 'The films' : 'The film'}</p>
+					<div class="film-wide reveal">
+						<Film
+							vimeo={films[0].vimeo}
+							title={films[0].title}
+							caption={films[0].caption}
+							poster={hasStory ? undefined : stillFor(entry.id)}
+						/>
+					</div>
+					{films.length > 1 && (
+						<div class="film-grid">
+							{films.slice(1).map((f) => (
+								<div class="rise">
+									<Film vimeo={f.vimeo} title={f.title} caption={f.caption} />
+								</div>
+							))}
+						</div>
+					)}
+				</section>
+			)
+		}
+
+		<a class="next" href={link(`/work/${next.id}/`)}>
+			{nextStill && <Image src={nextStill} alt="" widths={[800, 1200, 1800, 2400]} sizes="100vw" />}
+			<span class="next-in">
+				<span class="next-label">Next</span>
+				<span class="brand-caps next-name">{curly(brandOf(next))}</span>
+				<span class="next-cant">{curly(next.data.cant)}</span>
+			</span>
+		</a>
 	</article>
 </Base>
 
+<script>
+	// Fit the client's name to the width of the page.
+	const word = document.querySelector<HTMLElement>('.open .word');
+	const open = document.querySelector<HTMLElement>('.open');
+	const fit = () => {
+		if (!word || !open) return;
+		const lines = [...word.querySelectorAll<HTMLElement>('span')];
+		const widest = Math.max(...lines.map((l) => l.scrollWidth));
+		const room = word.clientWidth;
+		if (!widest || !room) return;
+		const now = parseFloat(getComputedStyle(open).getPropertyValue('--fs'));
+		const next = Math.min(31.5, (now * room * 0.995) / widest);
+		if (Math.abs(next - now) > 0.05) open.style.setProperty('--fs', next.toFixed(2));
+	};
+	document.fonts.ready.then(fit);
+	addEventListener('resize', fit);
+
+	// The chapter bar: in once you're past the opener; marks where you are; a gold line fills as you read.
+	const bar = document.querySelector<HTMLElement>('.bar');
+	const copy = document.querySelector('.open-copy');
+	if (bar && copy) {
+		new IntersectionObserver(([e]) =>
+			bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0),
+		).observe(copy);
+		const links = [...bar.querySelectorAll<HTMLAnchorElement>('a')];
+		const seen = new IntersectionObserver(
+			(es) =>
+				es.forEach((e) => {
+					const ch = (e.target as HTMLElement).dataset.ch;
+					if (e.isIntersecting && ch) links.forEach((a) => a.classList.toggle('on', a.hash === `#c${ch}`));
+				}),
+			{ rootMargin: '-45% 0px -50% 0px' },
+		);
+		document.querySelectorAll('.blk[data-ch]').forEach((s) => seen.observe(s));
+		const progress = () => {
+			const h = document.documentElement;
+			bar.style.setProperty('--p', (h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)).toFixed(4));
+		};
+		addEventListener('scroll', progress, { passive: true });
+		progress();
+	}
+</script>
+
 <style>
-	.brand {
-		margin: 0 0 1rem;
-		font-size: clamp(3rem, 8vw, 7rem);
+	article {
+		--pad: max(var(--gutter), calc((100vw - 100rem) / 2 + var(--gutter)));
+		--night: #0d0c0b;
+		--band: #7cbecc;
+		overflow-x: clip;
 	}
 
-	.head {
-		padding-block: clamp(2.5rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem);
+	h2 {
+		font-weight: 650;
 	}
 
-	.head .label {
-		margin: 0 0 1rem;
+	/* The chapter bar */
+	.bar {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		gap: 2.2vw;
+		padding: 0.75rem max(var(--gutter), calc((100vw - 100rem) / 2 + var(--gutter)));
+		background: rgb(255 255 255 / 0.9);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		border-bottom: 1px solid rgb(0 0 0 / 0.08);
+		font: 700 0.62rem/1 var(--display);
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		transform: translateY(-101%);
+		transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
+	}
+
+	.bar.show {
+		transform: none;
+	}
+
+	.bar .who {
+		margin-right: auto;
+		font-size: 1.25rem;
+		letter-spacing: 0.01em;
+	}
+
+	.bar a {
+		position: relative;
+		padding: 0.35rem 0;
+		color: var(--quiet);
+		text-decoration: none;
+		transition: color 0.3s;
+	}
+
+	.bar a::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 -2px;
+		height: 2px;
+		background: var(--ink);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.4s;
+	}
+
+	.bar a.on {
+		color: var(--ink);
+	}
+
+	.bar a.on::after {
+		transform: none;
+	}
+
+	.bar .line {
+		position: absolute;
+		inset: auto 0 -1px;
+		height: 2px;
+		transform-origin: left;
+		transform: scaleX(var(--p, 0));
+		background-image: var(--foil);
+		filter: url(#foil);
+	}
+
+	/* 1. The opener */
+	.open {
+		--size: min(calc(var(--fs) * 1vw), calc(var(--fs) * 18px));
+		padding: 1.5vw var(--pad) 0;
+	}
+
+	.word {
+		position: relative;
+		z-index: 1;
+		margin: 0 0 0 -0.04em;
+		font-size: var(--size);
+		line-height: 0.78;
+		white-space: nowrap;
+	}
+
+	.word span {
+		display: block;
+		width: max-content;
+	}
+
+	.open-row {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 31vw;
+		grid-template-areas: 'copy hero';
+		gap: 4vw;
+		margin-top: calc(var(--size) * var(--ov) * -1);
+	}
+
+	.hero {
+		grid-area: hero;
+		margin: 0;
+		aspect-ratio: 4 / 5;
+		overflow: hidden;
+		background: #1a1612;
+	}
+
+	.hero img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.open-copy {
+		grid-area: copy;
+		padding: calc(var(--size) * var(--ov) + 3vw) 0 6vw;
+	}
+
+	.eyebrow {
+		margin: 0 0 1.4rem;
+		font: 700 0.68rem/1.4 var(--display);
+		letter-spacing: 0.26em;
+		text-transform: uppercase;
+		color: var(--quiet);
 	}
 
 	h1 {
-		max-width: 20ch;
-		font-size: clamp(2.25rem, 6vw, 5.5rem);
-		letter-spacing: -0.035em;
-		line-height: 1.02;
+		max-width: 13ch;
+		font-size: clamp(2.4rem, 5.2vw, 6.2rem);
+		line-height: 0.98;
+		letter-spacing: -0.025em;
+		font-weight: 650;
 		text-wrap: balance;
-	}
-
-	.lead {
-		max-width: 100rem;
-	}
-
-	.story :global(> *) {
-		max-width: var(--measure);
-	}
-
-	.story {
-		margin-top: clamp(2.5rem, 6vw, 4.5rem);
-		font-size: 1.05rem;
-	}
-
-	.story :global(h2) {
-		margin: 2.5rem 0 0.75rem;
-		font-size: 1.35rem;
-	}
-
-	.story :global(p) {
-		margin: 0 0 1.1rem;
-	}
-
-	.more {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-		gap: clamp(1.5rem, 3vw, 2.5rem);
-		margin-top: clamp(3rem, 7vw, 5rem);
 	}
 
 	.awards {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.75rem;
-		margin: 1.5rem 0 0;
+		margin: 2rem 0 0;
 		padding: 0;
 		list-style: none;
 		font-weight: 600;
@@ -147,29 +535,857 @@ const facts = [data.client, data.project, data.year, data.agency, data.role].fil
 
 	.awards :global(svg) {
 		font-size: 1.6em;
+		color: #a57a1c;
 	}
 
-	.next {
-		margin-top: clamp(4rem, 10vw, 7rem);
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--rule);
+	/* 2. The turn */
+	.turn {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 0 2vw;
+		align-items: start;
+		padding: 2vw var(--pad) 9vw;
 	}
 
-	.next .label {
-		margin: 0 0 0.5rem;
+	.yup {
+		grid-column: 1 / -1;
+		margin: 0;
+		padding-bottom: 4vw;
+		font-size: 17.5vw;
+		line-height: 0.8;
 	}
 
-	.next a {
-		display: inline-block;
-		max-width: 24ch;
-		font-size: clamp(1.6rem, 3.6vw, 3.25rem);
+	.lede {
+		grid-column: 1 / 8;
+		margin: 0;
+		font-size: clamp(1.35rem, 2.25vw, 2.35rem);
+		line-height: 1.28;
+		letter-spacing: -0.012em;
+		font-weight: 500;
+	}
+
+	.stats {
+		grid-column: 9 / -1;
+		display: grid;
+		gap: 2.2vw;
+		margin: 0;
+		padding: 1.4vw 0 0;
+		list-style: none;
+		border-top: 1.5px solid var(--ink);
+	}
+
+	.stats li {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 1.1rem;
+		align-items: end;
+	}
+
+	.sn {
+		font-size: clamp(3.4rem, 6.4vw, 7.6rem);
+		line-height: 0.8;
+	}
+
+	.st {
+		max-width: 16ch;
+		padding-bottom: 0.35em;
+		font-size: 0.85rem;
 		font-weight: 600;
-		line-height: 1.06;
-		letter-spacing: -0.03em;
+		line-height: 1.25;
+	}
+
+	/* The Markdown text of a case without a story yet */
+	.read {
+		padding: 2vw var(--pad) 2vw;
+	}
+
+	.read .copy {
+		max-width: 46rem;
+		margin-left: 16.6%;
+		font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+		line-height: 1.55;
+	}
+
+	.read .copy :global(> p:first-child) {
+		max-width: 30em;
+		margin: 0 0 2.5rem -16.6%;
+		font-size: clamp(1.35rem, 2.25vw, 2.35rem);
+		line-height: 1.28;
+		letter-spacing: -0.012em;
+		font-weight: 500;
+	}
+
+	.read .copy :global(h2) {
+		margin: 3rem 0 0.75rem;
+		font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+		line-height: 1.05;
+	}
+
+	.read .copy :global(h2:empty) {
+		display: none;
+	}
+
+	/* Chapters */
+	.blk {
+		position: relative;
+		padding: 10vw 0 0;
+	}
+
+	.blk.cont {
+		padding-top: 0;
+	}
+
+	.chead {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 2vw;
+		align-items: start;
+		margin: 0 0 4vw;
+		padding: 0 var(--pad);
+	}
+
+	.num {
+		font-size: clamp(4rem, 9vw, 10rem);
+		line-height: 0.78;
+	}
+
+	.chead h2 {
+		max-width: 17ch;
+		padding-top: 0.15em;
+		font-size: clamp(1.9rem, 3.6vw, 4.2rem);
+		line-height: 1;
+		letter-spacing: -0.022em;
+	}
+
+	figure {
+		margin: 0;
+		overflow: hidden;
+	}
+
+	figure img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* film */
+	.dark {
+		margin-top: 10vw;
+		padding: 9vw 0;
+		background: var(--night);
+		color: #f3ede2;
+	}
+
+	.dark + .dark {
+		margin-top: 0;
+		padding-top: 0;
+	}
+
+	.film-wide {
+		padding: 0 var(--pad);
+	}
+
+	.film-note {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 2vw;
+		padding: 3vw var(--pad) 0;
+	}
+
+	.tag {
+		margin: 0;
+		font: 700 0.68rem/1.5 var(--display);
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+		color: #8b8378;
+	}
+
+	.film-note .tag {
+		grid-column: 1 / 5;
+	}
+
+	.film-text {
+		grid-column: 6 / 12;
+		font-size: clamp(1.1rem, 1.55vw, 1.6rem);
+		line-height: 1.42;
+		color: #cfc6b8;
+	}
+
+	.film-text p {
+		margin: 0 0 1em;
+	}
+
+	.films-tag {
+		padding: 0 var(--pad) 2vw;
+	}
+
+	.film-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+		gap: 3vw 2vw;
+		padding: 3vw var(--pad) 0;
+	}
+
+	/* flow: words wrap round a tall picture */
+	.flow-body {
+		margin-left: 16.6%;
+		padding: 0 var(--pad);
+		font-size: clamp(1.15rem, 1.6vw, 1.7rem);
+		line-height: 1.5;
+	}
+
+	.flow-body::after {
+		content: '';
+		display: block;
+		clear: both;
+	}
+
+	.flow-body figure {
+		float: right;
+		width: 42%;
+		aspect-ratio: 2 / 3;
+		margin: 0 0 1.6vw 3vw;
+		shape-outside: margin-box;
+	}
+
+	.flow-body p {
+		margin: 0 0 1.2em;
+	}
+
+	.ask {
+		font-weight: 700;
+	}
+
+	/* shout */
+	.shout {
+		padding-top: 2vw;
+	}
+
+	.shout-row {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 2vw;
+		align-items: end;
+		padding: 0 var(--pad);
+	}
+
+	.shout-row .foil {
+		grid-column: 1 / 9;
+		margin: 0;
+		font-size: 22vw;
+		line-height: 0.76;
+	}
+
+	.after {
+		grid-column: 9 / -1;
+		margin: 0;
+		padding-bottom: 1.6vw;
+		font-size: clamp(1.2rem, 1.8vw, 1.9rem);
+		font-weight: 650;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+	}
+
+	/* strip: swipe through, on a band of color */
+	.strip {
+		margin-top: 8vw;
+		padding: 0 0 5vw;
+		background: var(--band);
+		color: #fff;
+		overflow: hidden;
+	}
+
+	.strip .chead {
+		padding-top: 5vw;
+	}
+
+	.ticker {
+		display: flex;
+		width: max-content;
+		padding: 1.6vw 0;
+		border-bottom: 1.5px solid rgb(255 255 255 / 0.55);
+		animation: run 38s linear infinite;
+	}
+
+	.ticker span {
+		padding-right: 2.4vw;
+		font-size: clamp(2.2rem, 4.4vw, 5rem);
+		white-space: nowrap;
+	}
+
+	.ticker span::after {
+		content: '✦';
+		padding-left: 2.4vw;
+		font-size: 0.42em;
+		vertical-align: 0.55em;
+		opacity: 0.8;
+	}
+
+	@keyframes run {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	.row {
+		display: flex;
+		gap: 1.4vw;
+		padding: 3.4vw var(--pad) 0;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+
+	.row::-webkit-scrollbar {
+		display: none;
+	}
+
+	.row figure {
+		flex: 0 0 clamp(220px, 25vw, 420px);
+		aspect-ratio: 4 / 5;
+		scroll-snap-align: start;
+	}
+
+	.row img {
+		transition: transform 0.8s;
+	}
+
+	.row figure:hover img {
+		transform: scale(1.05) rotate(-1.5deg);
+	}
+
+	.strip-foot {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 2vw var(--pad) 0;
+		font: 700 0.68rem var(--display);
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+	}
+
+	.count {
+		font-size: clamp(3rem, 6vw, 6.8rem);
+		letter-spacing: 0;
+	}
+
+	.drag::after {
+		content: ' →';
+		font-size: 1.4rem;
+		letter-spacing: 0;
+	}
+
+	/* stagger */
+	.stagger-grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 2vw;
+		align-items: start;
+		padding: 9vw var(--pad) 0;
+	}
+
+	.s1 {
+		grid-column: 1 / 6;
+		aspect-ratio: 2 / 3;
+	}
+
+	.s2 {
+		grid-column: 6 / 10;
+		aspect-ratio: 2 / 3;
+		margin-top: 16vw;
+	}
+
+	.s3 {
+		grid-column: 10 / 13;
+		aspect-ratio: 2 / 3;
+		margin-top: 6vw;
+	}
+
+	.note {
+		grid-column: 1 / 6;
+		grid-row: 2;
+		margin: -1vw 0 0;
+		font: 700 0.68rem/1.6 var(--display);
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+		color: var(--quiet);
+	}
+
+	/* bleed: one picture, full width, words on it */
+	.bleed {
+		margin-top: 10vw;
+		padding: 0;
+		height: min(92vh, 62vw);
+		overflow: hidden;
+		color: #fff;
+	}
+
+	.bleed > :global(img) {
+		position: absolute;
+		inset: -8% 0;
+		width: 100%;
+		height: 116%;
+		object-fit: cover;
+	}
+
+	.bleed::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(90deg, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.1) 62%);
+	}
+
+	.bleed-in {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		height: 100%;
+		padding: 6vw 0;
+	}
+
+	.bleed .chead {
+		margin: 0;
+	}
+
+	.bleed-text {
+		max-width: calc(31ch + 2 * var(--pad));
+		padding: 0 var(--pad);
+		font-size: clamp(1.2rem, 1.9vw, 2rem);
+		line-height: 1.3;
+		font-weight: 550;
+	}
+
+	.bleed-text p {
+		margin: 0.6em 0 0;
+	}
+
+	/* pair: two pictures overlapping */
+	.pair-grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 2vw;
+		align-items: start;
+		padding: 0 var(--pad);
+	}
+
+	.p1 {
+		grid-column: 1 / 9;
+		grid-row: 1;
+		aspect-ratio: 16 / 9;
+	}
+
+	.p2 {
+		grid-column: 7 / 13;
+		grid-row: 1;
+		z-index: 1;
+		margin-top: 20vw;
+		aspect-ratio: 4 / 3;
+		outline: 1.2vw solid var(--ground);
+	}
+
+	.pair-text {
+		grid-column: 1 / 6;
+		grid-row: 2;
+		max-width: 22ch;
+		margin-top: -10vw;
+		font-size: clamp(1.2rem, 1.9vw, 2rem);
+		line-height: 1.3;
+		font-weight: 550;
+	}
+
+	.pair-text p {
+		margin: 0 0 0.6em;
+	}
+
+	/* The next case */
+	.next {
+		position: relative;
+		display: block;
+		height: min(78vh, 52vw);
+		margin-top: 10vw;
+		overflow: hidden;
+		background: #1a1612;
+		color: #fff;
 		text-decoration: none;
 	}
 
-	.next a:hover {
-		color: var(--quiet);
+	.dark + .next {
+		margin-top: 0;
+	}
+
+	.next :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 1.4s;
+	}
+
+	.next:hover :global(img) {
+		transform: scale(1.04);
+	}
+
+	.next::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(transparent 30%, rgb(0 0 0 / 0.72));
+	}
+
+	.next-in {
+		position: absolute;
+		inset: auto var(--pad) 4vw;
+		z-index: 1;
+		display: block;
+	}
+
+	.next-label {
+		display: flex;
+		gap: 0.8rem;
+		align-items: center;
+		font: 700 0.68rem var(--display);
+		letter-spacing: 0.26em;
+		text-transform: uppercase;
+	}
+
+	.next-label::after {
+		content: '→';
+		font-size: 1.3rem;
+		letter-spacing: 0;
+		transition: transform 0.4s;
+	}
+
+	.next:hover .next-label::after {
+		transform: translateX(10px);
+	}
+
+	.next-name {
+		display: block;
+		margin-top: 0.6vw;
+		font-size: min(17vw, 16rem);
+		line-height: 0.8;
+	}
+
+	.next-cant {
+		display: block;
+		margin-top: 1vw;
+		font-size: clamp(1.1rem, 1.7vw, 1.8rem);
+		font-weight: 600;
+	}
+
+	/* Motion, where the browser ties it to scrolling. Everything reads the same without it. */
+	@media (prefers-reduced-motion: no-preference) {
+		.hero {
+			animation: open 1.3s cubic-bezier(0.2, 0.7, 0.1, 1) both 0.15s;
+		}
+
+		@keyframes open {
+			from {
+				clip-path: inset(100% 0 0 0);
+			}
+			to {
+				clip-path: inset(0);
+			}
+		}
+
+		@supports (animation-timeline: view()) {
+			.word {
+				animation: drift linear both;
+				animation-timeline: view();
+				animation-range: exit-crossing 0% exit-crossing 100%;
+			}
+
+			@keyframes drift {
+				to {
+					transform: translateX(-14vw);
+				}
+			}
+
+			.hero :global(img) {
+				animation: lift linear both;
+				animation-timeline: view();
+				animation-range: cover 30% cover 100%;
+			}
+
+			@keyframes lift {
+				from {
+					transform: scale(1.06);
+				}
+				to {
+					transform: scale(1.18) translateY(-6%);
+				}
+			}
+
+			.reveal {
+				animation: unveil linear both;
+				animation-timeline: view();
+				animation-range: entry 0% entry 80%;
+			}
+
+			@keyframes unveil {
+				from {
+					clip-path: inset(18% 0 0 0);
+					transform: translateY(5vw);
+				}
+				to {
+					clip-path: inset(0);
+					transform: none;
+				}
+			}
+
+			.rise {
+				animation: rise linear both;
+				animation-timeline: view();
+				animation-range: entry 10% entry 70%;
+			}
+
+			@keyframes rise {
+				from {
+					opacity: 0;
+					transform: translateY(46px);
+				}
+				to {
+					opacity: 1;
+					transform: none;
+				}
+			}
+
+			.slam {
+				transform-origin: left bottom;
+				animation: slam linear both;
+				animation-timeline: view();
+				animation-range: entry 20% cover 45%;
+			}
+
+			@keyframes slam {
+				from {
+					transform: scale(0.72);
+					opacity: 0.15;
+					letter-spacing: 0.12em;
+				}
+				to {
+					transform: none;
+					opacity: 1;
+					letter-spacing: 0.005em;
+				}
+			}
+
+			.bleed > :global(img) {
+				animation: pan linear both;
+				animation-timeline: view();
+			}
+
+			@keyframes pan {
+				from {
+					transform: translateY(-6%);
+				}
+				to {
+					transform: translateY(6%);
+				}
+			}
+
+			.float {
+				animation: float linear both;
+				animation-timeline: view();
+			}
+
+			@keyframes float {
+				from {
+					transform: translateY(8vw);
+				}
+				to {
+					transform: translateY(-6vw);
+				}
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ticker {
+			animation: none;
+		}
+	}
+
+	/* Phones and narrow windows */
+	@media (max-width: 52rem) {
+		.bar {
+			gap: 4vw;
+		}
+
+		.bar .ct {
+			display: none;
+		}
+
+		.bar a.on .ct {
+			display: inline;
+		}
+
+		.open-row {
+			grid-template-columns: 1fr;
+			grid-template-areas: 'hero' 'copy';
+			gap: 0;
+			margin-top: calc(var(--size) * -0.12);
+		}
+
+		.open-copy {
+			padding: 8vw 0 12vw;
+		}
+
+		.turn {
+			display: block;
+			padding-bottom: 16vw;
+		}
+
+		.yup {
+			font-size: 21vw;
+			padding-bottom: 8vw;
+		}
+
+		.stats {
+			margin-top: 12vw;
+			gap: 6vw;
+			padding-top: 5vw;
+		}
+
+		.read .copy,
+		.read .copy :global(> p:first-child) {
+			margin-left: 0;
+		}
+
+		.blk {
+			padding-top: 18vw;
+		}
+
+		.chead {
+			grid-template-columns: 1fr;
+			gap: 3vw;
+			margin-bottom: 8vw;
+		}
+
+		.dark {
+			margin-top: 18vw;
+			padding: 16vw 0;
+		}
+
+		.film-wide {
+			padding: 0;
+		}
+
+		.film-note {
+			display: block;
+			padding-top: 7vw;
+		}
+
+		.film-note .tag {
+			margin-bottom: 4vw;
+		}
+
+		.flow-body {
+			margin: 0;
+		}
+
+		.flow-body figure {
+			float: none;
+			width: 100%;
+			margin: 0 0 7vw;
+		}
+
+		.shout {
+			padding-top: 12vw;
+		}
+
+		.shout-row {
+			display: block;
+		}
+
+		.shout-row .foil {
+			font-size: 30vw;
+		}
+
+		.after {
+			margin-top: 5vw;
+		}
+
+		.strip {
+			margin-top: 14vw;
+		}
+
+		.row figure {
+			flex-basis: 70vw;
+		}
+
+		.stagger-grid {
+			grid-template-columns: repeat(6, 1fr);
+			row-gap: 4vw;
+			padding: 14vw var(--pad) 0;
+		}
+
+		.s1 {
+			grid-column: 1 / 5;
+		}
+
+		.s2 {
+			grid-column: 3 / 7;
+			margin-top: -14vw;
+		}
+
+		.s3 {
+			grid-column: 1 / 4;
+			margin-top: -10vw;
+		}
+
+		.note {
+			grid-row: auto;
+			grid-column: 4 / 7;
+			margin: 0;
+			align-self: center;
+		}
+
+		.bleed {
+			margin-top: 18vw;
+			height: auto;
+		}
+
+		.bleed-in {
+			min-height: 120vw;
+			gap: 12vw;
+			padding: 12vw 0;
+		}
+
+		.bleed::after {
+			background: linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.2) 45%, rgb(0 0 0 / 0.72));
+		}
+
+		.pair-grid {
+			grid-template-columns: repeat(6, 1fr);
+		}
+
+		.p1 {
+			grid-column: 1 / -1;
+		}
+
+		.p2 {
+			grid-column: 2 / -1;
+			grid-row: 2;
+			margin-top: -12vw;
+		}
+
+		.pair-text {
+			grid-column: 1 / -1;
+			grid-row: 3;
+			margin-top: 7vw;
+		}
+
+		.next {
+			height: 118vw;
+			margin-top: 18vw;
+		}
+
+		.next-name {
+			font-size: 24vw;
+		}
 	}
 </style>

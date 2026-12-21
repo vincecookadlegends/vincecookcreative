@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import FoilDefs from '../components/FoilDefs.astro';
 import Laurel from '../components/Laurel.astro';
 import { getWall, stillFor, brandOf } from '../lib/work';
 import { curly } from '../lib/typeset';
@@ -29,8 +28,6 @@ const shows = [
 ---
 
 <Base>
-	<FoilDefs />
-
 	<section class="hero wrap" aria-labelledby="line">
 		<div class="panel">
 			<div class="portrait">

@@ -11,12 +11,16 @@ interface Props {
 	caption?: string;
 	/** A local still to use as the poster instead of Vimeo's thumbnail. */
 	poster?: ImageMetadata;
+	/** Up to three pictures set side by side as the poster. */
+	posters?: { src: ImageMetadata; position?: string }[];
+	/** Fill the frame at this shape instead of the film's own. */
+	shape?: string;
 }
 
-const { vimeo, caption, poster } = Astro.props;
+const { vimeo, caption, poster, posters = [] } = Astro.props;
 const info = await vimeoInfo(vimeo);
 const title = Astro.props.title ?? info?.title ?? 'Film';
-const ratio = info ? `${info.width} / ${info.height}` : '16 / 9';
+const ratio = Astro.props.shape ?? (info ? `${info.width} / ${info.height}` : '16 / 9');
 const src = `https://player.vimeo.com/video/${vimeo}?dnt=1&autoplay=1&title=0&byline=0&portrait=0`;
 ---
 
@@ -24,7 +28,13 @@ const src = `https://player.vimeo.com/video/${vimeo}?dnt=1&autoplay=1&title=0&by
 	<div class="frame" style={`aspect-ratio: ${ratio}`}>
 		<button type="button" class="play" data-src={src} data-title={title} aria-label={`Play: ${title}`}>
 			{
-				poster ? (
+				posters.length > 0 ? (
+					<span class="set">
+						{posters.slice(0, 3).map((p) => (
+							<Image src={p.src} alt="" widths={[480, 800]} sizes="34vw" style={p.position && `object-position: ${p.position}`} />
+						))}
+					</span>
+				) : poster ? (
 					<Image src={poster} alt="" widths={[720, 1280, 1920]} sizes="(min-width: 80rem) 72rem, 100vw" />
 				) : info?.thumbnail ? (
 					<img src={info.thumbnail} alt="" loading="lazy" decoding="async" />
@@ -77,15 +87,30 @@ const src = `https://player.vimeo.com/video/${vimeo}?dnt=1&autoplay=1&title=0&by
 		cursor: pointer;
 	}
 
-	.play img {
+	.play :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: opacity 0.2s ease;
+		object-position: 50% 20%;
+		opacity: 0.8;
+		transition: opacity 0.4s ease, transform 1.2s ease;
 	}
 
-	.play:hover img {
-		opacity: 0.85;
+	.play:hover :global(img) {
+		opacity: 0.95;
+	}
+
+	.set {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		gap: 4px;
+	}
+
+	.set :global(img) {
+		opacity: 0.62;
 	}
 
 	.icon {
@@ -96,7 +121,23 @@ const src = `https://player.vimeo.com/video/${vimeo}?dnt=1&autoplay=1&title=0&by
 		aspect-ratio: 1;
 		transform: translate(-50%, -50%);
 		border-radius: 50%;
-		background: rgb(243 241 236 / 0.92);
+		isolation: isolate;
+		transition: transform 0.4s ease;
+	}
+
+	/* A gold foil disc (the #foil filter lives in the page layout). */
+	.icon::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: 50%;
+		background-image: var(--foil);
+		filter: url(#foil);
+	}
+
+	.play:hover .icon {
+		transform: translate(-50%, -50%) scale(1.08);
 	}
 
 	.icon::after {
@@ -114,6 +155,7 @@ const src = `https://player.vimeo.com/video/${vimeo}?dnt=1&autoplay=1&title=0&by
 	figcaption {
 		margin-top: 0.6rem;
 		font-size: 0.9rem;
-		color: var(--quiet);
+		color: inherit;
+		opacity: 0.65;
 	}
 </style>

@@ -10,6 +10,7 @@
 	--rule: #d9d5cd;
 	--font: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
 	--display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+	--foil: linear-gradient(95deg, hsl(26, 75%, 30%) 0%, hsl(41, 82%, 56%) 14%, hsl(24, 78%, 28%) 30%, hsl(42, 84%, 60%) 50%, hsl(28, 74%, 32%) 68%, hsl(40, 82%, 58%) 84%, hsl(26, 75%, 30%) 100%);
 	--gutter: clamp(1.25rem, 4vw, 3.5rem);
 	--measure: 38rem;
 	color-scheme: light;
@@ -113,6 +114,16 @@ h3 {
 }
 
 /* Client names in condensed caps: the home wall and the case pages. */
+/* Gold foil type: the gradient clipped to the letters, with the #foil texture over it. */
+.foil {
+	background-image: var(--foil);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+	filter: url(#foil);
+}
+
 .brand-caps {
 	font-family: var(--display);
 	font-stretch: 62%;

@@ -6,3 +6,9 @@ export function curly(text: string): string {
 		.replace(/(^|[\s(\[{—-])'/g, '$1‘')
 		.replace(/'/g, '’');
 }
+
+/** Content text to safe HTML: curly quotes, and **two stars** around words for bold. */
+export function inline(text: string): string {
+	const safe = curly(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	return safe.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+}

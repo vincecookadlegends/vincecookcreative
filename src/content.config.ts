@@ -2,10 +2,45 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// A picture in a case study's story. Paths are relative to the case file, e.g.
+// ../../assets/work/<slug>/tote.jpg. `position` is a CSS object-position, for crops.
+const picture = (image: () => z.ZodTypeAny) =>
+	z.object({ src: image(), alt: z.string(), position: z.string().optional() });
+
+// One block of a case study's story, laid out in one of a few ways. A block with a title starts a
+// new numbered chapter and shows in the chapter bar; one without carries on the chapter before it.
+//   film:    the case's film on a dark band, up to three pictures as its poster, words beside it.
+//   flow:    words that wrap around one tall picture.
+//   shout:   a line set huge in gold (`shout`), with a short line after it (`after`).
+//   strip:   pictures you swipe through on a colored band, names running past (`ticker`).
+//   stagger: three pictures at staggered heights, with a small label.
+//   bleed:   one picture, full width, with the words laid over it.
+//   pair:    two pictures overlapping, with the words under them.
+// In text, **two stars** around words set them bold.
+const block = (image: () => z.ZodTypeAny) =>
+	z.object({
+		layout: z.enum(['film', 'flow', 'shout', 'strip', 'stagger', 'bleed', 'pair']),
+		title: z.string().optional(),
+		/** The chapter's short name in the bar at the top, e.g. "The drop". */
+		short: z.string().optional(),
+		text: z.array(z.string()).default([]),
+		/** A last line set bold, leading into the next block, e.g. "So were they well received?" */
+		ask: z.string().optional(),
+		shout: z.string().optional(),
+		after: z.string().optional(),
+		ticker: z.array(z.string()).default([]),
+		label: z.string().optional(),
+		/** The band color behind a strip, e.g. the backdrop of the product shots. */
+		color: z.string().optional(),
+		/** For a film block: which of the case's films to play. The first, if left out. */
+		vimeo: z.string().optional(),
+		pictures: z.array(picture(image)).default([]),
+	});
+
 // One Markdown file per case study. The model is described in docs/redesign-plan.md.
 const work = defineCollection({
 	loader: glob({ pattern: '*.md', base: './src/content/work' }),
-	schema: z.object({
+	schema: ({ image }) => z.object({
 		/** The "You can't …" line: the one source for the home list, the page headline and the title. */
 		cant: z.string().startsWith('You can'),
 		/** campaign: a full case study. piece: a single film, billboard or stunt. */
@@ -27,6 +62,14 @@ const work = defineCollection({
 		results: z.array(z.object({ figure: z.string(), label: z.string() })).default([]),
 		awards: z.array(z.string()).default([]),
 		credits: z.array(z.object({ name: z.string(), role: z.string() })).optional(),
+		/** The photo that cuts across the client's name at the top of the page. The still, if left out. */
+		hero: picture(image).optional(),
+		/** The answer to the can't, set big in gold under the opener, e.g. "Yup, you can." */
+		turn: z.string().optional(),
+		/** The opening paragraph, set large beside the results. */
+		lede: z.string().optional(),
+		/** The case told in blocks. With a story, the Markdown body is not shown. */
+		story: z.array(block(image)).default([]),
 		/** The old Squarespace path; it redirects to this page. */
 		legacyPath: z.string().optional(),
 		/** Hidden from the list and not built while true. */

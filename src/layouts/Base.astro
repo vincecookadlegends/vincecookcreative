@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site } from '../site';
 import { link, sitePath } from '../lib/link';
+import FoilDefs from '../components/FoilDefs.astro';
 
 interface Props {
 	/** Page title; the site name is added after it. Leave out on the home page. */
@@ -33,6 +34,7 @@ const year = new Date().getFullYear();
 		<meta name="generator" content={Astro.generator} />
 	</head>
 	<body>
+		<FoilDefs />
 		<a class="skip visually-hidden" href="#main">Skip to content</a>
 		<header class="site-header wrap">
 			<a class="name" href={link('/')}>{site.name}</a>
