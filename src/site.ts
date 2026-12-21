@@ -4,7 +4,7 @@ export const site = {
 	role: 'Creative director. Co-founder of Ad Legends.',
 	description:
 		"Vince Cook is a creative director and co-founder of Ad Legends. The ostrich that flew, the McDonald's Sundial, and a career of being told you can't.",
-	// The public contact on the current site's footer. Confirm with Vince before launch.
+	// The public contact. Vince confirmed the Gmail address on 2026-12-21.
 	email: 'vince.cook@gmail.com',
 	// His profiles, as linked from the current site's footer, in its order. No phone number, ever.
 	links: [
