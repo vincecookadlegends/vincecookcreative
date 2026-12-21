@@ -7,8 +7,11 @@ import Laurel from '../components/Laurel.astro';
 import { awards, recognition, judging } from '../data/awards';
 import { site } from '../site';
 
-// Career text may mark a name in **bold**. The text is ours, so it is safe to set as HTML.
-const bold = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+// Career text may mark a name in **bold** and a [link](https://…). The text is ours, so it is safe to set as HTML.
+const bold = (t: string) =>
+	t
+		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+		.replace(/\[(.+?)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
 
 const career = [
 	{
@@ -18,10 +21,10 @@ const career = [
 		text: 'I don’t just creative direct the product, I build it: I design it and write the code. What it does, how it looks, how it feels to use, and whether the work it makes is good enough to put a Legend’s name on. Built **Ad Legends Academy** with Rick Boyko, and brought together the company’s Board of Advisors.',
 	},
 	{
-		when: '2021 to 2025',
-		where: 'Independent',
-		role: 'Executive creative lead and brand consultant',
-		text: 'Creative lead for national and international brands, hired directly by clients and as a SWAT team by agencies for the hard briefs. Won pitches against Chiat, 72andSunny, Droga5 and VML. Named honorary co-founder of Imagine AI Live, and spoke at IMAGINE AI LIVE ’25 in Las Vegas.',
+		when: '2021 to now',
+		where: 'Brand agency and consultancy',
+		role: 'Owner and partner. Creative leader, brand builder, strategist, consultant, public speaker, ordained minister',
+		text: 'Executive creative lead on national and international brands, hired directly by clients and brought in by agencies as a pinch hitter and SWAT team. We call ourselves an unfair advantage for anyone willing to take on a complicated, hard-to-navigate brief, and we build the strategic bedrock before the creative begins. Won pitches against Chiat, 72andSunny, Droga5 and VML. Co-founded [Imagine AI Live](https://www.imagineai.live), events and a community where experts from software design, music, advertising, film, medicine, finance and business share the latest in AI. It debuted in Las Vegas in March 2024 and New York that July.',
 	},
 	{
 		when: '2019 to 2021',
