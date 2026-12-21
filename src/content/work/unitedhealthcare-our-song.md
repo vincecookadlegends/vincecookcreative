@@ -16,7 +16,94 @@ films:
   - vimeo: "207559274"
 awards:
   - "Cannes Gold Lion, Integrated, 2016"
+hero:
+  src: ../../assets/work/unitedhealthcare-our-song/lift.jpg
+  alt: "A couple attempting the Dirty Dancing lift in their living room"
+  position: "60% 50%"
+turn: "Laughter is medicine."
+lede: "Man do people hate health insurance companies. Other brands in the category offered vague promises of wellness and happy people on beaches. We tried something unheard of in health: **humor**. We used the most complicated part of the system, over 76,000 government medical codes, to tell funny stories of how people got hurt. Then we showed how UnitedHealthcare made it simpler, and way more human."
+results:
+  - figure: "74.9M"
+    label: "online views"
+  - figure: "97%"
+    label: "of the category's earned digital engagement, on 25% of its spend"
+  - figure: "87%"
+    label: "of social comments were positive"
+story:
+  - layout: film
+    vimeo: "134147536"
+    title: "Our Song."
+    short: "Our Song"
+    label: "Our Song, :60"
+    text:
+      - "The \"Ways In\" campaign launched in March 2015 with a single spot. It immediately became the most shared ad in the world, three weeks running."
+    pictures:
+      - src: ../../assets/work/unitedhealthcare-our-song/dance.jpg
+        alt: ""
+        position: "60% 50%"
+      - src: ../../assets/work/unitedhealthcare-our-song/wave.jpg
+        alt: ""
+      - src: ../../assets/work/unitedhealthcare-our-song/code.jpg
+        alt: ""
+        position: "60% 50%"
+  - layout: film
+    vimeo: "179500973"
+    title: "It played live on morning TV."
+    short: "Morning TV"
+    label: "The case film"
+    text:
+      - "The Today Show and CBS This Morning played it live, among others, earning millions of dollars in free media."
+    pictures:
+      - src: ../../assets/work/unitedhealthcare-our-song/today.jpg
+        alt: "The Today Show hosts reacting to the spot"
+      - src: ../../assets/work/unitedhealthcare-our-song/fox.jpg
+        alt: "A Fox News host covering the spot"
+      - src: ../../assets/work/unitedhealthcare-our-song/social-city.jpg
+        alt: ""
+  - layout: shout
+    shout: "76,000 ways in."
+    after: "With over 76,000 medical billing codes to play with, you could write one every day for the next 208 years. I did the math."
+  - layout: film
+    vimeo: "145445565"
+    title: "More fun accidents."
+    short: "Accidents"
+    label: "Lab Partner"
+    text:
+      - "As the campaign added TV, digital video, social and events, its fame grew like germs in a petri dish."
+    pictures:
+      - src: ../../assets/work/unitedhealthcare-our-song/lab-boy.jpg
+        alt: ""
+      - src: ../../assets/work/unitedhealthcare-our-song/lab-eye.jpg
+        alt: ""
+      - src: ../../assets/work/unitedhealthcare-our-song/lab-look.jpg
+        alt: ""
+  - layout: strip
+    color: "#002677"
+    label: "#CodeOfTheDay"
+    ticker: ["Activity involving dancing and other rhythmic movements", "Activities involving walking", "Lack of adequate sleep", "Other visual distortions"]
+    pictures:
+      - src: ../../assets/work/unitedhealthcare-our-song/outdoor.jpg
+        alt: "An outdoor board of a man covered in bees, coded foreign body accidentally entering other orifice"
+      - src: ../../assets/work/unitedhealthcare-our-song/facebook.jpg
+        alt: "A Facebook post coded flatulence, eructation and gas pain"
+      - src: ../../assets/work/unitedhealthcare-our-song/toy-car.jpg
+        alt: "A toy car on the floor, coded activities involving walking"
+      - src: ../../assets/work/unitedhealthcare-our-song/booth.jpg
+        alt: "A Las Vegas event photo booth, coded lack of adequate sleep"
+      - src: ../../assets/work/unitedhealthcare-our-song/tweet.jpg
+        alt: "A tweet for Find A Rainbow Day, coded other visual distortions"
+  - layout: bleed
+    title: "We made healthcare friends fast."
+    short: "Friends"
+    text:
+      - "We tailored ads to the Academy Awards, the Grammys, Deflategate, every holiday and any targeted person on the planet. The content was endless. It all topped off with a **Gold Lion for Integrated** at Cannes in 2016."
+    pictures:
+      - src: ../../assets/work/unitedhealthcare-our-song/couch.jpg
+        alt: "The couple from Our Song on the couch, recovering, with a doctor on the laptop"
+        position: "50% 40%"
 ---
+
+The story above is the case. The original text, from the old site, for reference:
 
 Man do people hate health insurance companies. They see them as the enemy—piling costs, denying claims and barriers to care - a giant pain when you're trying to heal. A nice bit of research identified the complexity of the health care system and a wall to building trust. The whole industry was sick. Other brands in the category ignored the complexty, offering vague promises of wellness and scenes of happy people walking on beaches or jumping off of docks. We tried something unheard of in the health category, humor. And we used the most complicated part of the system—over 76,000 government medical codes—to tell funny stories of how people got injured. Then we showed how UnitedHealthcare helped make it simpler, and way more human. It seemed to work pretty well, have a look at the case study for the integrated campaign.
 
