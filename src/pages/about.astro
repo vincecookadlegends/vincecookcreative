@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import portrait from '../assets/portrait.jpg';
+import portrait from '../assets/portrait-back.jpg';
 import { link } from '../lib/link';
 import Laurel from '../components/Laurel.astro';
 import { awards, recognition, judging } from '../data/awards';
@@ -91,8 +91,8 @@ const boards = [
 	<Image
 		class="portrait"
 		src={portrait}
-		alt="Vince Cook, smiling, sitting cross-legged on a white chair"
-		widths={[400, 820]}
+		alt="Vince Cook from behind, sitting barefoot on a white chair, hands behind his head"
+		widths={[400, 820, 1000]}
 		sizes="(min-width: 60rem) 26rem, 80vw"
 	/>
 	</div>
