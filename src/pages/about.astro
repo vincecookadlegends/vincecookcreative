@@ -7,12 +7,15 @@ import Laurel from '../components/Laurel.astro';
 import { awards, recognition, judging } from '../data/awards';
 import { site } from '../site';
 
+// Career text may mark a name in **bold**. The text is ours, so it is safe to set as HTML.
+const bold = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
 const career = [
 	{
 		when: '2025 to now',
 		where: 'Ad Legends',
 		role: 'Co-founder, co-chief creative officer',
-		text: 'I creative direct the product itself: what it does, how it looks, how it feels to use, and whether the work it makes is good enough to put a Legend’s name on. Built Ad Legends Academy with Rick Boyko, and brought together the company’s Board of Advisors.',
+		text: 'I don’t just creative direct the product, I build it: I design it and write the code. What it does, how it looks, how it feels to use, and whether the work it makes is good enough to put a Legend’s name on. Built **Ad Legends Academy** with Rick Boyko, and brought together the company’s Board of Advisors.',
 	},
 	{
 		when: '2021 to 2025',
@@ -107,7 +110,7 @@ const boards = [
 						<div>
 							<h3>{c.where}</h3>
 							<p class="role">{c.role}</p>
-							<p>{c.text}</p>
+							<p set:html={bold(c.text)} />
 						</div>
 					</li>
 				))
