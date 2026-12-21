@@ -1,0 +1,70 @@
+---
+// One branch of a laurel, in gold foil: a pair of them bookends the row of award-show logos.
+// The left branch bows out to the left and curls back in at the tip; `side="right"` mirrors it.
+interface Props {
+	side?: 'left' | 'right';
+	class?: string;
+}
+const { side = 'left', class: className } = Astro.props;
+
+const W = 48;
+const H = 124;
+// The stem, as t runs from the base (0) to the tip (1).
+const stem = (t: number): [number, number] => [40 - 30 * Math.sin(Math.PI * 0.92 * t), 120 - 114 * t];
+const angleAt = (t: number) => {
+	const [x1, y1] = stem(t);
+	const [x2, y2] = stem(t + 0.005);
+	return (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+};
+// A slender leaf pointing along +x from its base at the origin.
+const leaf = (l: number) => {
+	const w = l * 0.42;
+	return `M0 0 C ${(l * 0.3).toFixed(2)} ${(-w).toFixed(2)}, ${(l * 0.75).toFixed(2)} ${(-w * 0.8).toFixed(2)}, ${l.toFixed(2)} 0 C ${(l * 0.75).toFixed(2)} ${(w * 0.8).toFixed(2)}, ${(l * 0.3).toFixed(2)} ${w.toFixed(2)}, 0 0 Z`;
+};
+const leaves: { x: number; y: number; r: number; l: number }[] = [];
+const pairs = 7;
+for (let i = 0; i < pairs; i++) {
+	const t = 0.06 + (i * 0.86) / pairs;
+	const [x, y] = stem(t);
+	const a = angleAt(t);
+	const l = 19 - i * 1.1;
+	leaves.push({ x, y, r: a - 40, l }, { x, y, r: a + 40, l: l * 0.9 });
+}
+const [tx, ty] = stem(0.95);
+const tipAngle = angleAt(0.95);
+const d = Array.from({ length: 25 }, (_, i) => stem((i / 24) * 0.97))
+	.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`)
+	.join(' ');
+const id = `laurel-gold-${side}`;
+---
+
+<svg class:list={['laurel-branch', className]} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+	<defs>
+		<linearGradient id={id} x1="0" y1="0" x2="0.6" y2="1">
+			<stop offset="0" stop-color="hsl(42, 84%, 62%)" />
+			<stop offset="0.35" stop-color="hsl(30, 74%, 38%)" />
+			<stop offset="0.65" stop-color="hsl(41, 82%, 56%)" />
+			<stop offset="1" stop-color="hsl(26, 75%, 32%)" />
+		</linearGradient>
+	</defs>
+	<g fill={`url(#${id})`} transform={side === 'right' ? `translate(${W} 0) scale(-1 1)` : undefined} class="foil">
+		<path d={d} fill="none" stroke={`url(#${id})`} stroke-width="1.8" stroke-linecap="round" />
+		{leaves.map(({ x, y, r, l }) => <path d={leaf(l)} transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(1)})`} />)}
+		<path d={leaf(14)} transform={`translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${tipAngle.toFixed(1)})`} />
+	</g>
+</svg>
+
+<style>
+	.laurel-branch {
+		display: block;
+		flex: none;
+		height: clamp(5.5rem, 9vw, 8.5rem);
+		width: auto;
+		aspect-ratio: 48 / 124;
+		overflow: visible;
+	}
+
+	.foil {
+		filter: url(#foil);
+	}
+</style>

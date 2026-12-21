@@ -1,29 +1,42 @@
 ---
+import LaurelBranch from '../components/LaurelBranch.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Laurel from '../components/Laurel.astro';
 import { getWall, stillFor, brandOf } from '../lib/work';
 import { curly } from '../lib/typeset';
 import { link } from '../lib/link';
-import portrait from '../assets/portrait-seated.jpg';
+// Cut out so he sits on the gold at full strength; the white wall, seat and floor shadow still take the gold.
+import portrait from '../assets/portrait-seated-cut.png';
 
 const wall = await getWall();
 
 // A wide tile opens every run of five; never leave a lone tile on the last row.
 const isWide = (i: number) => i % 5 === 0 && wall.length - i !== 3;
 
-// The award shows behind the record, as their own logos.
-const shows = [
-	['cannes.png', 'Cannes Lions'],
-	['dandad.svg', 'D&AD'],
-	['oneshow.png', 'The One Show'],
-	['ca.svg', 'Communication Arts'],
-	['clio.svg', 'Clio Awards'],
-	['adc.svg', 'ADC'],
-	['lia.png', 'London International Awards'],
-	['kinsale.png', 'Shark Awards Kinsale'],
-	['effie.svg', 'Effie Awards'],
-	['aaa.png', 'American Advertising Awards'],
+// The award shows behind the record, as their own logos, each with a height in rem that gives it
+// about the same visual weight as the others (wide logos shorter, tall ones taller).
+const shows: [string, string, number][] = [
+	['cannes.png', 'Cannes Lions', 2.05],
+	['dandad.svg', 'D&AD', 2.05],
+	['oneshow.png', 'The One Show', 1.76],
+	['clio.svg', 'Clio Awards', 1.03],
+	['adc.svg', 'ADC', 2.05],
+	['andy.png', 'International ANDY Awards', 2.05],
+	['ca.svg', 'Communication Arts', 2.05],
+	['lia.png', 'London International Awards', 0.97],
+	['arrows.svg', 'British Arrows', 1.83],
+	['effie.svg', 'Effie Awards', 1.52],
+	['kinsale.png', 'Shark Awards Kinsale', 1.39],
+	['nyf.png', 'New York Festivals', 0.72],
+	['obie.png', 'OBIE Awards', 2.8],
+	['aicp.svg', 'AICP Awards', 1.09],
+	['ciclope.svg', 'Ciclope Festival', 1.18],
+	['aaa.png', 'American Advertising Awards', 1.63],
+	['mmm.png', 'MM+M Awards', 1.09],
+	['ciff.png', 'Chicago International Film Festival', 1.12],
+	['telly.svg', 'Telly Awards', 2.05],
+	['davey.svg', 'Davey Awards', 1.25],
 ];
 ---
 
@@ -53,15 +66,17 @@ const shows = [
 	</section>
 
 	<section class="shows wrap" aria-label="Award shows">
+		<LaurelBranch side="left" />
 		<ul role="list">
 			{
-				shows.map(([file, name]) => (
+				shows.map(([file, name, h]) => (
 					<li>
-						<img src={link(`/shows/${file}`)} alt={name} loading="lazy" />
+						<img src={link(`/shows/${file}`)} alt={name} loading="lazy" style={`--h: ${h}`} />
 					</li>
 				))
 			}
 		</ul>
+		<LaurelBranch side="right" />
 	</section>
 
 	<section class="wall wrap" aria-label="Work">
@@ -162,7 +177,6 @@ const shows = [
 
 	.portrait img {
 		width: 100%;
-		mix-blend-mode: multiply;
 	}
 
 	.copy {
@@ -193,22 +207,31 @@ const shows = [
 		text-decoration: none;
 	}
 
-	/* The award shows, quiet, under the panel. */
+	/* The award shows, quiet, under the panel, between two gold laurel branches like bookends. */
+	.shows {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(0.75rem, 2.5vw, 2.5rem);
+		padding-top: 1.75rem;
+	}
+
 	.shows ul {
+		flex: 1;
+		max-width: 64rem;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
 		align-items: center;
-		gap: 1rem 2.2rem;
+		gap: 1.1rem 2.2rem;
 		margin: 0;
-		padding: 1.75rem 0 0.5rem;
+		padding: 0.5rem 0;
 		list-style: none;
 	}
 
 	.shows img {
-		height: 2rem;
+		height: calc(var(--h, 2) * 1rem);
 		width: auto;
-		max-width: 6.5rem;
 		object-fit: contain;
 		filter: url(#ink);
 		opacity: 0.55;
@@ -324,7 +347,7 @@ const shows = [
 		}
 
 		.shows img {
-			height: 1.4rem;
+			height: calc(var(--h, 2) * 0.72rem);
 		}
 
 		.shows ul {
