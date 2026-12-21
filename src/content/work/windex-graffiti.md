@@ -5,6 +5,8 @@ order: 8
 client: "Windex"
 project: "Graffiti"
 legacyPath: "/windex-graffiti"
+awards:
+  - "Featured in Vice"
 films:
   - vimeo: "270765718"
 hero:

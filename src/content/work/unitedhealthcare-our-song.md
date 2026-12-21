@@ -15,7 +15,7 @@ films:
   - vimeo: "207563887"
   - vimeo: "207559274"
 awards:
-  - "Cannes Gold Lion, Integrated, 2016"
+  - "Cannes Gold Lion, Integrated"
   - "D&AD"
   - "The One Show"
   - "Clio"

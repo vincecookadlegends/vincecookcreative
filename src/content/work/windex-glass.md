@@ -8,7 +8,7 @@ legacyPath: "/windex"
 films:
   - vimeo: "235795941"
 awards:
-  - "YouTube's ad of the year, by public vote"
+  - "YouTube's ad of the year"
   - "Clio"
 hero:
   src: ../../assets/work/windex-glass/telescope.jpg

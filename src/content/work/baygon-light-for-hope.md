@@ -9,8 +9,8 @@ legacyPath: "/https/vimeocom/637609916"
 films:
   - vimeo: "637609916"
 awards:
-  - "Cannes Lions Bronze, 2021"
-  - "One Show Bronze, 2021"
+  - "Cannes Lions"
+  - "The One Show"
 hero:
   src: ../../assets/work/baygon-light-for-hope/girl.jpg
   alt: "A young girl in the Apayao region of the Philippines"
