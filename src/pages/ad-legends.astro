@@ -1,14 +1,73 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Film from '../components/Film.astro';
+import crestLegends from '../assets/ad-legends/crest-ad-legends.png';
+import crestAcademy from '../assets/ad-legends/crest-academy.png';
+import filmPoster from '../assets/ad-legends/film-poster.jpg';
+import leeClow from '../assets/ad-legends/lee-clow.jpg';
+import johnHegarty from '../assets/ad-legends/john-hegarty.jpg';
+import jimmySmith from '../assets/ad-legends/jimmy-smith.jpg';
+import donnaWeinheim from '../assets/ad-legends/donna-weinheim.jpg';
+import chuckPorter from '../assets/ad-legends/chuck-porter.jpg';
+import tomBurrell from '../assets/ad-legends/tom-burrell.jpg';
+import paulLavoie from '../assets/ad-legends/paul-lavoie.jpg';
+import timMcClure from '../assets/ad-legends/tim-mcclure.jpg';
+import cardThink from '../assets/ad-legends/card-think-different.jpg';
+import cardBeef from '../assets/ad-legends/card-wheres-the-beef.jpg';
+import cardTexas from '../assets/ad-legends/card-dont-mess-with-texas.jpg';
+import cardG from '../assets/ad-legends/card-whats-g.jpg';
+
+const academy = 'https://www.adlegends.ai/academy';
+
+// The Academy faculty and their master classes, as adlegends.ai/academy lists them (read 2026-12-21).
+const faculty = [
+	{ name: 'Lee Clow', firm: 'TBWA\\Media Arts Lab', lesson: 'Think Different', photo: leeClow },
+	{ name: 'Sir John Hegarty', firm: 'BBH, The Garage Soho', lesson: 'An Expression of You', photo: johnHegarty },
+	{ name: 'Jimmy Smith', firm: 'Amusement Park Entertainment', lesson: 'Beyond the Brief', photo: jimmySmith },
+	{ name: 'Donna Weinheim', firm: 'Cliff Freeman', lesson: 'Think Outside Every Box', photo: donnaWeinheim },
+	{ name: 'Chuck Porter', firm: 'Crispin Porter + Bogusky', lesson: 'Is It Interesting?', photo: chuckPorter },
+	{ name: 'Tom Burrell', firm: 'Burrell Communications', lesson: 'Squeeze the Juice', photo: tomBurrell },
+	{ name: 'Paul Lavoie', firm: 'TAXI', lesson: 'Constructive Doubt', photo: paulLavoie },
+	{ name: 'Tim McClure', firm: 'GSD&M', lesson: 'Don’t Mess With Ordinary', photo: timMcClure },
+];
+
+// Title cards from the Academy film: lines the faculty wrote, credited to them, not to Vince.
+const cards = [
+	{ src: cardThink, alt: 'Think different. Lee Clow' },
+	{ src: cardBeef, alt: 'Where’s the beef? Donna Weinheim' },
+	{ src: cardTexas, alt: 'Don’t mess with Texas. Tim McClure' },
+	{ src: cardG, alt: 'What’s G? Jimmy Smith' },
+];
 ---
 
 <Base title="Ad Legends" description="Why Vince Cook co-founded Ad Legends, what he built there, and Ad Legends Academy.">
-	<header class="page-head wrap">
-		<p class="label">Ad Legends</p>
-		<h1>Everyone has AI now. Almost no one has the big idea.</h1>
+	<header class="wrap">
+		<div class="crest-panel">
+			<div class="head">
+				<p class="label">Ad Legends</p>
+				<h1>Everyone has AI now. Almost no one has the big idea.</h1>
+			</div>
+			<div class="crests">
+				<Image
+					src={crestLegends}
+					alt="The Ad Legends crest"
+					widths={[240, 474]}
+					sizes="(min-width: 56rem) 15rem, 38vw"
+					loading="eager"
+				/>
+				<Image
+					src={crestAcademy}
+					alt="The Ad Legends Academy crest"
+					widths={[240, 592]}
+					sizes="(min-width: 56rem) 15rem, 38vw"
+					loading="eager"
+				/>
+			</div>
+		</div>
 	</header>
 
-	<div class="prose wrap">
+	<div class="prose wrap intro">
 		<p>
 			For thirty years I watched great ideas die in conference rooms and good brands settle for fine. Then AI
 			showed up and made fine free.
@@ -20,8 +79,8 @@ import Base from '../layouts/Base.astro';
 			and builds the campaign, in minutes instead of months.
 		</p>
 		<p>
-			My job is creative director of the thing itself: what it does, how it looks, how it feels to use, and
-			whether the work it makes is good enough to put a Legend’s name on.
+			I don’t just creative direct the thing, I build it: I design it and write the code. What it does, how
+			it looks, how it feels to use, and whether the work it makes is good enough to put a Legend’s name on.
 		</p>
 		<p>
 			What I believe: AI is the best tool this business has ever had, and the worst substitute for an idea.
@@ -39,12 +98,92 @@ import Base from '../layouts/Base.astro';
 				Jimmy Smith, Susan Hoffman and more. Students who finish earn Legend Certified, a credential with The
 				Advertising Club of New York. We’re working with universities on pilots for spring 2027.
 			</p>
-			<p><a href="https://adlegends.ai/academy">See the Academy</a></p>
 		</div>
+
+		<div class="film">
+			<Film
+				video="https://www.adlegends.ai/marketing/academy-legends-taught.mp4"
+				title="Legends aren’t born. They’re taught. The Ad Legends Academy film."
+				caption="Legends aren’t born. They’re taught. The Academy film."
+				poster={filmPoster}
+				shape="16 / 9"
+			/>
+		</div>
+
+		<h3 class="sub">The faculty, and the master classes they teach</h3>
+		<ul class="faculty">
+			{
+				faculty.map((f) => (
+					<li>
+						<a href={academy}>
+							<Image src={f.photo} alt="" widths={[300, 600]} sizes="(min-width: 64rem) 16rem, 45vw" />
+							<span class="name">{f.name}</span>
+							<span class="firm">{f.firm}</span>
+							<span class="lesson">{f.lesson}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+
+		<h3 class="sub">You already know their work</h3>
+		<ul class="cards">
+			{
+				cards.map((c) => (
+					<li>
+						<Image src={c.src} alt={c.alt} widths={[640, 1280]} sizes="(min-width: 64rem) 34rem, 100vw" />
+					</li>
+				))
+			}
+		</ul>
+
+		<p class="see"><a href={academy}>See the Academy</a></p>
 	</section>
 </Base>
 
 <style>
+	/* Black, like the Ad Legends brand: its gold crests would vanish on the home page's gold foil. */
+	.crest-panel {
+		display: grid;
+		grid-template-columns: 1.15fr 0.85fr;
+		align-items: center;
+		gap: clamp(2rem, 5vw, 5rem);
+		margin-top: clamp(1rem, 3vw, 2rem);
+		padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 4vw, 4rem);
+		background: radial-gradient(ellipse at 72% 50%, #2a1d0c 0%, #0d0905 62%);
+		color: #f6efe2;
+	}
+
+	.head .label {
+		margin: 0 0 1rem;
+		color: #d8b25e;
+	}
+
+	.head h1 {
+		max-width: 16ch;
+		font-size: clamp(2.25rem, 5vw, 4.5rem);
+		letter-spacing: -0.035em;
+		line-height: 1.02;
+		text-wrap: balance;
+	}
+
+	.crests {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: clamp(0.75rem, 2.5vw, 2rem);
+	}
+
+	.crests img {
+		width: 48%;
+		height: auto;
+		filter: drop-shadow(0 1.2rem 1.6rem rgb(0 0 0 / 0.55));
+	}
+
+	.intro {
+		margin-top: clamp(2.5rem, 6vw, 4.5rem);
+	}
+
 	.academy {
 		padding: 0;
 	}
@@ -54,5 +193,115 @@ import Base from '../layouts/Base.astro';
 		font-weight: 600;
 		letter-spacing: -0.025em;
 		line-height: 1.12;
+	}
+
+	.film {
+		margin-top: clamp(2rem, 5vw, 3.5rem);
+	}
+
+	.sub {
+		margin: clamp(3rem, 7vw, 5rem) 0 1.25rem;
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--quiet);
+	}
+
+	.faculty {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.faculty a {
+		display: flex;
+		flex-direction: column;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.faculty img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		margin-bottom: 0.8rem;
+		background: #0d0905;
+		transition: transform 0.5s ease;
+	}
+
+	.faculty a:hover img {
+		transform: scale(1.02);
+	}
+
+	.name {
+		font-weight: 600;
+		font-size: 1.05rem;
+		line-height: 1.2;
+	}
+
+	.firm {
+		color: var(--quiet);
+		font-size: 0.85rem;
+		line-height: 1.3;
+	}
+
+	.lesson {
+		margin-top: 0.45rem;
+		font-size: 0.95rem;
+		line-height: 1.3;
+	}
+
+	.lesson::before {
+		content: 'Master class: ';
+		color: var(--quiet);
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: clamp(0.5rem, 1.2vw, 1rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.cards img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.see {
+		margin-top: 2rem;
+		font-size: 1.1rem;
+	}
+
+	@media (max-width: 56rem) {
+		.crest-panel {
+			grid-template-columns: 1fr;
+		}
+
+		.crests {
+			justify-content: flex-start;
+		}
+
+		.crests img {
+			width: min(42%, 11rem);
+		}
+
+		.faculty {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 34rem) {
+		.cards {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>
