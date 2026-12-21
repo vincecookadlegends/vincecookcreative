@@ -65,6 +65,11 @@ const chapters = blocks.filter((b) => b.n);
 // Films a story doesn't play itself go in a band of their own.
 const played = new Set(story.filter((b) => b.layout === 'film').map((b) => b.vimeo ?? data.films[0]?.vimeo));
 const films = hasStory ? data.films.filter((f) => !played.has(f.vimeo)) : data.films;
+// Shouts are set as big as their column allows: a long word gets a smaller size, so it never overflows.
+const shoutSize = (text: string) => {
+	const longest = Math.max(...text.split(/\s+/).map((w) => w.length));
+	return `--sz: ${Math.min(22, 58 / (0.52 * longest)).toFixed(2)}vw; --szm: ${Math.min(30, 86 / (0.52 * longest)).toFixed(2)}vw`;
+};
 const filmFor = (vimeo?: string) => data.films.find((f) => f.vimeo === vimeo) ?? data.films[0];
 
 const nextStill = stillFor(next.id) ?? next.data.hero?.src;
@@ -219,7 +224,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 						<section class="blk shout" id={id} data-ch={ch}>
 							{head}
 							<div class="shout-row">
-								<p class="brand-caps foil slam">{curly(b.shout ?? '')}</p>
+								<p class="brand-caps foil slam" style={shoutSize(b.shout ?? '')}>{curly(b.shout ?? '')}</p>
 								{b.after && <p class="after rise">{curly(b.after)}</p>}
 							</div>
 						</section>
@@ -772,7 +777,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	.shout-row .foil {
 		grid-column: 1 / 9;
 		margin: 0;
-		font-size: 22vw;
+		font-size: var(--sz, 22vw);
 		line-height: 0.76;
 	}
 
@@ -1302,7 +1307,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		.shout-row .foil {
-			font-size: 30vw;
+			font-size: var(--szm, 30vw);
 		}
 
 		.after {
