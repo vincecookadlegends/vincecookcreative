@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Case page mockup: Ziploc | Design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:root{
+	--ink:#100905; --quiet:#77716a; --night:#0d0c0b; --cyan:#7cbecc;
+	--foil:linear-gradient(95deg,hsl(26,75%,30%) 0%,hsl(41,82%,56%) 14%,hsl(24,78%,28%) 30%,hsl(42,84%,60%) 50%,hsl(28,74%,32%) 68%,hsl(40,82%,58%) 84%,hsl(26,75%,30%) 100%);
+	--pad:5vw;
+}
+html{scroll-behavior:smooth}
+body{font-family:"Instrument Sans",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;text-wrap:pretty;overflow-x:clip}
+.caps{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:.005em}
+.foil{background-image:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:url(#foil)}
+.defs{position:absolute}
+
+/* Header, as on the site */
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px var(--pad);font-size:15px}
+.top .name{font-family:Archivo;font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:13px}
+.top nav{display:flex;gap:30px;color:var(--quiet)}
+.top nav a:first-child{color:var(--ink)}
+
+/* The chapter bar: drops in once you're past the opener, shows where you are in the story */
+.rail{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:2.2vw;padding:14px var(--pad);background:rgb(255 255 255 / .9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgb(0 0 0 / .08);font:700 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.rail.show{transform:none}
+.rail .who{font-stretch:62%;font-weight:900;font-size:22px;letter-spacing:.01em;margin-right:auto}
+.rail a{position:relative;color:var(--quiet);transition:color .3s;padding:6px 0}
+.rail a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.rail a.on{color:var(--ink)}
+.rail a.on::after{transform:none}
+.rail .bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background-image:var(--foil);filter:url(#foil)}
+
+/* 1. Opener: the brand word, the picture cutting across it, the can't */
+.open{position:relative;padding:2vw var(--pad) 0;min-height:calc(100vh - 80px)}
+.word{font-size:31.5vw;line-height:.78;margin-left:-.04em;white-space:nowrap;position:relative;z-index:1}
+.hero{position:absolute;z-index:2;right:var(--pad);top:9vw;width:31vw;aspect-ratio:4/5;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.open-copy{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) 34vw;gap:4vw;padding:3.2vw 0 6vw}
+.eyebrow{font:700 12px/1.2 Archivo;letter-spacing:.26em;text-transform:uppercase;color:var(--quiet);margin-bottom:1.6rem}
+.open h1{font-size:clamp(2.4rem,5.2vw,6.2rem);line-height:.98;letter-spacing:-.025em;font-weight:650;max-width:12.5ch}
+.scroll-cue{margin-top:2.4rem;display:inline-flex;gap:.7rem;align-items:center;font:700 12px Archivo;letter-spacing:.22em;text-transform:uppercase}
+.scroll-cue::after{content:"";width:1.5px;height:38px;background:var(--ink);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 2. The turn: the can't, answered */
+.turn{padding:4vw var(--pad) 9vw;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 2vw;align-items:end}
+.yup{grid-column:1/-1;font-size:17.5vw;line-height:.8;padding-bottom:4vw;isolation:isolate}
+.lede{grid-column:1/8;font-size:clamp(1.35rem,2.25vw,2.35rem);line-height:1.28;letter-spacing:-.012em;font-weight:500}
+.lede b{font-weight:700}
+.stats{grid-column:9/-1;display:grid;gap:2.2vw;align-self:start;list-style:none;border-top:1.5px solid var(--ink);padding-top:1.4vw}
+.stats li{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:end}
+.stats .n{font-size:clamp(3.4rem,6.4vw,7.6rem);line-height:.8}
+.stats .t{font-size:.95rem;font-weight:600;line-height:1.25;padding-bottom:.35em;max-width:16ch}
+
+/* Chapter heads */
+.chap{position:relative}
+.head{display:grid;grid-template-columns:auto 1fr;gap:2vw;align-items:start;padding:0 var(--pad);margin-bottom:4vw}
+.num{font-size:clamp(4rem,9vw,10rem);line-height:.78}
+.head h2{font-size:clamp(1.9rem,3.6vw,4.2rem);line-height:1;letter-spacing:-.022em;font-weight:650;max-width:17ch;padding-top:.15em}
+
+/* 3. Chapter 1: the film, in the dark */
+.dark{background:var(--night);color:#f3ede2;padding:9vw 0 9vw}
+.dark .num{color:#f3ede2}
+.film{position:relative;margin:0 var(--pad);aspect-ratio:16/9;overflow:hidden;cursor:pointer;background:#000}
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;transition:transform 1.2s}
+.film img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:.62;transition:opacity .5s}
+.film:hover img{opacity:.8}
+.film:hover .tri{transform:scale(1.02)}
+.play{position:absolute;left:50%;top:50%;width:clamp(84px,9vw,138px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;isolation:isolate}
+.play::before{content:"";position:absolute;inset:0;border-radius:50%;background-image:var(--foil);filter:url(#foil)}
+.play svg{position:relative;width:28%;margin-left:8%;fill:var(--ink)}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film-note{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2vw;padding:3vw var(--pad) 0}
+.film-note p{grid-column:6/12;font-size:clamp(1.1rem,1.55vw,1.6rem);line-height:1.42;color:#cfc6b8}
+.film-note .tag{grid-column:1/5;font:700 12px/1.5 Archivo;letter-spacing:.22em;text-transform:uppercase;color:#8b8378}
+
+/* 4. Chapter 2: words flow round the picture */
+.c2{padding:10vw 0 0}
+.flow{padding:0 var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2vw}
+.flow .body{grid-column:3/12;font-size:clamp(1.15rem,1.6vw,1.7rem);line-height:1.5}
+.flow .body figure{float:right;width:38%;margin:0 0 1.6vw 3vw;shape-outside:margin-box;aspect-ratio:2/3;overflow:hidden}
+.flow .body figure img{width:100%;height:100%;object-fit:cover}
+.flow .body p+p{margin-top:1.2em}
+.flow .ask{font-weight:700}
+.hell{clear:both;padding:2vw var(--pad) 1vw;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2vw;align-items:end}
+.hell .caps{grid-column:1/9;font-size:22vw;line-height:.76;isolation:isolate}
+.hell p{grid-column:9/-1;font-size:clamp(1.2rem,1.8vw,1.9rem);font-weight:650;line-height:1.2;padding-bottom:1.6vw;letter-spacing:-.01em}
+
+/* The nine pieces, on the product shots' own blue */
+.pieces{margin-top:8vw;background:var(--cyan);color:#fff;padding:0 0 5vw;overflow:hidden}
+.marquee{display:flex;width:max-content;padding:1.6vw 0;border-bottom:1.5px solid rgba(255,255,255,.55);animation:run 38s linear infinite}
+.marquee span{font-size:clamp(2.2rem,4.4vw,5rem);padding-right:2.4vw;white-space:nowrap}
+.marquee span::after{content:"✦";font-size:.42em;vertical-align:.55em;padding-left:2.4vw;opacity:.8}
+@keyframes run{to{transform:translateX(-50%)}}
+.pieces-row{display:flex;gap:1.4vw;padding:3.4vw var(--pad) 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pieces-row::-webkit-scrollbar{display:none}
+.pieces-row figure{flex:0 0 clamp(220px,25vw,420px);aspect-ratio:4/5;scroll-snap-align:start;overflow:hidden;background:#83c4d1}
+.pieces-row img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pieces-row figure:hover img{transform:scale(1.05) rotate(-1.5deg)}
+.pieces-foot{display:flex;justify-content:space-between;align-items:center;padding:2vw var(--pad) 0;font:700 12px Archivo;letter-spacing:.22em;text-transform:uppercase}
+.pieces-foot .count{font-size:clamp(3rem,6vw,6.8rem);letter-spacing:0}
+.drag{display:flex;gap:.6rem;align-items:center}
+.drag::after{content:"→";font-size:1.4rem;letter-spacing:0}
+
+/* The lookbook, staggered */
+.stagger{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2vw;padding:9vw var(--pad) 10vw;align-items:start}
+.stagger figure{overflow:hidden}
+.stagger img{width:100%;height:100%;object-fit:cover}
+.s1{grid-column:1/6;aspect-ratio:2/3}
+.s2{grid-column:6/10;aspect-ratio:2/3;margin-top:16vw}
+.s3{grid-column:10/13;aspect-ratio:2/3;margin-top:6vw}
+.stagger .note{grid-column:1/6;grid-row:2;font:700 12px/1.6 Archivo;letter-spacing:.22em;text-transform:uppercase;color:var(--quiet);margin-top:-1vw}
+
+/* 5. Chapter 3: one picture, full bleed, words laid on it */
+.bleed{position:relative;height:min(92vh,62vw);overflow:hidden;color:#fff}
+.bleed>img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0 / .72),rgb(0 0 0 / .1) 62%)}
+.bleed .inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:6vw var(--pad)}
+.bleed .head{padding:0;margin:0}
+.bleed .num,.bleed h2{color:#fff}
+.bleed p{max-width:31ch;font-size:clamp(1.2rem,1.9vw,2rem);line-height:1.3;font-weight:550}
+.bleed p b{font-weight:750}
+
+/* 6. Chapter 4: an overlapping pair */
+.c4{padding:10vw 0 9vw}
+.pair{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2vw;padding:0 var(--pad);align-items:start}
+.p1{grid-column:1/9;grid-row:1;aspect-ratio:16/9;overflow:hidden}
+.p2{grid-column:7/13;grid-row:1;margin-top:20vw;aspect-ratio:4/3;overflow:hidden;outline:1.2vw solid #fff;z-index:1}
+.pair img{width:100%;height:100%;object-fit:cover}
+.pair p{grid-column:1/6;grid-row:2;margin-top:-10vw;font-size:clamp(1.2rem,1.9vw,2rem);line-height:1.3;font-weight:550;max-width:22ch}
+
+/* 7. Next case: keep them moving */
+.next{display:block;position:relative;height:min(78vh,52vw);overflow:hidden;color:#fff}
+.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.next:hover img{transform:scale(1.04)}
+.next::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgb(0 0 0 / .7))}
+.next .inner{position:absolute;inset:auto var(--pad) 4vw;z-index:1}
+.next .label{font:700 12px Archivo;letter-spacing:.26em;text-transform:uppercase;display:flex;gap:.8rem;align-items:center}
+.next .label::after{content:"→";font-size:1.3rem;letter-spacing:0;transition:transform .4s}
+.next:hover .label::after{transform:translateX(10px)}
+.next .caps{font-size:17vw;line-height:.8;margin-top:.6vw}
+.next p{font-size:clamp(1.1rem,1.7vw,1.8rem);font-weight:600;margin-top:1vw}
+.foot{display:flex;justify-content:space-between;padding:3vw var(--pad);font-size:14px;color:var(--quiet)}
+
+.mock-note{position:fixed;left:12px;bottom:12px;z-index:99;font:500 12px/1.3 "Instrument Sans",sans-serif;background:#111;color:#fff;padding:8px 12px;border:1px solid #444}
+.mock-note a{text-decoration:underline}
+
+/* Motion, where the browser ties it to scrolling. Everything reads fine without it. */
+@media (prefers-reduced-motion:no-preference){
+	@supports (animation-timeline:view()){
+		.word{animation:drift linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
+		@keyframes drift{to{transform:translateX(-14vw)}}
+		.hero img{animation:lift linear both;animation-timeline:view();animation-range:cover 30% cover 100%}
+		@keyframes lift{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.18) translateY(-6%)}}
+		.reveal{animation:unveil linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+		@keyframes unveil{from{clip-path:inset(18% 0 0 0);transform:translateY(5vw)}to{clip-path:inset(0);transform:none}}
+		.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
+		@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+		.slam{animation:slam linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+		@keyframes slam{from{transform:scale(.72);opacity:.15;letter-spacing:.12em}to{transform:none;opacity:1;letter-spacing:.005em}}
+		.slam{transform-origin:left bottom}
+		.bleed>img{animation:pan linear both;animation-timeline:view()}
+		@keyframes pan{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
+		.p2{animation:float linear both;animation-timeline:view()}
+		@keyframes float{from{transform:translateY(8vw)}to{transform:translateY(-6vw)}}
+		.s2{animation:float linear both;animation-timeline:view()}
+	}
+	.hero{animation:open 1.3s cubic-bezier(.2,.7,.1,1) both .15s}
+	@keyframes open{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+}
+@media (prefers-reduced-motion:reduce){.marquee{animation:none}}
+
+/* Phones and narrow windows */
+@media(max-width:820px){
+	:root{--pad:6vw}
+	.top nav{gap:16px;font-size:14px}
+	.top nav a:nth-child(n+3){display:none}
+	.rail{gap:4vw;font-size:10px;letter-spacing:.1em}
+	.rail a{font-size:0}
+	.rail a::before{content:attr(data-n);font-size:11px}
+	.rail a.on::before{content:attr(data-n) " " attr(data-t)}
+	.open{min-height:0;padding-top:4vw}
+	.word{font-size:33vw}
+	.hero{position:relative;right:auto;top:auto;width:100%;margin-top:-6vw}
+	.open-copy{grid-template-columns:1fr;padding:8vw 0 12vw}
+	.turn{display:block;padding-bottom:16vw}
+	.yup{font-size:21vw;padding-bottom:8vw}
+	.stats{margin-top:12vw;gap:6vw;padding-top:5vw}
+	.head{grid-template-columns:1fr;gap:3vw;margin-bottom:8vw}
+	.dark,.c2,.c4{padding-top:18vw}
+	.dark{padding-bottom:16vw}
+	.film{margin:0}
+	.film-note{display:block;padding-top:7vw}
+	.film-note .tag{margin-bottom:4vw}
+	.flow{display:block}
+	.flow .body figure{float:none;width:100%;margin:0 0 7vw}
+	.hell{display:block;padding-top:12vw}
+	.hell .caps{font-size:30vw}
+	.hell p{margin-top:5vw}
+	.pieces{margin-top:14vw}
+	.pieces-row figure{flex-basis:70vw}
+	.stagger{grid-template-columns:repeat(6,1fr);row-gap:4vw;padding:14vw var(--pad)}
+	.s1{grid-column:1/5}.s2{grid-column:3/7;margin-top:-14vw}.s3{grid-column:1/4;margin-top:-10vw}
+	.stagger .note{grid-row:auto;grid-column:4/7;margin-top:0;align-self:center}
+	.bleed{height:auto}
+	.bleed .inner{min-height:120vw;gap:12vw;padding:12vw var(--pad)}
+	.bleed::after{background:linear-gradient(rgb(0 0 0 / .55),rgb(0 0 0 / .2) 45%,rgb(0 0 0 / .72))}
+	.pair{grid-template-columns:repeat(6,1fr)}
+	.p1{grid-column:1/-1}
+	.p2{grid-column:2/-1;grid-row:2;margin-top:-12vw}
+	.pair p{grid-row:3;grid-column:1/-1;margin-top:7vw}
+	.next{height:118vw}
+	.next .caps{font-size:24vw}
+	.foot{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+	<defs>
+		<filter id="foil" filterUnits="objectBoundingBox" x="0" y="0" width="100%" height="100%">
+			<feTurbulence type="turbulence" baseFrequency="0.02 0.025" numOctaves="5" seed="42" result="warp"></feTurbulence>
+			<feTurbulence type="fractalNoise" baseFrequency="0.6 0.7" numOctaves="1" seed="11" result="grain"></feTurbulence>
+			<feBlend in="warp" in2="grain" mode="screen" result="relief"></feBlend>
+			<feSpecularLighting in="relief" surfaceScale="9" specularConstant="1.6" specularExponent="30" lighting-color="hsl(45,92%,88%)" result="hot"><fePointLight x="-7000" y="-7000" z="4000"></fePointLight></feSpecularLighting>
+			<feSpecularLighting in="relief" surfaceScale="4" specularConstant="0.55" specularExponent="14" lighting-color="hsl(44,84%,92%)" result="soft"><fePointLight x="-4200" y="-4200" z="2400"></fePointLight></feSpecularLighting>
+			<feBlend in="hot" in2="soft" mode="screen" result="shine"></feBlend>
+			<feComposite in="shine" in2="SourceGraphic" operator="in" result="shine-in"></feComposite>
+			<feBlend in="SourceGraphic" in2="shine-in" mode="soft-light" result="lit"></feBlend>
+			<feColorMatrix in="lit" type="matrix" values="1.22 0.14 0.04 0 0  0.18 1.20 0.10 0 0  0.06 0.16 0.40 0 0  0 0 0 1 0"></feColorMatrix>
+		</filter>
+	</defs>
+</svg>
+
+<header class="top">
+	<a class="name" href="../">Vince Cook</a>
+	<nav><a href="../">Work</a><a href="#">Speaking</a><a href="#">Ad Legends</a><a href="#">About</a></nav>
+</header>
+
+<nav class="rail" aria-label="Chapters">
+	<span class="who caps">Ziploc</span>
+	<a href="#c1" data-n="01" data-t="The drop">01 The drop</a>
+	<a href="#c2" data-n="02" data-t="The collection">02 The collection</a>
+	<a href="#c3" data-n="03" data-t="The hunt">03 The hunt</a>
+	<a href="#c4" data-n="04" data-t="The store">04 The store</a>
+	<span class="bar"></span>
+</nav>
+
+<main>
+	<section class="open">
+		<div class="word caps" aria-hidden="true">Ziploc</div>
+		<figure class="hero"><img src="img/ziploc/look-green.jpg" alt="A model in a clear Ziploc sun visor and a Ziploc sweatshirt"></figure>
+		<div class="open-copy">
+			<div>
+				<p class="eyebrow">Ziploc × BEAMS · Found in Translation</p>
+				<h1>You can’t turn a sandwich bag into a fashion brand.</h1>
+				<a class="scroll-cue" href="#turn">The story</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="turn" id="turn">
+		<p class="yup caps foil slam">Yup, you can.</p>
+		<p class="lede rise">Especially when you partner with a fashion brand like <b>BEAMS Japan</b>. Then you partner with <b>Google Translate</b> and <b>Fred Segal</b> to launch it in the US in a fashion drop called Found in Translation.</p>
+		<ul class="stats rise" role="list">
+			<li><span class="n caps">1st</span><span class="t">socially driven LA drop of its kind, the week before Coachella</span></li>
+			<li><span class="n caps">9</span><span class="t">couture pieces made from Ziploc bags</span></li>
+			<li><span class="n caps">10 min</span><span class="t">to sell out the entire collection</span></li>
+		</ul>
+	</section>
+
+	<section class="chap dark" id="c1">
+		<div class="head rise"><span class="num caps">01</span><h2>The Google Translate fashion drop story.</h2></div>
+		<div class="film reveal" role="button" tabindex="0" aria-label="Play the film" data-vimeo="799336052">
+			<div class="tri"><img src="img/ziploc/look-bend.jpg" alt=""><img src="img/ziploc/look-backpack.jpg" alt=""><img src="img/ziploc/look-umbrella.jpg" alt=""></div>
+			<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+		</div>
+		<div class="film-note">
+			<p class="tag rise">Case film</p>
+			<p class="rise">We used the Japanese street wear to activate a city-wide hunt for the “freshest virtual drop ever imagined,” and seeded a suite of lightweight, razor-sharp assets among the micro-influencers, keeping our style-seeking Gen Z and Millennial audience on their toes.</p>
+		</div>
+	</section>
+
+	<section class="chap c2" id="c2">
+		<div class="head rise"><span class="num caps">02</span><h2>The BEAMS × Ziploc couture collection.</h2></div>
+		<div class="flow">
+			<div class="body">
+				<figure class="reveal"><img src="img/ziploc/look-pockets.jpg" alt="A model in a white coat with clear Ziploc pockets"></figure>
+				<p class="rise">Upcycling and remaking are the brand essence of BEAMS COUTURE, a BEAMS private label that uses vintage parts and dead stock to create one-of-a-kind fashion pieces.</p>
+				<p class="rise">The collection is nine pieces: a sun visor, cap, fanny pack, backpack, tote bag, shoulder bag, pouch, apron and umbrella. Through meticulous handwork, Ziploc brand bags were taken apart and sewn together to take on new life as wearable fashion items.</p>
+				<p class="rise ask">So were they well received?</p>
+			</div>
+		</div>
+		<div class="hell">
+			<p class="caps foil slam">Hell yes.</p>
+			<p class="rise">The entire collection sold out in 10 minutes.</p>
+		</div>
+
+		<div class="pieces">
+			<div class="marquee caps" aria-hidden="true">
+				<span>Sun visor</span><span>Cap</span><span>Fanny pack</span><span>Backpack</span><span>Tote bag</span><span>Shoulder bag</span><span>Pouch</span><span>Apron</span><span>Umbrella</span>
+				<span>Sun visor</span><span>Cap</span><span>Fanny pack</span><span>Backpack</span><span>Tote bag</span><span>Shoulder bag</span><span>Pouch</span><span>Apron</span><span>Umbrella</span>
+			</div>
+			<div class="pieces-row" tabindex="0" aria-label="The collection">
+				<figure><img src="img/ziploc/tote.jpg" alt="Clear Ziploc tote bag"></figure>
+				<figure><img src="img/ziploc/sacoche-sq.jpg" alt="Ziploc shoulder bag"></figure>
+				<figure><img src="img/ziploc/purse.jpg" alt="Clear Ziploc clasp purse"></figure>
+				<figure><img src="img/ziploc/umbrella-sq.jpg" alt="Clear Ziploc umbrella"></figure>
+				<figure><img src="img/ziploc/messenger.jpg" alt="Canvas messenger bag with a Ziploc zip"></figure>
+				<figure><img src="img/ziploc/pouch.jpg" alt="Ziploc pouch"></figure>
+			</div>
+			<div class="pieces-foot"><span class="count caps">9 pieces</span><span class="drag">Drag</span></div>
+		</div>
+
+		<div class="stagger">
+			<figure class="s1 reveal"><img src="img/ziploc/look-visor.jpg" alt="A model in a Ziploc sun visor and blue track jacket"></figure>
+			<figure class="s2"><img src="img/ziploc/look-tote.jpg" alt="A model holding a clear Ziploc tote"></figure>
+			<figure class="s3 reveal"><img src="img/ziploc/look-umbrella.jpg" alt="A model under a clear Ziploc umbrella"></figure>
+			<p class="note rise">BEAMS COUTURE<br>Lookbook</p>
+		</div>
+	</section>
+
+	<section class="chap bleed" id="c3">
+		<img src="img/ziploc/posters.jpg" alt="A wall of Found in Translation posters going up on a city street">
+		<div class="inner">
+			<div class="head rise"><span class="num caps">03</span><h2>Shoppable posters that used Google Translate for clues.</h2></div>
+			<p class="rise">Our hints required savvy use of Google Translate, hidden in Japanese, to hunt for clues. <b>It wasn’t an easy solve.</b></p>
+		</div>
+	</section>
+
+	<section class="chap c4" id="c4">
+		<div class="head rise"><span class="num caps">04</span><h2>To find an exclusive retail experience at Fred Segal.</h2></div>
+		<div class="pair">
+			<figure class="p1 reveal"><img src="img/ziploc/fred-segal.jpg" alt="The Fred Segal storefront"></figure>
+			<figure class="p2"><img src="img/ziploc/store.jpg" alt="The Ziploc x BEAMS shop inside Fred Segal"></figure>
+			<p class="rise">But those who solved it got an exclusive entrance into our retail store at Fred Segal.</p>
+		</div>
+	</section>
+
+	<a class="next" href="#">
+		<img src="img/ziploc/next-army.jpg" alt="" style="object-position:50% 30%">
+		<div class="inner">
+			<span class="label">Next</span>
+			<p class="caps">U.S. Army</p>
+			<p>You can’t make finding a job almost impossible.</p>
+		</div>
+	</a>
+</main>
+
+<footer class="foot"><span>Vince Cook</span><span>Email</span></footer>
+<div class="mock-note">Case page mockup: Ziploc · <a href="./">All directions</a></div>
+
+<script>
+// Play the film only when asked.
+document.querySelectorAll('.film').forEach((f) => {
+	const go = () => {
+		if (f.querySelector('iframe')) return;
+		const i = document.createElement('iframe');
+		i.src = 'https://player.vimeo.com/video/' + f.dataset.vimeo + '?autoplay=1&dnt=1';
+		i.allow = 'autoplay; fullscreen; picture-in-picture';
+		f.append(i);
+	};
+	f.addEventListener('click', go);
+	f.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go()));
+});
+// Light up the chapter you're reading.
+const links = [...document.querySelectorAll('.rail a')];
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+	if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('.chap').forEach((s) => io.observe(s));
+// Show the bar past the opener, and fill its gold line as you read.
+const rail = document.querySelector('.rail');
+new IntersectionObserver(([e]) => rail.classList.toggle('show', !e.isIntersecting)).observe(document.querySelector('.open-copy'));
+addEventListener('scroll', () => {
+	const h = document.documentElement;
+	rail.style.setProperty('--p', (h.scrollTop / (h.scrollHeight - innerHeight)).toFixed(4));
+}, { passive: true });
+</script>
+</body>
+</html>
