@@ -41,6 +41,12 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   every old Squarespace URL.
 - Case studies are an Astro content collection with a `format` of `campaign` or `piece`; films are
   Vimeo embeds that load only on play.
+- Case pages (agreed 2026-12-20, from the Ziploc mockup in `public/explore/case-ziploc.html`) scroll as a
+  story: the client's name filling the width with a photo cutting across it, the can't, then chapters,
+  then the next case in wall order. A case file can carry `hero`, `turn` (the can't answered in gold),
+  `lede`, `results` and a `story` of blocks laid out as film, flow, shout, strip, stagger, bleed or pair
+  (see `src/content.config.ts`). Without a story, the page shows its Markdown text and films in the same
+  frame. Ziploc is the model; give other cases a story as their pictures turn up.
 - Contact is an email link only: no form, no public phone number.
 - Keep every case study for now; Vince cuts later. Most copy is about ten years old and needs his
   update before launch.
