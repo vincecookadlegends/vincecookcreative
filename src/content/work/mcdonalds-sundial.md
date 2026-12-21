@@ -11,6 +11,16 @@ films:
 awards:
   - "Clio Hall of Fame"
   - "Several Grand Prix"
+  - "Cannes Lions"
+  - "D&AD"
+  - "The One Show"
+  - "ADC"
+  - "ANDY"
+  - "LIA"
+  - "New York Festivals"
+  - "Kinsale Shark"
+  - "OBIE"
+  - "American Advertising Awards"
 hero:
   src: ../../assets/work/mcdonalds-sundial/still.jpg
   alt: "The McDonald's Sundial billboard in Chicago, its arm casting a shadow toward the breakfast items"

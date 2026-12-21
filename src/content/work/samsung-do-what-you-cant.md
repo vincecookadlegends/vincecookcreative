@@ -16,6 +16,15 @@ films:
   - vimeo: "213284151"
 awards:
   - "7 Cannes Lions"
+  - "D&AD"
+  - "The One Show"
+  - "Clio"
+  - "ADC"
+  - "ANDY"
+  - "LIA"
+  - "New York Festivals"
+  - "Kinsale Shark"
+  - "American Advertising Awards"
 hero:
   src: ../../assets/work/samsung-do-what-you-cant/headset-trees.jpg
   alt: "An ostrich wearing a Samsung Gear VR headset in the desert"

@@ -9,6 +9,9 @@ films:
   - vimeo: "122795941"
 awards:
   - "Grand Prix, Film"
+  - "New York Festivals"
+  - "Kinsale Shark"
+  - "American Advertising Awards"
 hero:
   src: ../../assets/work/mcdonalds-academy-awards/hero.jpg
   alt: "A frame of the film: swimmer + ocean + da dum + da dum"

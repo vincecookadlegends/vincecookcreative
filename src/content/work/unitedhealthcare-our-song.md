@@ -16,6 +16,14 @@ films:
   - vimeo: "207559274"
 awards:
   - "Cannes Gold Lion, Integrated, 2016"
+  - "D&AD"
+  - "The One Show"
+  - "Clio"
+  - "ADC"
+  - "LIA"
+  - "New York Festivals"
+  - "Kinsale Shark"
+  - "American Advertising Awards"
 hero:
   src: ../../assets/work/unitedhealthcare-our-song/lift.jpg
   alt: "A couple attempting the Dirty Dancing lift in their living room"

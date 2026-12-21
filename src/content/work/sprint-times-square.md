@@ -11,6 +11,7 @@ awards:
   - "Cannes Lions"
   - "The One Show"
   - "Clio"
+  - "ADC"
   - "LIA"
   - "American Advertising Awards"
 ---

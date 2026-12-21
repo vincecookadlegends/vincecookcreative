@@ -9,6 +9,7 @@ films:
   - vimeo: "235795941"
 awards:
   - "YouTube's ad of the year, by public vote"
+  - "Clio"
 hero:
   src: ../../assets/work/windex-glass/telescope.jpg
   alt: "A girl looks through a telescope at her bedroom window while her father watches"

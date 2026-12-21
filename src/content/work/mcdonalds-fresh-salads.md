@@ -12,10 +12,12 @@ awards:
   - "D&AD"
   - "The One Show"
   - "Clio"
+  - "ADC"
   - "ANDY"
   - "LIA"
   - "New York Festivals"
   - "Kinsale Shark"
+  - "OBIE"
   - "American Advertising Awards"
 hero:
   src: ../../assets/work/mcdonalds-fresh-salads/board.jpg
