@@ -44,7 +44,7 @@ story:
     pictures:
       - src: ../../assets/work/army-special-forces/gondola.jpg
         alt: "A mountain gondola wrapped in a Take a Brochure sign, over snowy peaks"
-  - layout: bleed
+  - layout: flow
     title: "Across the sky."
     short: "The plane"
     text:
@@ -52,7 +52,6 @@ story:
     pictures:
       - src: ../../assets/work/army-special-forces/plane.jpg
         alt: "A small plane towing a Take a Brochure banner across the sky"
-        position: "60% 50%"
   - layout: shout
     title: "Did it work?"
     shout: "Well, that's classified."

@@ -104,7 +104,7 @@ story:
         alt: "Unbox your phone: a Galaxy S8 under the sea with a whale and a diver"
       - src: ../../assets/work/samsung-do-what-you-cant/unbox-astronaut.jpg
         alt: "Unbox your phone: a Galaxy S8 in space with an astronaut"
-  - layout: bleed
+  - layout: flow
     title: "We bought all of Times Square."
     short: "Times Square"
     text:
@@ -112,7 +112,6 @@ story:
     pictures:
       - src: ../../assets/work/samsung-do-what-you-cant/times-square.jpg
         alt: "A whale swimming across every screen in Times Square"
-        position: "50% 45%"
 ---
 
 The story above is the case. The original text, from the old site, for reference:

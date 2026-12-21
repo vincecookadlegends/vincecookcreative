@@ -73,7 +73,7 @@ story:
         alt: "A model holding a clear Ziploc tote"
       - src: ../../assets/work/ziploc-found-in-translation/look-umbrella.jpg
         alt: "A model under a clear Ziploc umbrella"
-  - layout: bleed
+  - layout: flow
     title: "Shoppable posters that used Google Translate for clues."
     short: "The hunt"
     text:
