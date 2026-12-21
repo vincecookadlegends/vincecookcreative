@@ -30,5 +30,7 @@ export default defineConfig({
 		...legacy,
 		'/awards': to('/about/'),
 		'/home': to('/'),
+		// The Sprint helicopter piece was cut; its old page was empty anyway.
+		'/sprint-120db': to('/'),
 	},
 });

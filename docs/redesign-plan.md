@@ -229,8 +229,8 @@ wording won, then the page's. Changed from the old page: Windex is "over a glass
 Salads is "grow a salad on an ad". The Abbott story now names Abbott as the client.
 
 Not imported: the Sprint helicopter tile ("You can't broadcast a live call under a helicopter")
-links to an empty page on the old site, so it is a draft with no film yet; a hidden
-`/allstate-fatherhood` page is also empty.
+linked to an empty page on the old site; Vince cut it on 2026-12-20, and `/sprint-120db` redirects
+home. A hidden `/allstate-fatherhood` page is also empty.
 
 Stills to replace with real photos: Ziploc and Army (none), Baygon and Windex Graffiti (title cards).
 
@@ -255,5 +255,5 @@ Stills to replace with real photos: Ziploc and Army (none), Baygon and Windex Gr
    `docs/copy-draft.md`.
 5. Any recent work (2019 onward) that should become new case studies.
 6. Finding the clean stills and source photos on the laptop.
-7. The Sprint helicopter piece: Vimeo id and a few lines, or drop it.
+7. ~~The Sprint helicopter piece~~: cut by Vince, 2026-12-20.
 8. Confirm the public email address in `src/site.ts`.
