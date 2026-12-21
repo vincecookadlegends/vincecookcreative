@@ -160,20 +160,6 @@ const shows: [string, string, number][] = [
 		background: radial-gradient(closest-side, #ddb65c 0%, #ddb65c 55%, rgb(221 182 92 / 0) 100%);
 	}
 
-	/* A soft shadow under the chair, so it sits on the gold. */
-	.portrait::after {
-		content: '';
-		position: absolute;
-		left: 26%;
-		right: 26%;
-		top: 88%;
-		height: 6%;
-		z-index: -1;
-		border-radius: 50%;
-		background: rgb(70 40 6 / 0.55);
-		filter: blur(12px);
-	}
-
 	.portrait img {
 		width: 100%;
 		mix-blend-mode: multiply;
