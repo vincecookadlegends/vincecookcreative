@@ -215,7 +215,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 					return (
 						<section class:list={['blk', 'flow', { cont: !b.n }]} id={id} data-ch={ch}>
 							{head}
-							<div class="flow-body">
+							<div class:list={['flow-body', { bare: !p1 }]}>
 								{pic(p1, '(min-width: 52rem) 30vw, 100vw', 'reveal')}
 								{text}
 								{b.ask && <p class="ask rise">{curly(b.ask)}</p>}
@@ -763,6 +763,21 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.ask {
 		font-weight: 700;
+	}
+
+	/* A flow with no picture is a list of lines, set big and heavy, like a type-only film. */
+	.flow-body.bare p {
+		margin: 0 0 0.5em;
+		font-size: clamp(1.7rem, 3.4vw, 3.6rem);
+		font-weight: 800;
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+		color: #4a4a4a;
+	}
+
+	.flow-body.bare .ask {
+		margin-top: 1.2em;
+		color: var(--ink, #111);
 	}
 
 	/* shout */
