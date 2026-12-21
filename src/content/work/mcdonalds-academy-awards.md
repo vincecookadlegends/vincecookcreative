@@ -35,9 +35,10 @@ story:
       - "**Big Apple + big ape + normal-sized lady.**"
       - "**Alien + candy + long distance phone call.**"
       - "**12 bad guys + 1 good cop + 2 bare feet.**"
-      - "**Fava beans + chianti + people.**"
-      - "**Yo + Adriiia.**"
-      - "**You talkin’ to me + you talkin’.**"
+      - "**Fava beans + chianti + people for dinner.**"
+      - "**Yo + Adriiiaaaaan.**"
+      - "**Pastrami + yes + yes + YES.**"
+      - "**You talkin’ to me + you talkin’ to me + you talkin’ to me.**"
     ask: "And the last one?"
   - layout: shout
     shout: "Sesame seed bun."
