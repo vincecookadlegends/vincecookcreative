@@ -6,8 +6,7 @@ import Laurel from '../components/Laurel.astro';
 import { getWall, stillFor, brandOf } from '../lib/work';
 import { curly } from '../lib/typeset';
 import { link } from '../lib/link';
-// Cut out so he sits on the gold at full strength; the white wall, seat and floor shadow still take the gold.
-import portrait from '../assets/portrait-seated-cut.png';
+import portrait from '../assets/portrait-seated.jpg';
 
 const wall = await getWall();
 
@@ -177,6 +176,7 @@ const shows: [string, string, number][] = [
 
 	.portrait img {
 		width: 100%;
+		mix-blend-mode: multiply;
 	}
 
 	.copy {
