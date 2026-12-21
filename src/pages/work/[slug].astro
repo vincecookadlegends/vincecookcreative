@@ -67,8 +67,12 @@ const played = new Set(story.filter((b) => b.layout === 'film').map((b) => b.vim
 const films = hasStory ? data.films.filter((f) => !played.has(f.vimeo)) : data.films;
 // Shouts are set as big as their column allows: a long word gets a smaller size, so it never overflows.
 const shoutSize = (text: string) => {
-	const longest = Math.max(...text.split(/\s+/).map((w) => w.length));
-	return `--sz: ${Math.min(22, 58 / (0.52 * longest)).toFixed(2)}vw; --szm: ${Math.min(30, 86 / (0.52 * longest)).toFixed(2)}vw`;
+	const words = text.split(/\s+/).filter(Boolean);
+	const longest = Math.max(...words.map((w) => w.length));
+	// More words means more lines: keep a long shout from running taller than the screen.
+	const sz = Math.min(22, 58 / (0.52 * longest), 50 / words.length);
+	const szm = Math.min(30, 86 / (0.52 * longest), 75 / words.length);
+	return `--sz: ${sz.toFixed(2)}vw; --szm: ${szm.toFixed(2)}vw`;
 };
 const filmFor = (vimeo?: string) => data.films.find((f) => f.vimeo === vimeo) ?? data.films[0];
 
