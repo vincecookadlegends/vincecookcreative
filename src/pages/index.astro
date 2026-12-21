@@ -197,10 +197,16 @@ const shows: [string, string, number][] = [
 		line-height: 1.42;
 	}
 
+	/* The sign-off, in the headline's condensed caps. */
 	.by {
-		margin: 1.1rem 0 0;
-		font-size: 0.85rem;
-		font-weight: 600;
+		margin: 1.3rem 0 0;
+		font-family: var(--display);
+		font-stretch: 62%;
+		font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+		font-weight: 900;
+		line-height: 1;
+		letter-spacing: 0.01em;
+		text-transform: uppercase;
 	}
 
 	.by a {

@@ -26,7 +26,9 @@ const year = new Date().getFullYear();
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-		<link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+		<link rel="icon" href={link('/favicon.ico')} sizes="48x48" />
+		<link rel="icon" type="image/png" href={link('/favicon.png')} sizes="192x192" />
+		<link rel="apple-touch-icon" href={link('/apple-touch-icon.png')} />
 		{import.meta.env.PUBLIC_NOINDEX === 'true' && <meta name="robots" content="noindex, nofollow" />}
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
@@ -92,11 +94,14 @@ const year = new Date().getFullYear();
 		font-size: 0.95rem;
 	}
 
+	/* His name, in the headline's condensed caps: the one place the site says it. */
 	.name {
 		font-family: var(--display);
-		font-size: 0.8rem;
-		font-weight: 700;
-		letter-spacing: 0.22em;
+		font-stretch: 62%;
+		font-size: 1.75rem;
+		font-weight: 900;
+		line-height: 1;
+		letter-spacing: 0.01em;
 		text-transform: uppercase;
 		text-decoration: none;
 	}
