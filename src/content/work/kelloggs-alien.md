@@ -3,6 +3,7 @@ cant: "You can't reform a flesh-eating alien with cereal."
 format: piece
 order: 7
 client: "Kellogg's Raisin Bran Crunch"
+brand: "Kellogg's"
 project: "Alien"
 legacyPath: "/kelloggs-alien"
 films:

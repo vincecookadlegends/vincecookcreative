@@ -30,8 +30,13 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
 
 The plan is in `docs/redesign-plan.md`: read it before building anything. In short:
 
-- Direction "The Can't List": the home page is a typographic list of the "You can't …" lines,
-  campaigns first, then single pieces; each line links to its case study.
+- Home (replaced "The Can't List" on 2026-12-20, after seven rounds of mockups in `public/explore/`):
+  a gold foil panel with "DO WHAT YOU CAN'T." stacked in condensed caps, his lead-in paragraph and the
+  seated portrait; a quiet row of award show logos; then a wall of tiles, each with the client's name in
+  big white caps over its still, the "You can't …" line and its top award. Order is `wallOrder` in
+  `src/lib/work.ts`. Client names stay in type, not logos (his call). The foil filter borrows the Ad
+  Legends foil (`src/components/FoilDefs.astro`); the type is Archivo, not Poppins, so the brands rhyme
+  without matching.
 - Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/about`, `/404`, plus redirects from
   every old Squarespace URL.
 - Case studies are an Astro content collection with a `format` of `campaign` or `piece`; films are

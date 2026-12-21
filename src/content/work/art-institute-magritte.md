@@ -3,6 +3,7 @@ cant: "You can't make everyone an art critic."
 format: campaign
 order: 6
 client: "The Art Institute of Chicago"
+brand: "Art Institute"
 project: "Magritte"
 legacyPath: "/the-woodhouse"
 films:

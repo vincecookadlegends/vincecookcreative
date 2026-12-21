@@ -1,12 +1,15 @@
 /* Only the upright font file: the site uses no italics. */
 @import '@fontsource-variable/instrument-sans/index.css';
+/* Archivo with its width axis: the condensed caps of the headline and the client names. */
+@import '@fontsource-variable/archivo/wdth.css';
 
 :root {
-	--ground: #f3f1ec;
+	--ground: #ffffff;
 	--ink: #141414;
 	--quiet: #8b8882;
 	--rule: #d9d5cd;
 	--font: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+	--display: 'Archivo Variable', 'Arial Narrow', sans-serif;
 	--gutter: clamp(1.25rem, 4vw, 3.5rem);
 	--measure: 38rem;
 	color-scheme: light;
@@ -107,6 +110,16 @@ h3 {
 		transition: none !important;
 		animation: none !important;
 	}
+}
+
+/* Client names in condensed caps: the home wall and the case pages. */
+.brand-caps {
+	font-family: var(--display);
+	font-stretch: 62%;
+	font-weight: 900;
+	text-transform: uppercase;
+	line-height: 0.9;
+	letter-spacing: 0.005em;
 }
 
 /* Text pages: About, Speaking, Ad Legends */

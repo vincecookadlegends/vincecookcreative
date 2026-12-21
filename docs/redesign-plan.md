@@ -59,6 +59,11 @@ Items still open are listed at the bottom.
 9. The Rebel + Abbott page thanked "a large global tech company" as the client. Fixed: it names
    Abbott.
 
+> Update 2026-12-20: after seven rounds of mockups Vince chose a new home page: a gold foil panel
+> (stacked "DO WHAT YOU CAN'T.", the lead-in paragraph, the seated portrait), award show logos, and a
+> wall of tiles with client names in big caps. It replaces the list below on the home page; the
+> "You can't …" lines live on as each tile's line and each case page's headline. See AGENTS.md.
+
 ## Direction: "The Can't List"
 
 The home page is the list. Each case study is one line set large in type:

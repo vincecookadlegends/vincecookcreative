@@ -10,6 +10,43 @@ export async function getWork(): Promise<Work[]> {
 	return all.sort((a, b) => rank[a.data.format] - rank[b.data.format] || a.data.order - b.data.order);
 }
 
+/**
+ * The order of the home wall: the best known work first, campaigns and single pieces mixed.
+ * Anything not named here follows, in its usual order.
+ */
+const wallOrder = [
+	'samsung-do-what-you-cant',
+	'mcdonalds-sundial',
+	'unitedhealthcare-our-song',
+	'att-believe',
+	'windex-glass',
+	'sprint-times-square',
+	'kelloggs-alien',
+	'baygon-light-for-hope',
+	'art-institute-magritte',
+	'off-repellent-bouquet',
+	'mcdonalds-academy-awards',
+	'abbott-rebel-wilson',
+	'mcdonalds-fresh-salads',
+	'sprint-crash-test',
+	'ziploc-found-in-translation',
+	'windex-graffiti',
+	'army-special-forces',
+	'off-the-street-club',
+];
+
+export async function getWall(): Promise<Work[]> {
+	const work = await getWork();
+	const rank = (w: Work) => {
+		const i = wallOrder.indexOf(w.id);
+		return i === -1 ? wallOrder.length : i;
+	};
+	return work.map((w, i) => ({ w, i })).sort((a, b) => rank(a.w) - rank(b.w) || a.i - b.i).map(({ w }) => w);
+}
+
+/** The name set in caps for a case study. */
+export const brandOf = (w: Work) => w.data.brand ?? w.data.client;
+
 export const runs = [
 	{ format: 'campaign', label: 'Campaigns' },
 	{ format: 'piece', label: 'Single pieces' },
