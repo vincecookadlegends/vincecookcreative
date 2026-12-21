@@ -7,7 +7,7 @@ project: "Two Cities"
 legacyPath: "/off-the-street-club-chicago"
 films:
   - vimeo: "207751016"
-  - vimeo: "159839790"
+  - vimeo: "360034521"
 awards:
   - "American Advertising Awards"
 hero:
@@ -64,18 +64,16 @@ story:
       - src: ../../assets/work/off-the-street-club/applause.jpg
         alt: "Guests at their table during the fundraiser"
   - layout: film
-    title: "Shot in Chicago."
-    short: "The series"
-    label: "Shot in Chicago"
-    vimeo: "159839790"
+    title: "Two kids. A few blocks apart."
+    short: "The donor film"
+    label: "The donor film"
+    vimeo: "360034521"
     text:
-      - "To raise more awareness and keep people giving, we made Shot in Chicago, a short film series about two lives lived only blocks apart."
+      - "The film for donors: two kids growing up only blocks apart, in two different Chicagos."
     pictures:
       - src: ../../assets/work/off-the-street-club/shot-field.jpg
         alt: ""
-      - src: ../../assets/work/off-the-street-club/shot-hoop.jpg
-        alt: ""
-      - src: ../../assets/work/off-the-street-club/shot-subway.jpg
+      - src: ../../assets/work/off-the-street-club/one-park.jpg
         alt: ""
   - layout: bleed
     title: "One Chicago."
