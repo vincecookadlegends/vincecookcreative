@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { site } from '../site';
 import { link, sitePath } from '../lib/link';
 import FoilDefs from '../components/FoilDefs.astro';
+import SocialIcon from '../components/SocialIcon.astro';
 
 interface Props {
 	/** Page title; the site name is added after it. Leave out on the home page. */
@@ -64,7 +65,15 @@ const year = new Date().getFullYear();
 				<a href={`mailto:${site.email}`}>{site.email}</a>
 			</p>
 			<ul class="links">
-				{site.links.map((l) => <li><a href={l.href} rel="me">{l.label}</a></li>)}
+				{
+					site.links.map((l) => (
+						<li>
+							<a href={l.href} rel="me" aria-label={l.label} title={l.label}>
+								<SocialIcon name={l.icon} />
+							</a>
+						</li>
+					))
+				}
 			</ul>
 			<p class="small">© {year} {site.name}</p>
 		</footer>
@@ -128,8 +137,8 @@ const year = new Date().getFullYear();
 	.site-footer {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.5rem 2rem;
+		align-items: center;
+		gap: 0.75rem 2rem;
 		margin-top: clamp(4rem, 10vw, 8rem);
 		padding-block: 2rem 2.5rem;
 		border-top: 1px solid var(--rule);
@@ -146,15 +155,24 @@ const year = new Date().getFullYear();
 
 	.links {
 		display: flex;
-		gap: 1.5rem;
+		align-self: center;
+		gap: 1.1rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.links a {
+		display: block;
+		padding: 0.2rem;
 		color: var(--quiet);
 		text-decoration: none;
+	}
+
+	.links svg {
+		display: block;
+		width: 1.4rem;
+		height: 1.4rem;
 	}
 
 	.links a:hover {

@@ -1,0 +1,43 @@
+---
+// Outline brand icons from Tabler Icons 3.61 (MIT, © Paweł Kuna), copied in so the site needs no package.
+interface Props {
+	name: 'linkedin' | 'instagram' | 'facebook' | 'pinterest' | 'vimeo';
+}
+const paths: Record<Props['name'], string[]> = {
+	linkedin: [
+		'M8 11v5',
+		'M8 8v.01',
+		'M12 16v-5',
+		'M16 16v-3a2 2 0 1 0 -4 0',
+		'M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10',
+	],
+	instagram: [
+		'M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10',
+		'M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0',
+		'M17 7v.01',
+	],
+	facebook: ['M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3'],
+	pinterest: [
+		'M8 20l4 -9',
+		'M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7',
+		'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
+	],
+	vimeo: [
+		'M3 8.5l1 1s1.5 -1.102 2 -.5c.509 .609 1.863 7.65 2.5 9c.556 1.184 1.978 2.89 4 1.5c2 -1.5 7.5 -5.5 8.5 -11.5c.444 -2.661 -1 -4 -2.5 -4c-2 0 -4.047 1.202 -4.5 4c2.05 -1.254 2.551 1 1.5 3c-1.052 2 -2 3 -2.5 3c-.49 0 -.924 -1.165 -1.5 -3.5c-.59 -2.42 -.5 -6.5 -3 -6.5s-5.5 4.5 -5.5 4.5',
+	],
+};
+---
+
+<svg
+	viewBox="0 0 24 24"
+	width="24"
+	height="24"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="1.75"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+>
+	{paths[Astro.props.name].map((d) => <path d={d} />)}
+</svg>
