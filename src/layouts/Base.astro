@@ -17,7 +17,7 @@ const { title, description = site.description, tone } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
 const path = sitePath(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>
-	href === '/' ? path === '/' || path.startsWith('/work') : path.startsWith(href);
+	href === '/#work' ? path === '/' || path.startsWith('/work') : path.startsWith(href);
 const year = new Date().getFullYear();
 ---
 

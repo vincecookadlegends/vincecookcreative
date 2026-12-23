@@ -14,28 +14,29 @@ const wall = await getWall();
 const isWide = (i: number) => i % 5 === 0 && wall.length - i !== 3;
 
 // The award shows behind the record, as their own logos, each with a height in rem that gives it
-// about the same visual weight as the others (wide logos shorter, tall ones taller).
-const shows: [string, string, number][] = [
-	['cannes.png', 'Cannes Lions', 2.05],
-	['dandad.svg', 'D&AD', 2.05],
-	['oneshow.png', 'The One Show', 1.76],
-	['clio.svg', 'Clio Awards', 1.03],
-	['adc.svg', 'ADC', 2.05],
-	['andy.png', 'International ANDY Awards', 2.05],
-	['ca.svg', 'Communication Arts', 2.05],
-	['lia.png', 'London International Awards', 0.97],
-	['arrows.svg', 'British Arrows', 1.83],
-	['effie.svg', 'Effie Awards', 1.52],
-	['kinsale.png', 'Shark Awards Kinsale', 1.39],
-	['nyf.png', 'New York Festivals', 0.72],
-	['obie.png', 'OBIE Awards', 2.8],
-	['aicp.svg', 'AICP Awards', 1.09],
-	['ciclope.svg', 'Ciclope Festival', 1.18],
-	['aaa.png', 'American Advertising Awards', 1.63],
-	['mmm.png', 'MM+M Awards', 1.09],
-	['ciff.png', 'Chicago International Film Festival', 1.12],
-	['telly.svg', 'Telly Awards', 2.05],
-	['davey.svg', 'Davey Awards', 1.25],
+// about the same visual weight as the others (wide logos shorter, tall ones taller), then its
+// width over its height, so its space is held while it loads and #work stays put.
+const shows: [string, string, number, number][] = [
+	['cannes.png', 'Cannes Lions', 2.05, 0.96],
+	['dandad.svg', 'D&AD', 2.05, 0.824],
+	['oneshow.png', 'The One Show', 1.76, 1.351],
+	['clio.svg', 'Clio Awards', 1.03, 3.946],
+	['adc.svg', 'ADC', 2.05, 1.0],
+	['andy.png', 'International ANDY Awards', 2.05, 0.89],
+	['ca.svg', 'Communication Arts', 2.05, 1.0],
+	['lia.png', 'London International Awards', 0.97, 4.476],
+	['arrows.svg', 'British Arrows', 1.83, 1.256],
+	['effie.svg', 'Effie Awards', 1.52, 1.807],
+	['kinsale.png', 'Shark Awards Kinsale', 1.39, 1.776],
+	['nyf.png', 'New York Festivals', 0.72, 12.798],
+	['obie.png', 'OBIE Awards', 2.8, 0.324],
+	['aicp.svg', 'AICP Awards', 1.09, 3.537],
+	['ciclope.svg', 'Ciclope Festival', 1.18, 3.024],
+	['aaa.png', 'American Advertising Awards', 1.63, 1.591],
+	['mmm.png', 'MM+M Awards', 1.09, 3.466],
+	['ciff.png', 'Chicago International Film Festival', 1.12, 3.153],
+	['telly.svg', 'Telly Awards', 2.05, 0.971],
+	['davey.svg', 'Davey Awards', 1.25, 2.672],
 ];
 ---
 
@@ -46,9 +47,9 @@ const shows: [string, string, number][] = [
 		<LaurelBranch side="left" />
 		<ul role="list">
 			{
-				shows.map(([file, name, h]) => (
+				shows.map(([file, name, h, ratio]) => (
 					<li>
-						<img src={link(`/shows/${file}`)} alt={name} loading="lazy" style={`--h: ${h}`} />
+						<img src={link(`/shows/${file}`)} alt={name} loading="lazy" style={`--h: ${h}; aspect-ratio: ${ratio}`} />
 					</li>
 				))
 			}
@@ -56,7 +57,7 @@ const shows: [string, string, number][] = [
 		<LaurelBranch side="right" />
 	</section>
 
-	<section class="wall wrap" aria-label="Work">
+	<section class="wall wrap" id="work" aria-label="Work">
 		{
 			wall.map((w, i) => {
 				const still = stillFor(w.id);
@@ -90,6 +91,13 @@ const shows: [string, string, number][] = [
 </Base>
 
 <style>
+	/* "Work" in the header glides down to the wall. */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html) {
+			scroll-behavior: smooth;
+		}
+	}
+
 	/* The award shows, quiet, under the opener, between two laurel branches like bookends. */
 	.shows {
 		display: flex;

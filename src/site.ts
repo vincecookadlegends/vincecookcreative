@@ -22,7 +22,7 @@ export const site = {
 		{ figure: 'Yellow Pencil', label: 'D&AD' },
 	],
 	nav: [
-		{ label: 'Work', href: '/' },
+		{ label: 'Work', href: '/#work' },
 		{ label: 'Speaking', href: '/speaking/' },
 		{ label: 'Ad Legends', href: '/ad-legends/' },
 		{ label: 'About', href: '/about/' },
