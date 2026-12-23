@@ -61,7 +61,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - The seated photo in the opener (`src/assets/vince-cutout.png`) is the current one, supplied by Vince on
   2026-12-23. Cut to the same canvas and feet as before, so
   `src/data/opener.json` and the chair's shadow still fit.
-- Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/off-the-clock` (his own work: flip film, mosaic),
+- Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/off-the-clock` (his own work: the lying-down film and mosaic),
   `/off-the-clock/photography`, `/about`, `/404`, plus redirects from every old Squarespace URL. The plan for the rest
   of Off the clock is in `docs/off-the-clock-plan.md`.
 - Case studies are an Astro content collection with a `format` of `campaign` or `piece`; films are

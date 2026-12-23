@@ -1,38 +1,42 @@
 ---
-// The flip film: every picture of Vince lying down, cut so he never moves while the world behind him changes.
-// Frames are in public/flip (01.webp, and 01-s.webp for phones); places, years and how long each holds
-// (milliseconds) are in src/data/lying-down.json. Never set a hold under 320: faster is a strobe.
+// The speed run: every horizontal picture of Vince lying down, each shown whole and as he shot it, one after another
+// and very fast. Frames are in public/flip (01.webp, and 01-s.webp for phones); places and years are in
+// src/data/lying-down.json. Never set PACE under 170: more than six cuts a second can set off a seizure.
 import data from '../data/lying-down.json';
 import { link } from '../lib/link';
 
-const frames = data.film as [string, number, number][];
+const PACE = 170;
+const frames = data.film as [string, number][];
 const [place, year] = frames[0];
 ---
 
-<figure class="flip" data-base={link('/flip/')} data-frames={JSON.stringify(frames)}>
+<figure class="flip" data-base={link('/flip/')} data-frames={JSON.stringify(frames)} data-pace={PACE}>
 	<button type="button" class="screen" aria-label="Pause the film">
 		<img
 			src={link('/flip/01.webp')}
-			srcset={`${link('/flip/01-s.webp')} 720w, ${link('/flip/01.webp')} 1280w`}
-			sizes="100vw"
-			width="1280"
-			height="853"
-			alt={`Vince Cook flat on his back in ${frames.length - 1} places, one after another. He stays in the same spot while the world behind him changes, from Istanbul in 2015 to Miami Beach in 2026.`}
+			srcset={`${link('/flip/01-s.webp')} 640w, ${link('/flip/01.webp')} 1200w`}
+			sizes="(min-width: 48rem) 65vw, 100vw"
+			width="1200"
+			height="900"
+			alt={`${frames.length} pictures of Vince Cook flat on his back, one after another, very fast, from Istanbul in 2015 to Miami Beach in 2026.`}
 		/>
 	</button>
 	<figcaption aria-hidden="true">
-		<span class="display place">{place}</span>
+		<span class="place">{place}</span>
 		<span class="display year">{year}</span>
 	</figcaption>
 </figure>
 
 <script>
 	for (const el of document.querySelectorAll<HTMLElement>('.flip')) {
-		const frames: [string, number, number][] = JSON.parse(el.dataset.frames!);
+		const frames: [string, number][] = JSON.parse(el.dataset.frames!);
 		const button = el.querySelector<HTMLButtonElement>('.screen')!;
 		const first = button.querySelector('img')!;
 		const place = el.querySelector('.place')!;
 		const year = el.querySelector('.year')!;
+		const pace = Number(el.dataset.pace);
+		// The first and last pictures hold; the rest run.
+		const hold = (i: number) => (i === 0 ? 700 : i === frames.length - 1 ? 1800 : pace);
 		const small = matchMedia('(max-width: 40rem)').matches ? '-s' : '';
 		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const pics: HTMLImageElement[] = [first];
@@ -51,17 +55,20 @@ const [place, year] = frames[0];
 			button.append(img);
 			pics[i] = img;
 		};
+		// Enough pictures are in for the run to start without stumbling.
+		const ready = () => pics.filter(Boolean).length >= Math.min(24, frames.length);
 		let loading = false;
 		const loadAll = async () => {
 			if (loading) return;
 			loading = true;
-			for (let i = 1; i < frames.length; i += 4) {
-				await Promise.allSettled([0, 1, 2, 3].filter((n) => i + n < frames.length).map((n) => load(i + n)));
+			for (let i = 1; i < frames.length; i += 6) {
+				await Promise.allSettled([0, 1, 2, 3, 4, 5].filter((n) => i + n < frames.length).map((n) => load(i + n)));
 			}
 		};
 
 		const show = (i: number) => {
-			pics[at]?.classList.remove('on');
+			pics[at].classList.remove('on');
+			first.classList.add('off');
 			at = i;
 			pics[at].classList.add('on');
 			place.textContent = frames[at][0];
@@ -69,10 +76,11 @@ const [place, year] = frames[0];
 		};
 		const step = () => {
 			const next = (at + 1) % frames.length;
-			if (pics[next]) show(next);
-			play(pics[next] ? frames[at][2] : 150);
+			const go = pics[next] && (at > 0 || ready());
+			if (go) show(next);
+			play(go ? hold(at) : 150);
 		};
-		const play = (wait = frames[at][2]) => {
+		const play = (wait = hold(at)) => {
 			clearTimeout(timer);
 			if (!paused && seen) timer = window.setTimeout(step, wait);
 		};
@@ -113,32 +121,28 @@ const [place, year] = frames[0];
 		position: relative;
 		display: block;
 		width: 100%;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: 4 / 3;
 		padding: 0;
 		border: 0;
-		overflow: hidden;
-		background: #111;
+		background: none;
 		cursor: pointer;
 	}
 
+	/* Whole, never cropped: the few that are a touch wider stand on the same bottom edge. */
 	.screen :global(img) {
 		position: absolute;
 		inset: 0;
 		width: 100%;
 		height: 100%;
-		object-fit: cover;
+		object-fit: contain;
 		object-position: 50% 100%;
 		visibility: hidden;
 	}
 
 	/* Before the script runs, and without it, the first picture stands. */
-	.screen img:first-child,
+	.screen img:first-child:not(:global(.off)),
 	.screen :global(img.on) {
 		visibility: visible;
-	}
-
-	.screen :global(img.on) {
-		z-index: 1;
 	}
 
 	/* The play button, when paused. */
@@ -162,27 +166,39 @@ const [place, year] = frames[0];
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 1.5rem;
-		margin-top: clamp(0.8rem, 1.6vw, 1.4rem);
-		font-size: clamp(1.25rem, 3.4vw, 3.4rem);
+		margin-top: 0.8rem;
 	}
 
 	.place {
+		font-weight: 600;
 		/* Two lines' room on a phone, so a long name never moves the page. */
-		min-height: 1.9em;
+		min-height: 3.2em;
 	}
 
 	.year {
+		font-size: clamp(2rem, 6vw, 6rem);
+		line-height: 1;
 		font-variant-numeric: tabular-nums;
 	}
 
+	/* On a wide screen the whole picture fits the window, and the years run up beside it, level with its top. */
 	@media (min-width: 48rem) {
-		.screen {
-			aspect-ratio: 16 / 9;
+		.flip {
+			display: grid;
+			grid-template-columns: minmax(0, calc(82svh * 4 / 3)) minmax(13rem, 1fr);
+			gap: clamp(1rem, 2vw, 1.75rem);
+			align-items: start;
 		}
 
-		.place {
-			min-height: 0;
-			white-space: nowrap;
+		figcaption {
+			flex-direction: column-reverse;
+			align-items: flex-start;
+			gap: 0.6rem;
+			margin: 0;
+		}
+
+		.year {
+			margin: -0.12em 0 0 -0.04em;
 		}
 	}
 </style>

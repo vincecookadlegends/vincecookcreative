@@ -5,22 +5,30 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 
 ## Built
 
-- **Flip film** (`src/components/Flip.astro`), his idea: every picture cut so he stays in the same spot while the world
-  changes. 51 frames in `public/flip/`, two sizes; places and hold times in `src/data/lying-down.json`. No hold under
-  320 ms. It ends on the word POSSIBLE. A video copy for posting is in `upload/flip/` (not in git).
+- **The film** (`src/components/Flip.astro`), his idea, second version (2026-12-23): a speed run. Every horizontal
+  picture shown whole and as he shot it, one after another, very fast. 74 frames in `public/flip/`, two sizes; places
+  and years in `src/data/lying-down.json`. 170 ms a picture, and never under: more cuts than that can set off a
+  seizure. It ends on the word POSSIBLE. The first version cut each picture so he never moved; he found the frames
+  piling up odd, so don't go back to it. The video in `upload/flip/` (not in git) is still that first version.
 - **Mosaic**: 49 pictures in `src/assets/lying-down/`, same data file. Order matters: the big and tall tiles fill six
   columns and two columns with no holes. Any change means checking the last rows at both widths.
-- Himmafushi in the Maldives, with a woman beside him, is in with his OK (2026-12-23). Not used: a beach in Winnetka
-  and two with a friend, until he says so.
+- Himmafushi in the Maldives, with a woman beside him, is in. He has said yes to all the people in his own
+  photos, from 2026-12-23 on.
 - **180°** (`src/components/Sky.astro`), his side-by-side idea: 30 skies joined into one, run by the time of day each was
   taken (8:39 am to 9:15 pm, 2021 to 2025), with "Turn it over" to stand the upside-down half on its feet. Pictures in
   `src/assets/photography/sky/` are scaled and trimmed a little so both horizons line up near 15% and 80% of the height;
   a new one must be prepared the same way. Places and times in `src/data/sky.json`. The people in these pictures
   are family or people he knows; he cleared all of them on 2026-12-23.
-- **Italy, Provence, Spain** (2005, 2004, 2003, by the cameras' own dates; Google's 2007 is the upload date) are
-  mosaics too, built from his albums of those names plus his "some of my favorites". Layouts, picture descriptions and
-  each trip's `story` are in `src/data/trips.ts`; `captions` there takes his words for a single picture. An empty story
-  shows a spot on the dev server only. No pictures of children or recognizable strangers went in without his OK.
+  He has many more than 30, from around the world (his note, 2026-12-23). Google Photos has them, but its search only
+  reaches back to June 2023 and then stops answering. The way in: on his iPhone, Photos, Media Types, Panoramas, select
+  all, then AirDrop to the Mac or Save to Files in an iCloud Drive folder.
+- **Mexico, Italy, First days, Provence, Spain** (2008, 2005, 2005, 2004, 2003, by the cameras' own dates; Google's
+  2007 is the upload date) are mosaics of everything in his albums of those names plus "some of my favorites", at his
+  ask: put them all in and see. Only doubles of the same shot are out. Each trip's `story` and its pictures, in the
+  order taken, are in `src/data/trips.ts`: one line a picture. Delete a line and the mosaic closes up by itself
+  (`src/lib/mosaic.ts`); `big: true` makes one large, `caption` takes his words for it. The dev server numbers the
+  pictures, so he can drop repeats by number, and shows a spot where a story is missing; the public site shows neither.
+  One picture of a baby undressed was left out on purpose: keep it off the public site.
 - **Namibia** is a mosaic (his note: less scrolling), every picture whole; the layout is a tree in
   `photography.astro`, one for desktop and one for phones, and sizes itself. Pictures open in `Viewer.astro`, shared
   with the lying-down page. His story of the Procter & Gamble project sits above it, and below it a spot for his diary

@@ -1,77 +1,63 @@
 ---
-// A mosaic of pictures, every one whole, none cropped, fitted edge to edge. A layout is a tree: a name is a picture,
-// "row" sets its parts side by side at one height, "col" stacks them at one width. Change it freely; the sizes work
-// themselves out. `wide` is the desktop layout, `narrow` the one for phones; both must hold the same pictures.
+// A mosaic of pictures, every one whole, none cropped. It lays itself out (see src/lib/mosaic.ts) unless it is given
+// its own `wide` and `narrow` layouts, one for desktop and one for phones.
 import { getImage, Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { pack, place, shape, type Node, type Picture } from '../lib/mosaic';
 
-export type Node = string | { row: Node[] } | { col: Node[] };
 interface Props {
 	/** Folder under src/assets/photography. */
 	dir: string;
-	alts: Record<string, string>;
-	captions?: Record<string, string>;
-	wide: Node;
-	narrow: Node;
+	pictures: Picture[];
+	wide?: Node;
+	narrow?: Node;
+	/** Numbers every picture, for choosing between them. */
+	numbers?: boolean;
 }
-const { dir, alts, captions = {}, wide, narrow } = Astro.props;
+const { dir, pictures, numbers = false } = Astro.props;
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photography/**/*.jpg', { eager: true });
-const at = (path: string) => files[`../assets/photography/${path}.jpg`].default;
+const at = (name: string) => files[`../assets/photography/${dir}/${name}.jpg`].default;
+const of = (name: string) => at(name).width / at(name).height;
 
-const shape = (n: Node): number => {
-	if (typeof n === 'string') return at(`${dir}/${n}`).width / at(`${dir}/${n}`).height;
-	if ('row' in n) return n.row.reduce((sum, c) => sum + shape(c), 0);
-	return 1 / n.col.reduce((sum, c) => sum + 1 / shape(c), 0);
-};
-/** Where each picture sits, in percent of the whole: left, top, width, height. */
-const place = (n: Node, x = 0, y = 0, w = 100, h = 100, out: Record<string, number[]> = {}) => {
-	if (typeof n === 'string') out[n] = [x, y, w, h];
-	else if ('row' in n)
-		for (const c of n.row) {
-			const cw = (w * shape(c)) / shape(n);
-			place(c, x, y, cw, h, out);
-			x += cw;
-		}
-	else
-		for (const c of n.col) {
-			const ch = (h * shape(n)) / shape(c);
-			place(c, x, y, w, ch, out);
-			y += ch;
-		}
-	return out;
-};
-const W = place(wide);
-const N = place(narrow);
+const wide = Astro.props.wide ?? pack(pictures, of);
+const narrow = Astro.props.narrow ?? pack(pictures, of, true);
+const W = place(wide, of);
+const N = place(narrow, of);
+const missing = pictures.filter((p) => !W[p.name] || !N[p.name]).map((p) => p.name);
+if (missing.length) throw new Error(`Mosaic "${dir}": not in both layouts: ${missing.join(', ')}`);
+
 const spot = (r: number[], k: string) => ['l', 't', 'w', 'h'].map((s, i) => `--${k}${s}:${r[i].toFixed(3)}%`).join(';');
 const mosaic = await Promise.all(
-	Object.keys(W).map(async (name) => {
-		const src = at(`${dir}/${name}`);
+	pictures.map(async (p) => {
+		const src = at(p.name);
 		const full = await getImage({ src, width: Math.min(2000, src.width), quality: 82 });
-		return { name, src, full, alt: alts[name], w: W[name], n: N[name] };
+		const w = W[p.name];
+		const n = N[p.name];
+		// Small tiles don't need the big sizes.
+		const most = w[2] > 35 || n[2] > 95 ? 1800 : 800;
+		return { ...p, src, full, w, n, widths: [240, 480, 800, 1200, 1800].filter((x) => x <= src.width && x <= most) };
 	}),
 );
-
-const missing = Object.keys(alts).filter((n) => !W[n] || !N[n]);
-if (missing.length) throw new Error(`Mosaic "${dir}": not in both layouts: ${missing.join(', ')}`);
 ---
 
 <ul
 	class="mosaic"
 	role="list"
-	style={`--wide:${shape(wide).toFixed(4)};--narrow:${shape(narrow).toFixed(4)}`}
+	style={`--wide:${shape(wide, of).toFixed(4)};--narrow:${shape(narrow, of).toFixed(4)}`}
 >
 	{
-		mosaic.map((m) => (
+		mosaic.map((m, i) => (
 			<li style={`${spot(m.w, 'w')};${spot(m.n, 'n')}`}>
-				<a href={m.full.src} data-view={captions[m.name] ?? ''} data-w={m.full.attributes.width} data-h={m.full.attributes.height}>
+				<a href={m.full.src} data-view={m.caption ?? ''} data-w={m.full.attributes.width} data-h={m.full.attributes.height}>
 					<Image
 						src={m.src}
 						alt={m.alt}
-						widths={[240, 480, 800, 1200, 1800].filter((w) => w <= m.src.width)}
+						widths={m.widths}
 						sizes={`(min-width: 48rem) ${Math.ceil(m.w[2])}vw, ${Math.ceil(m.n[2])}vw`}
 						quality={80}
 					/>
+					{numbers && <span class="number">{i + 1}</span>}
 				</a>
 			</li>
 		))
@@ -95,6 +81,17 @@ if (missing.length) throw new Error(`Mosaic "${dir}": not in both layouts: ${mis
 		width: var(--nw);
 		height: var(--nh);
 		padding: 2px;
+	}
+
+	.number {
+		position: absolute;
+		left: 2px;
+		top: 2px;
+		padding: 0.1em 0.45em;
+		background: var(--yellow);
+		color: #000;
+		font-size: 0.8rem;
+		font-weight: 700;
 	}
 
 	.mosaic a {
