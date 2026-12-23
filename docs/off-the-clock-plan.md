@@ -15,11 +15,13 @@ of something enormous. The line, in the site's own voice: **You can't lie down o
 1. `/off-the-clock/`: the lying-down mosaic, full width, 30 to 40 pictures, each with its place.
    Click one to see it whole. Below it, three big doors to the galleries.
 2. `/off-the-clock/photography/`: his photographs, in four chapters (his additions, 2026-12-23):
-   - **Namibia** opens it: the ones he singled out.
-   - **180°**: his panoramas, never shown before. One at a time, filling the height of the
-     screen and running past both sides, so you drag or swipe to look around, starting in the middle. A small version
-     underneath shows the whole picture.
-   - **Army**: his army photos. What they are, and who is in them, is still to be confirmed.
+   - **Namibia** opens it: portraits, hands and evening light, July 2007. Mostly people, so mostly close and quiet.
+   - **180°**: his own form, never shown before. Tall, not wide: he sweeps the phone from the horizon behind him,
+     over his head, to the horizon in front, so there is land at both ends, the top one upside down, and the whole
+     sky between. Full width, one after another. You scroll down out of an upside-down world, through the
+     sky, and land on your feet. Place and year sit at the landing. The page itself does the work; no controls.
+   - **Army**: portraits and machines he shot himself in May 2004, on the set of "Cut from the same cloth", and later
+     put in a book for the generals. His stills only: the film is the director's.
    - **Around the world**: the best single pictures from everywhere else, place and year underneath.
    Eight to twelve pictures a chapter, each shown whole.
 3. `/off-the-clock/design/`: buildings, interiors and objects. A few projects told as short stories
@@ -33,7 +35,8 @@ The home page gets one band under the work wall, a strip of the lying-down pictu
 - Same frame as the rest of the site: twelve columns, Poppins, black and white, yellow rationed.
 - Pictures are never cropped in a gallery. The mosaic may crop to squares, never cutting Vince off.
 - Edited hard: fewer, better pictures. A gallery with under eight good pieces waits.
-- Original files, not Instagram downloads. No generated pictures.
+- Original files wherever they exist. An Instagram copy (about 1080 pixels) will do for a small mosaic tile when it is
+  the only one. No generated pictures.
 - This repo and the test site are public. Unseen pictures stay out of both until Vince has picked them and
   said they can go up.
 - Strip location data from every photo before it goes in.
@@ -44,8 +47,9 @@ The home page gets one band under the work wall, a strip of the lying-down pictu
 
 1. The lying-down mosaic (material exists).
 2. Design, starting with Lake Huyck (pictures exist; needs his story).
-3. Photography: about eight landscape panoramas are on the drive, 2020 to 2026; Namibia, army and the rest
-   need his picks from Photos.
+3. Photography. Found in his Google Photos, 2026-12-23: the Namibia album (55), three army pictures, dozens of 180°
+   shots at full size, and uncropped originals of many of the lying-down pictures. The army book itself is not found
+   yet. His picks come first; the faces in Namibia, mostly children, need his word on permission.
 4. Art (none found on the drive yet; needs photos of the pieces).
 
 None of this holds up moving the domain.
