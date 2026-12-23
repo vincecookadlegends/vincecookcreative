@@ -43,7 +43,8 @@ const shows: [string, string, number, number][] = [
 <Base tone="yellow">
 	<Opener />
 
-	<section class="shows wrap" aria-label="Award shows">
+	<section class="credits" aria-label="Award shows">
+		<div class="shows wrap">
 		<LaurelBranch side="left" />
 		<ul role="list">
 			{
@@ -55,6 +56,7 @@ const shows: [string, string, number, number][] = [
 			}
 		</ul>
 		<LaurelBranch side="right" />
+		</div>
 	</section>
 
 	<section class="wall wrap" id="work" aria-label="Work">
@@ -98,13 +100,21 @@ const shows: [string, string, number, number][] = [
 		}
 	}
 
-	/* The award shows, quiet, under the opener, between two laurel branches like bookends. */
+	/* The award shows sign off the opener, on the same yellow, between two laurel branches like bookends. */
+	.credits {
+		background: var(--yellow);
+		padding-bottom: clamp(2rem, 3.5vw, 3.25rem);
+	}
+
+	.credits :global(.laurel-branch) {
+		opacity: 0.8;
+	}
+
 	.shows {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: clamp(0.75rem, 2.5vw, 2.5rem);
-		padding-top: 1.75rem;
 	}
 
 	.shows ul {
@@ -125,7 +135,7 @@ const shows: [string, string, number, number][] = [
 		width: auto;
 		object-fit: contain;
 		filter: url(#ink);
-		opacity: 0.55;
+		opacity: 0.8;
 	}
 
 	/* The work: every piece as a tile, the client's name big over the picture. */
@@ -133,7 +143,7 @@ const shows: [string, string, number, number][] = [
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 3vw 2vw;
-		padding-block: 2.5vw 2rem;
+		padding-block: clamp(1.4rem, 2.5vw, 3rem) 2rem;
 	}
 
 	.tile {

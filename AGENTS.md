@@ -32,8 +32,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 
 - Home (opener agreed 2026-12-23, after three rounds on a design canvas): "Do what you can't." on flat yellow
   (`--yellow`, #FFD400), Vince sitting on the words with his chair's shadow, his lead-in and what he does
-  (`src/components/Opener.astro`; one composition for desktop, a stacked one for phones). Then a quiet row of
-  award show logos and a wall of tiles, each with the client's name big and white over its still, the
+  (`src/components/Opener.astro`; one composition for desktop, a stacked one for phones). The
+  award show logos sign it off on the same yellow. Then, on white, a wall of tiles, each with the client's name big and white over its still, the
   "You can't …" line and its top award. Order is `wallOrder` in `src/lib/work.ts`. Client names stay in type,
   not logos (his call).
 - Type is Poppins everywhere, in sentence case; `.display` (ExtraBold, tight) is the big type. The opener's
