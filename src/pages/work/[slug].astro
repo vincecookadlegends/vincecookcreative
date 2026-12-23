@@ -188,7 +188,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 							<Image
 								src={p.src}
 								alt={p.alt}
-								widths={[480, 800, 1200, 1800]}
+								widths={[480, 800, 1200, 1800, 2400]}
 								sizes={sizes}
 								style={p.position && `object-position: ${p.position}`}
 							/>
@@ -221,12 +221,18 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 					);
 				}
 				if (b.layout === 'flow') {
+					// Several short lines and no picture: a list, with a hairline over each.
+					const lines = !p1 && b.text.length > 2 && b.text.every((t) => t.length < 75);
+					// The picture leads: a sharp wide one runs the page's width, a squarer one ten columns.
+					// A tall one, or one too small to blow up, takes half the page beside the chapter's head.
+					const ratio = p1 ? p1.src.width / p1.src.height : 0;
+					const fit = !p1 ? '' : p1.src.width < 1000 || ratio < 1.1 ? 'half' : ratio < 1.45 ? 'ten' : 'full';
 					return (
-						<section class:list={['blk', 'flow', { cont: !b.n }]} id={id} data-ch={ch}>
+						<section class:list={['blk', 'flow', fit, { cont: !b.n }]} id={id} data-ch={ch}>
 							{head}
-							<div class:list={['flow-body', { bare: !p1 }]}>
-								{pic(p1, '(min-width: 52rem) 30vw, 100vw', 'reveal')}
-								{text}
+							{pic(p1, `(min-width: 52rem) ${fit === 'half' ? '48vw' : '94vw'}, 100vw`, 'flow-pic reveal')}
+							<div class:list={['flow-body', { bare: !p1, lines }]}>
+								{lines ? b.text.map((t) => <p class="rise" set:html={inline(t.replaceAll('+ ', '+\u00a0'))} />) : text}
 								{b.ask && <p class="ask rise">{headline(b.ask)}</p>}
 							</div>
 						</section>
@@ -593,15 +599,15 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		position: relative;
 		z-index: 2;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 31vw;
-		grid-template-areas: 'copy hero';
-		gap: 4vw;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 2vw;
 		margin-top: calc(var(--size) * var(--ov) * -1);
 		padding-bottom: 3.5vw;
 	}
 
 	.hero {
-		grid-area: hero;
+		grid-column: 9 / -1;
+		grid-row: 1;
 		margin: 0;
 		aspect-ratio: 4 / 5;
 		overflow: hidden;
@@ -615,7 +621,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	}
 
 	.open-copy {
-		grid-area: copy;
+		grid-column: 1 / 9;
+		grid-row: 1;
 		padding: calc(var(--size) * var(--ov) + 3vw) 0 2vw;
 	}
 
@@ -628,7 +635,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	}
 
 	h1 {
-		max-width: 13ch;
+		max-width: 18.5ch;
 		font-size: clamp(2.1rem, 4.6vw, 5.6rem);
 		line-height: 1.02;
 		letter-spacing: -0.035em;
@@ -688,7 +695,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	.stats {
 		grid-column: 9 / -1;
 		display: grid;
-		gap: 2.2vw;
+		grid-template-columns: auto 1fr;
+		gap: 2.2vw 1.1rem;
 		margin: 0;
 		padding: 1.4vw 0 0;
 		list-style: none;
@@ -697,9 +705,9 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.stats li {
 		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 1.1rem;
-		align-items: end;
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
+		align-items: last baseline;
 	}
 
 	.sn {
@@ -709,7 +717,6 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.st {
 		max-width: 16ch;
-		padding-bottom: 0.35em;
 		font-size: 0.85rem;
 		font-weight: 600;
 		line-height: 1.25;
@@ -759,6 +766,41 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	.stagger + .flow.cont,
 	.strip + .flow.cont {
 		padding-top: 7vw;
+	}
+
+	/* The page's grid: twelve columns, 2vw apart. Story text starts on column 3. Anything set beside
+	   something big (the opener's photo, the results, a shout's side note) starts on
+	   column 9, and small type beside big type shares its last baseline. */
+
+	/* A chapter that opens on white, straight after white, gets a bold rule over it and room on both sides.
+	   Anywhere else the edge of a color band already marks the break. */
+	.blk:is(.flow, .pair, .stagger, .shout) + .blk[id]:is(.flow, .pair, .stagger, .shout) {
+		padding-top: 9vw;
+	}
+
+	.blk:is(.flow, .pair, .stagger, .shout) + .blk[id]:is(.flow, .pair, .stagger, .shout) .chead {
+		position: relative;
+		padding-top: 3.5vw;
+	}
+
+	.blk:is(.flow, .pair, .stagger, .shout) + .blk[id]:is(.flow, .pair, .stagger, .shout) .chead::before {
+		content: '';
+		position: absolute;
+		inset: 0 var(--pad) auto;
+		height: clamp(4px, 0.4vw, 7px);
+		background: var(--ink, #111);
+	}
+
+	@media (min-width: 52.01rem) {
+		/* Beside a half-page picture the head is six columns wide; its rule still crosses all twelve. */
+		.blk:is(.flow, .pair, .stagger, .shout) + .blk.half[id] .chead::before {
+			inset: 0 auto auto 0;
+			width: calc(200% + 2vw);
+		}
+
+		.blk:is(.flow, .pair, .stagger, .shout) + .blk.half[id] .flow-pic {
+			margin-top: 3.5vw;
+		}
 	}
 
 	.chead {
@@ -829,6 +871,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
 		gap: 2vw;
+		align-items: first baseline;
 		padding: 3vw var(--pad) 0;
 	}
 
@@ -841,11 +884,11 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	}
 
 	.film-note .tag {
-		grid-column: 1 / 5;
+		grid-column: 1 / 3;
 	}
 
 	.film-text {
-		grid-column: 6 / 12;
+		grid-column: 3 / 9;
 		font-size: clamp(1.1rem, 1.55vw, 1.6rem);
 		line-height: 1.42;
 		color: #cfc6b8;
@@ -866,25 +909,62 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		padding: 3vw var(--pad) 0;
 	}
 
-	/* flow: words wrap round a tall picture */
+	/* flow: a big picture, then the words */
 	.flow-body {
-		margin-left: 16.6%;
-		padding: 0 var(--pad);
+		/* Starts on column 3 of the page's twelve. */
+		padding: 0 var(--pad) 0 calc(var(--pad) + (100% - 2 * var(--pad) + 2vw) / 6);
 		font-size: clamp(1.15rem, 1.6vw, 1.7rem);
 		line-height: 1.5;
 	}
 
-	.flow-body::after {
-		content: '';
-		display: block;
-		clear: both;
+	.flow-body:not(.bare) p {
+		max-width: 36em;
 	}
 
-	.flow-body figure {
-		float: right;
-		width: 42%;
-		margin: 0 0 1.6vw 3vw;
-		shape-outside: margin-box;
+	.flow-pic {
+		margin: 0 var(--pad) 2.6vw;
+	}
+
+	.flow-pic img {
+		width: 100%;
+	}
+
+	/* Ten columns, from column 3, over the words. */
+	.ten .flow-pic {
+		margin-left: calc(var(--pad) + (100% - 2 * var(--pad) + 2vw) / 6);
+	}
+
+	@media (min-width: 52.01rem) {
+		/* Columns 7 to 12: the picture starts level with the chapter number, the words end level with it. */
+		.half {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+			column-gap: 2vw;
+			padding-inline: var(--pad);
+		}
+
+		.half .chead {
+			grid-column: 1 / 7;
+			align-self: start;
+			padding-inline: 0;
+		}
+
+		.half .flow-pic {
+			grid-column: 7 / -1;
+			grid-row: 1 / 3;
+			margin: 0;
+		}
+
+		.half .flow-body {
+			grid-column: 3 / 7;
+			align-self: end;
+			padding: 0;
+		}
+
+		.half .flow-body p:last-child {
+			margin-bottom: -0.3em;
+		}
 	}
 
 	.flow-body p {
@@ -905,9 +985,22 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		color: #4a4a4a;
 	}
 
+	.flow-body.lines p:not(.ask) {
+		margin: 0;
+		padding: 0.42em 0 0.48em;
+		border-top: 1px solid #c9c9c9;
+		text-wrap: balance;
+	}
+
 	.flow-body.bare .ask {
 		margin-top: 1.2em;
 		color: var(--ink, #111);
+	}
+
+	.flow-body.lines .ask {
+		margin-top: 0;
+		padding-top: 0.9em;
+		border-top: 1px solid #c9c9c9;
 	}
 
 	/* shout */
@@ -916,8 +1009,10 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	}
 
 	.turn + .shout,
+	.dark + .shout,
 	.strip + .shout,
-	.bleed + .shout {
+	.bleed + .shout,
+	.flow:is(.half, .ten, .full) + .shout:not([id]) {
 		padding-top: 7vw;
 	}
 
@@ -926,6 +1021,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
 		gap: 2vw;
 		align-items: end;
+		align-items: last baseline;
 		padding: 0 var(--pad);
 	}
 
@@ -988,7 +1084,6 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	.after {
 		grid-column: 9 / -1;
 		margin: 0;
-		padding-bottom: 1.6vw;
 		font-size: clamp(1.2rem, 1.8vw, 1.9rem);
 		font-weight: 700;
 		line-height: 1.2;
@@ -1076,7 +1171,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	.strip-foot {
 		display: flex;
 		justify-content: space-between;
-		align-items: center;
+		align-items: baseline;
 		padding: 2vw var(--pad) 0;
 		font: 700 0.68rem var(--font);
 		letter-spacing: 0.12em;
@@ -1238,17 +1333,18 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	/* apart: the same two pictures side by side, when both are work and neither should cover the other. */
 	.apart .p1 {
-		grid-column: 1 / 8;
+		grid-column: 1 / 9;
 	}
 
 	.apart .p2 {
-		grid-column: 8 / 13;
-		margin-top: 8vw;
+		grid-column: 9 / 13;
+		margin-top: 0;
+		align-self: end;
 		outline: 0;
 	}
 
 	.apart .pair-text {
-		grid-column: 1 / 8;
+		grid-column: 3 / 9;
 		max-width: 38ch;
 		margin-top: 1vw;
 	}
@@ -1478,14 +1574,19 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		.open-row {
-			grid-template-columns: 1fr;
-			grid-template-areas: 'hero' 'copy';
+			grid-template-columns: minmax(0, 1fr);
 			gap: 0;
 			margin-top: calc(var(--size) * 0.14);
 			padding-bottom: 0;
 		}
 
+		.hero,
 		.open-copy {
+			grid-column: 1;
+		}
+
+		.open-copy {
+			grid-row: 2;
 			padding: 8vw 0 12vw;
 		}
 
@@ -1501,7 +1602,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 		.stats {
 			margin-top: 12vw;
-			gap: 6vw;
+			row-gap: 6vw;
 			padding-top: 5vw;
 		}
 
@@ -1539,20 +1640,28 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		.flow-body {
-			margin: 0;
+			padding: 0 var(--pad);
 		}
 
-		.flow-body figure {
-			float: none;
-			width: 100%;
-			margin: 0 0 7vw;
+		.flow-pic,
+		.ten .flow-pic {
+			margin: 0 var(--pad) 7vw;
 		}
 
 		.shout,
 		.turn + .shout,
+		.dark + .shout,
 		.strip + .shout,
 		.bleed + .shout {
 			padding-top: 12vw;
+		}
+
+		.blk:is(.flow, .pair, .stagger, .shout) + .blk[id]:is(.flow, .pair, .stagger, .shout) {
+			padding-top: 16vw;
+		}
+
+		.blk:is(.flow, .pair, .stagger, .shout) + .blk[id]:is(.flow, .pair, .stagger, .shout) .chead {
+			padding-top: 8vw;
 		}
 
 		.shout-row {

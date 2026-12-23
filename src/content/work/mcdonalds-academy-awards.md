@@ -41,7 +41,7 @@ story:
       - "**Fava beans + chianti + people for dinner.**"
       - "**Yo + Adriiiaaaaan.**"
       - "**Pastrami + yes + yes + YES.**"
-      - "**You talkin’ to me + you talkin’ to me + you talkin’ to me.**"
+      - "**You talkin’ to me + you talkin’ to me + you talkin’ to me.**"
     ask: "And the last one?"
   - layout: shout
     shout: "Sesame seed bun."

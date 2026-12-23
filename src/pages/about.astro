@@ -148,21 +148,22 @@ const boards = [
 			}
 		</ul>
 
-		<table class="record">
-			<caption class="visually-hidden">Awards by show, across the career</caption>
-			<tbody>
-				{
-					awards.map((a) => (
-						<tr>
-							<th scope="row">
-								<Laurel /> {a.show}
-							</th>
-							<td>{a.result}</td>
-						</tr>
-					))
-				}
-			</tbody>
-		</table>
+		<div class="record-box">
+			<table class="record" aria-label="Awards by show, across the career">
+				<tbody>
+					{
+						awards.map((a) => (
+							<tr>
+								<th scope="row">
+									<Laurel /> {a.show}
+								</th>
+								<td>{a.result}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
 
 		<div class="more-record">
 			<div>
@@ -248,9 +249,14 @@ const boards = [
 		color: var(--quiet);
 	}
 
+	.record-box {
+		container-type: inline-size;
+	}
+
 	.record {
 		width: 100%;
 		border-collapse: collapse;
+		table-layout: fixed;
 	}
 
 	.record th,
@@ -261,11 +267,11 @@ const boards = [
 		vertical-align: baseline;
 	}
 
+	/* The detail lines up with the second of the four figures above. */
 	.record th {
-		width: 34%;
+		width: calc((100cqi + clamp(1.5rem, 4vw, 3.5rem)) / 4);
 		padding-right: 1.5rem;
 		font-weight: 600;
-		white-space: nowrap;
 	}
 
 	.record th :global(svg) {
@@ -301,9 +307,16 @@ const boards = [
 		border-bottom: 1px solid var(--rule);
 	}
 
+	/* The figures drop to three across, then one. */
+	@media (max-width: 48rem) {
+		.record th {
+			width: calc((100cqi + clamp(1.5rem, 4vw, 3.5rem)) / 3);
+		}
+	}
+
 	@media (max-width: 40rem) {
 		.record th {
-			white-space: normal;
+			width: 40%;
 		}
 	}
 </style>

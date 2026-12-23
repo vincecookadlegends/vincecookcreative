@@ -43,6 +43,11 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - Line breaks matter to him: no one-word last lines, no lines left hanging on "a", "of" or "the". Headlines and
   short lines go through `head()` in `src/lib/typeset.ts` and are balanced in CSS; story text goes through `inline()`.
   Chapter numbers share a baseline with the first line of their headline.
+- Nothing floats (his note, 2026-12-23). Case pages sit on twelve columns: story text starts on column 3, anything
+  beside something big starts on column 9, and small type beside big type shares its last baseline. A chapter that
+  follows white on white opens with a bold rule.
+- The pictures are the biggest thing in a chapter (his note, 2026-12-23): in a `flow`, a sharp wide picture runs the full
+  width with the words under it; a tall, square or low-resolution one takes half the page beside the chapter's head.
 - Yellow is rationed: the home opener, and on a case page the one band that answers the can't, plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
   Ad Legends keeps its own black and gold panel.
