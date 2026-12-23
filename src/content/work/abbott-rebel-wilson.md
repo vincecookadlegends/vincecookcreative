@@ -16,6 +16,8 @@ lede: "Over 50% of concussions are ignored. What's it going to take to get peopl
 results:
   - figure: "50%+"
     label: "of concussions are ignored"
+  - figure: "4"
+    label: "animated films, starring one accident-prone family"
 story:
   - layout: film
     title: "A literal kick-ass performance."
@@ -65,6 +67,44 @@ story:
         alt: "Rebel Wilson pointing at her head, mouth open"
       - src: ../../assets/work/abbott-rebel-wilson/smoke.jpg
         alt: "Rebel Wilson walking out of a cloud of smoke"
+  - layout: flow
+    title: "Meet the Melonheads."
+    short: "The Melonheads"
+    text:
+      - "Then we gave the cause a family of its own. In four animated films, the Melonheads trip over toys, walk into stop signs and collide on the pickleball court. Each one finds a reason to shrug it off."
+    pictures:
+      - src: ../../assets/work/abbott-rebel-wilson/melon-family.jpg
+        alt: "The Melonheads family portrait: three generations with melons for heads, in their living room"
+  - layout: shout
+    shout: "Don't mess with your melon."
+    after: "The campaign launched in March 2023 with Abbott and the Brain Injury Association of America."
+  - layout: strip
+    color: "#e93a6b"
+    label: "The deniers"
+    ticker: ["The Tough Guy", "The Internet Expert", "The Never Quitter", "The Subject Changer"]
+    pictures:
+      - src: ../../assets/work/abbott-rebel-wilson/melon-tough-guy.jpg
+        alt: "The Tough Guy: the Melonheads dad flexes on the floor after tripping on a toy"
+      - src: ../../assets/work/abbott-rebel-wilson/melon-internet-expert.jpg
+        alt: "The Internet Expert: the mom looks up her own symptoms on her phone"
+      - src: ../../assets/work/abbott-rebel-wilson/melon-never-quitter.jpg
+        alt: "The Never Quitter: the grandmother raises her pickleball paddle"
+      - src: ../../assets/work/abbott-rebel-wilson/melon-subject-changer.jpg
+        alt: "The Subject Changer: the son hides behind his virtual reality headset"
+      - src: ../../assets/work/abbott-rebel-wilson/melon-stairs.jpg
+        alt: "The dad flies off his feet over a toy truck"
+      - src: ../../assets/work/abbott-rebel-wilson/melon-pickleball.jpg
+        alt: "The grandparents about to collide on the pickleball court"
+  - layout: pair
+    title: "Rebel and the Melonheads."
+    short: "Together"
+    text:
+      - "Then we paired Rebel with the family: two very different ways to get people to **get their melon checked**."
+    pictures:
+      - src: ../../assets/work/abbott-rebel-wilson/melon-rebel.jpg
+        alt: "Rebel Wilson and four of the Melonheads, all looking serious"
+      - src: ../../assets/work/abbott-rebel-wilson/melon-rebel-hey.jpg
+        alt: "Rebel Wilson laughing with the Melonheads"
 ---
 
 The story above is the case. The original text, from the old site, for reference:
