@@ -8,11 +8,11 @@ Army) are built, linked from the menu and the home page. Next: 180°, then Desig
 - **Flip film** (`src/components/Flip.astro`), his idea: every picture cut so he stays in the same spot while the world
   changes. 51 frames in `public/flip/`, two sizes; places and hold times in `src/data/lying-down.json`. No hold under
   320 ms. It ends on the word POSSIBLE. A video copy for posting is in `upload/flip/` (not in git).
-- **Mosaic**: 46 pictures in `src/assets/lying-down/`, same data file. Order matters: the big and tall tiles fill six
+- **Mosaic**: 49 pictures in `src/assets/lying-down/`, same data file. Order matters: the big and tall tiles fill six
   columns and two columns with no holes. Any change means checking the last rows at both widths.
-- Not used: pictures where someone else lies beside him (Himmafushi in the Maldives, a beach, two with a friend),
-  until he says so.
-- **Namibia**: 18 pictures, children's faces cleared by Vince 2026-12-23. The lions and the elephant may be from South
+- Himmafushi in the Maldives, with a woman beside him, is in with his OK (2026-12-23). Not used: a beach in Winnetka
+  and two with a friend, until he says so.
+- **Namibia**: 20 pictures, children's faces cleared by Vince 2026-12-23. The lions and the elephant may be from South
   Africa; he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
   finds the rest.
 
