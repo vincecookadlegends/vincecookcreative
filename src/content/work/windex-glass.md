@@ -52,9 +52,8 @@ story:
       - "It in effect launched her first music video, and her 2018 tour as well."
     ask: "So did people feel it?"
     pictures:
-      - src: ../../assets/work/windex-glass/mirror.jpg
-        alt: "A smiling woman cleaning round mirrors"
-        position: "40% 50%"
+      - src: ../../assets/work/windex-glass/grace-vanderwaal.jpg
+        alt: "Grace VanderWaal, at 12, singing on stage with her ukulele"
   - layout: shout
     shout: "Ad of the year."
     after: "YouTube's ad of the year."

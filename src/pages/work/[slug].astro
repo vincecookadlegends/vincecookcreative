@@ -287,6 +287,25 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 						</section>
 					);
 				}
+				if (b.layout === 'reel') {
+					return (
+						<section class="blk strip reel" id={id} data-ch={ch} style={b.color && `--band: ${b.color}`}>
+							{head}
+							{b.ticker.length > 0 && (
+								<div class="ticker display" aria-hidden="true">
+									{tickerRun(b.ticker).map((t) => (
+										<span>{t}</span>
+									))}
+								</div>
+							)}
+							<div class="reel-grid">
+								{b.pictures.map((p) => p.vimeo && (
+									<Film vimeo={p.vimeo} title={p.alt} poster={p.src} caption={p.alt} shape="16 / 9" />
+								))}
+							</div>
+						</section>
+					);
+				}
 				if (b.layout === 'wall') {
 					return (
 						<section class="blk wall" id={id} data-ch={ch}>
@@ -1274,6 +1293,38 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		letter-spacing: 0;
 	}
 
+	/* reel: films two by two. The button sits in the corner so it never covers a title in the frame. */
+	.reel-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2.4vw 2vw;
+		padding: 3.4vw var(--pad) 0;
+	}
+
+	.reel-grid :global(.play img) {
+		opacity: 1;
+	}
+
+	.reel-grid :global(.icon) {
+		left: auto;
+		top: auto;
+		right: 2%;
+		bottom: 3.5%;
+		width: clamp(2.6rem, 4.2vw, 4.5rem);
+		transform: none;
+	}
+
+	.reel-grid :global(.play:hover .icon) {
+		transform: scale(1.08);
+	}
+
+	.reel-grid :global(figcaption) {
+		font-size: clamp(1.2rem, 1.7vw, 1.8rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		opacity: 1;
+	}
+
 	/* stagger */
 	.stagger-grid {
 		display: grid;
@@ -1804,6 +1855,12 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 		.row figure {
 			height: min(64vh, 62vw);
+		}
+
+		.reel-grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 6vw;
+			padding-top: 6vw;
 		}
 
 		.count {

@@ -78,23 +78,22 @@ story:
   - layout: shout
     shout: "Don't mess with your melon."
     after: "The campaign launched in March 2023 with Abbott and the Brain Injury Association of America."
-  - layout: strip
+  - layout: reel
     color: "#e93a6b"
-    label: "The deniers"
     ticker: ["The Tough Guy", "The Internet Expert", "The Never Quitter", "The Subject Changer"]
     pictures:
       - src: ../../assets/work/abbott-rebel-wilson/melon-tough-guy.jpg
-        alt: "The Tough Guy: the Melonheads dad flexes on the floor after tripping on a toy"
+        alt: "The Tough Guy"
+        vimeo: "1257684477"
       - src: ../../assets/work/abbott-rebel-wilson/melon-internet-expert.jpg
-        alt: "The Internet Expert: the mom looks up her own symptoms on her phone"
+        alt: "The Internet Expert"
+        vimeo: "1257684474"
       - src: ../../assets/work/abbott-rebel-wilson/melon-never-quitter.jpg
-        alt: "The Never Quitter: the grandmother raises her pickleball paddle"
+        alt: "The Never Quitter"
+        vimeo: "1257684476"
       - src: ../../assets/work/abbott-rebel-wilson/melon-subject-changer.jpg
-        alt: "The Subject Changer: the son hides behind his virtual reality headset"
-      - src: ../../assets/work/abbott-rebel-wilson/melon-stairs.jpg
-        alt: "The dad flies off his feet over a toy truck"
-      - src: ../../assets/work/abbott-rebel-wilson/melon-pickleball.jpg
-        alt: "The grandparents about to collide on the pickleball court"
+        alt: "The Subject Changer"
+        vimeo: "1257684475"
   - layout: pair
     title: "Rebel and the Melonheads."
     short: "Together"
