@@ -1,5 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import insight from '../assets/speaking/mati-insight.jpg';
+import keynote from '../assets/speaking/mati-keynote.jpg';
+import ostrich from '../assets/speaking/mati-ostrich.jpg';
 import { site } from '../site';
 
 const talks = [
@@ -77,6 +81,18 @@ const teaching = [
 		<p><a href={`mailto:${site.email}?subject=Speaking`}>Book a talk</a></p>
 	</div>
 
+	<figure class="lead wrap">
+		<Image
+			src={keynote}
+			alt="Vince Cook on stage beside the MATI podium, arms open, in an Ad Legends T-shirt, with the audience in front of him"
+			widths={[640, 1080, 1600, 2400]}
+			sizes="(min-width: 100rem) 93rem, (min-width: 48rem) 95vw, 175vw"
+			quality={82}
+			loading="eager"
+		/>
+		<figcaption>MATI Insight, Malé, Maldives, 2026</figcaption>
+	</figure>
+
 	<section class="section wrap" aria-labelledby="talks">
 		<h2 id="talks">Talks</h2>
 		<ul class="talks" role="list">
@@ -93,6 +109,22 @@ const teaching = [
 
 	<section class="section wrap" aria-labelledby="record">
 		<h2 id="record">On stage</h2>
+		<div class="stage">
+			<Image
+				src={ostrich}
+				alt="The Samsung ostrich on both screens above the stage while Vince speaks at MATI Insight"
+				widths={[640, 1080, 1600]}
+				sizes="(min-width: 48rem) 46vw, 95vw"
+				quality={82}
+			/>
+			<Image
+				src={insight}
+				alt="Vince on a wide stage in front of a wall-sized MATI Insight title, seen from the back of a full room"
+				widths={[640, 1080, 1600]}
+				sizes="(min-width: 48rem) 46vw, 95vw"
+				quality={82}
+			/>
+		</div>
 		<ol class="entries" role="list">
 			{
 				record.map((r) => (
@@ -115,6 +147,47 @@ const teaching = [
 </Base>
 
 <style>
+	.lead {
+		margin-block: clamp(2.5rem, 6vw, 4.5rem) 0;
+	}
+
+	.lead img,
+	.stage img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.lead img {
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: 44% 50%;
+	}
+
+	.lead figcaption {
+		margin-top: 0.75rem;
+		color: var(--quiet);
+		font-size: 0.85rem;
+	}
+
+	.stage {
+		display: grid;
+		gap: 1rem;
+		margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+	}
+
+	@media (min-width: 48rem) {
+		.lead img {
+			aspect-ratio: 16 / 9;
+			object-position: 50% 65%;
+		}
+
+		.stage {
+			grid-template-columns: 1fr 1fr;
+			gap: clamp(1rem, 2vw, 1.75rem);
+		}
+	}
+
 	.talks {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
