@@ -110,6 +110,16 @@ const shows: [string, string, number, number][] = [
 		opacity: 0.8;
 	}
 
+	/* A thin rule between his name and the award shows. */
+	.credits::before {
+		content: '';
+		display: block;
+		width: calc(min(100%, 100rem) - 2 * var(--gutter));
+		height: 1px;
+		margin: 0 auto clamp(2rem, 4vw, 3.5rem);
+		background: rgb(16 9 5 / 0.55);
+	}
+
 	.shows {
 		display: flex;
 		align-items: center;
@@ -233,6 +243,13 @@ const shows: [string, string, number, number][] = [
 
 		.shows ul {
 			gap: 0.9rem 1.4rem;
+		}
+	}
+
+	/* Three narrow tiles across: small enough for "UnitedHealthcare" to fit whole. */
+	@media (min-width: 50.01rem) and (max-width: 62rem) {
+		.tile:not(.wide) .name {
+			font-size: 2.65vw;
 		}
 	}
 
