@@ -17,7 +17,9 @@
 	const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
 	const pic = viewer.querySelector('img')!;
 	const caption = viewer.querySelector('figcaption')!;
-	const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-view]')];
+	const all = [...document.querySelectorAll<HTMLAnchorElement>('a[data-view]')];
+	// The pictures next and previous walk through: the ones in the same mosaic.
+	let links = all;
 	let at = 0;
 
 	const show = (i: number) => {
@@ -31,11 +33,12 @@
 		caption.textContent = a.dataset.view || `${at + 1} of ${links.length}`;
 	};
 
-	links.forEach((a, i) =>
+	all.forEach((a) =>
 		a.addEventListener('click', (e) => {
 			if (e.metaKey || e.ctrlKey || e.shiftKey) return;
 			e.preventDefault();
-			show(i);
+			links = all.filter((b) => b.closest('ul') === a.closest('ul'));
+			show(links.indexOf(a));
 			viewer.showModal();
 		}),
 	);

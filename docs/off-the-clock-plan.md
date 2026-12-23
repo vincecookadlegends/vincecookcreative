@@ -17,6 +17,10 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   `src/assets/photography/sky/` are scaled and trimmed a little so both horizons line up near 15% and 80% of the height;
   a new one must be prepared the same way. Places and times in `src/data/sky.json`. The people in these pictures
   are family or people he knows; he cleared all of them on 2026-12-23.
+- **Italy, Provence, Spain** (2005, 2004, 2003, by the cameras' own dates; Google's 2007 is the upload date) are
+  mosaics too, built from his albums of those names plus his "some of my favorites". Layouts, picture descriptions and
+  each trip's `story` are in `src/data/trips.ts`; `captions` there takes his words for a single picture. An empty story
+  shows a spot on the dev server only. No pictures of children or recognizable strangers went in without his OK.
 - **Namibia** is a mosaic (his note: less scrolling), every picture whole; the layout is a tree in
   `photography.astro`, one for desktop and one for phones, and sizes itself. Pictures open in `Viewer.astro`, shared
   with the lying-down page. His story of the Procter & Gamble project sits above it, and below it a spot for his diary
