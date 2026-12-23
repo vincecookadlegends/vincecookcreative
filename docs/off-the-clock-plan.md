@@ -12,7 +12,8 @@ Army) are built, linked from the menu and the home page. Next: 180°, then Desig
   columns and two columns with no holes. Any change means checking the last rows at both widths.
 - Not used: pictures where someone else lies beside him (Himmafushi in the Maldives, a beach, two with a friend),
   until he says so.
-- **Namibia**: 16 pictures, children's faces cleared by Vince 2026-12-23. **Army**: three, as a placeholder until he
+- **Namibia**: 18 pictures, children's faces cleared by Vince 2026-12-23. The lions and the elephant may be from South
+  Africa; he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
   finds the rest.
 
 ## The idea
@@ -28,7 +29,7 @@ of something enormous. The line, in the site's own voice: **You can't lie down o
 1. `/off-the-clock/`: the lying-down mosaic, full width, 30 to 40 pictures, each with its place.
    Click one to see it whole. Below it, three big doors to the galleries.
 2. `/off-the-clock/photography/`: his photographs, in four chapters (his additions, 2026-12-23):
-   - **Namibia** opens it: portraits, hands and evening light, July 2007. Mostly people, so mostly close and quiet.
+   - **Namibia** opens it: portraits, hands and evening light, July and September 2007. Mostly people, so mostly close and quiet.
    - **180°**: his own form, never shown before. Tall, not wide: he sweeps the phone from the horizon behind him,
      over his head, to the horizon in front, so there is land at both ends, the top one upside down, and the whole
      sky between. Full width, one after another. You scroll down out of an upside-down world, through the
