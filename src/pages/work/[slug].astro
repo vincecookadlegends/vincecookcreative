@@ -1,7 +1,7 @@
 ---
 // One case study, told as a story you scroll through:
 //   the opener (the client's name, huge, with a photo cutting across it, and the can't),
-//   the turn (the can't answered in gold, the opening paragraph and the results),
+//   the turn (the can't answered on yellow, the opening paragraph and the results),
 //   the story's blocks, or, for a case without a story yet, its films and its Markdown text,
 //   and the next case, waiting at the bottom.
 // The blocks and their layouts are described in src/content.config.ts.
@@ -141,7 +141,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		{
 			(data.turn || data.lede || data.results.length > 0) && (
 				<section class="turn">
-					{data.turn && <p class="yup display foil slam" style={shoutSize(data.turn, true)}>{curly(data.turn)}</p>}
+					{data.turn && <p class="yup display slam" style={shoutSize(data.turn, true)}>{curly(data.turn)}</p>}
 					{data.lede && <p class="lede rise" set:html={inline(data.lede)} />}
 					{data.results.length > 0 && (
 						<ul class="stats rise" role="list">
@@ -234,7 +234,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 						<section class="blk shout" id={id} data-ch={ch}>
 							{head}
 							<div class="shout-row">
-								<p class="display foil slam" style={shoutSize(b.shout ?? '')}>{curly(b.shout ?? '')}</p>
+								<p class="display slam" style={shoutSize(b.shout ?? '')}>{curly(b.shout ?? '')}</p>
 								{b.after && <p class="after rise">{curly(b.after)}</p>}
 							</div>
 						</section>
@@ -376,7 +376,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	document.fonts.ready.then(fit);
 	addEventListener('resize', fit);
 
-	// The chapter bar: in once you're past the opener; marks where you are; a gold line fills as you read.
+	// The chapter bar: in once you're past the opener; marks where you are; a yellow line fills as you read.
 	const bar = document.querySelector<HTMLElement>('.bar');
 	const copy = document.querySelector('.open-copy');
 	if (bar && copy) {
@@ -515,8 +515,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		height: 2px;
 		transform-origin: left;
 		transform: scaleX(var(--p, 0));
-		background-image: var(--foil);
-		filter: url(#foil);
+		background: var(--yellow);
 	}
 
 	/* 1. The opener */
@@ -603,7 +602,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.awards :global(svg) {
 		font-size: 1.6em;
-		color: #a57a1c;
+		color: var(--ink);
 	}
 
 	/* 2. The turn */
@@ -612,7 +611,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
 		gap: 0 2vw;
 		align-items: start;
-		padding: 2vw var(--pad) 9vw;
+		padding: 5vw var(--pad) 6vw;
+		background: var(--yellow);
 	}
 
 	.yup {
@@ -751,6 +751,14 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		color: #f3ede2;
 	}
 
+	.dark .num {
+		color: var(--yellow);
+	}
+
+	.turn + .dark {
+		margin-top: 0;
+	}
+
 	.dark + .dark {
 		margin-top: 0;
 		padding-top: 0;
@@ -858,7 +866,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		padding: 0 var(--pad);
 	}
 
-	.shout-row .foil {
+	.shout-row .display {
 		grid-column: 1 / 9;
 		margin: 0;
 		font-size: var(--sz);
@@ -1352,7 +1360,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 		.turn {
 			display: block;
-			padding-bottom: 16vw;
+			padding-block: 11vw 13vw;
 		}
 
 		.yup {
@@ -1417,7 +1425,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 			display: block;
 		}
 
-		.shout-row .foil {
+		.shout-row .display {
 			font-size: var(--szm);
 		}
 
