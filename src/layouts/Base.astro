@@ -98,6 +98,12 @@ const year = new Date().getFullYear();
 		z-index: 10;
 	}
 
+	/* Above the page: a case's giant client name has a line box that reaches up over the menu. */
+	.site-header {
+		position: relative;
+		z-index: 5;
+	}
+
 	.site-header.yellow {
 		background: var(--yellow);
 	}
@@ -133,9 +139,19 @@ const year = new Date().getFullYear();
 	}
 
 	nav a {
+		display: block;
+		margin: -0.5rem;
+		padding: 0.5rem;
 		font-weight: 500;
-		text-decoration: none;
+		text-decoration: underline 2px transparent;
+		text-underline-offset: 0.35em;
 		color: var(--quiet);
+		transition: color 0.15s, text-decoration-color 0.15s;
+	}
+
+	nav a:hover,
+	nav a:focus-visible {
+		text-decoration-color: currentColor;
 	}
 
 	nav a:hover,
