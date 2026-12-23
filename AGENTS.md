@@ -48,6 +48,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   follows white on white opens with a bold rule.
 - The pictures are the biggest thing in a chapter (his note, 2026-12-23): in a `flow`, a sharp wide picture runs the full
   width with the words under it; a tall, square or low-resolution one takes half the page beside the chapter's head.
+- Ads always show whole and legible (his note, 2026-12-23): never crop, cover or freeze one mid-pan. Pairs sit side by side; a `hero` that
+  is the ad itself carries `whole: true`.
 - Yellow is rationed: the home opener, and on a case page the one band that answers the can't, plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
   Ad Legends keeps its own black and gold panel.

@@ -15,7 +15,7 @@ const picture = (image: () => z.ZodTypeAny) =>
 //   strip:   pictures you swipe through on a colored band, names running past (`ticker`).
 //   stagger: three pictures at staggered heights, with a small label.
 //   bleed:   one picture, full width, with the words laid over it.
-//   pair:    two pictures overlapping, with the words under them (`apart: true` sets them side by side).
+//   pair:    two pictures side by side at one height, with the words under them (`apart: false` overlaps them).
 // In text, **two stars** around words set them bold.
 const block = (image: () => z.ZodTypeAny) =>
 	z.object({
@@ -37,7 +37,7 @@ const block = (image: () => z.ZodTypeAny) =>
 		/** For a film block: which of the case's films to play. The first, if left out. */
 		vimeo: z.string().optional(),
 		/** For a pair: side by side, so neither picture covers the other. */
-		apart: z.boolean().default(false),
+		apart: z.boolean().default(true),
 		pictures: z.array(picture(image)).default([]),
 	});
 
@@ -67,7 +67,7 @@ const work = defineCollection({
 		awards: z.array(z.string()).default([]),
 		credits: z.array(z.object({ name: z.string(), role: z.string() })).optional(),
 		/** The photo that cuts across the client's name at the top of the page. The still, if left out. */
-		hero: picture(image).optional(),
+		hero: picture(image).extend({ whole: z.boolean().default(false) }).optional(),
 		/** The answer to the can't, set big on a yellow band under the opener, e.g. "Yup, you can." */
 		turn: z.string().optional(),
 		/** The opening paragraph, set large beside the results. */

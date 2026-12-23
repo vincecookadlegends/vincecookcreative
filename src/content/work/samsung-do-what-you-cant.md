@@ -61,12 +61,12 @@ story:
     pictures:
       - src: ../../assets/work/samsung-do-what-you-cant/desert.jpg
         alt: "A flock of ostriches among quiver trees"
+      - src: ../../assets/work/samsung-do-what-you-cant/breakfast.jpg
+        alt: "An ostrich finds a VR headset on the breakfast table"
       - src: ../../assets/work/samsung-do-what-you-cant/herd-run.jpg
         alt: "An ostrich in a VR headset among the flock"
       - src: ../../assets/work/samsung-do-what-you-cant/necks.jpg
         alt: "Ostriches watching from the desert"
-      - src: ../../assets/work/samsung-do-what-you-cant/flock.jpg
-        alt: "Ostrich legs mid-run, kicking up dust"
       - src: ../../assets/work/samsung-do-what-you-cant/aerial.jpg
         alt: "The flock running across the desert"
       - src: ../../assets/work/samsung-do-what-you-cant/dust.jpg

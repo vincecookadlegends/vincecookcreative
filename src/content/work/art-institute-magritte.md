@@ -51,7 +51,6 @@ story:
       - src: ../../assets/work/art-institute-magritte/caffe-posters.jpg
         alt: "Unthink posters beside portraits of Magritte in the museum café"
   - layout: pair
-    apart: true
     title: "Unthinking admission."
     short: "Admission"
     text:
@@ -87,7 +86,6 @@ story:
       - src: ../../assets/work/art-institute-magritte/surreal-objects.jpg
         alt: "A grid of the objects people paid with, from a scorpion to a light bulb"
   - layout: pair
-    apart: true
     title: "Unthinking a campaign."
     short: "The campaign"
     text:

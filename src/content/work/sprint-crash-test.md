@@ -43,8 +43,10 @@ story:
       - src: ../../assets/work/sprint-crash-test/shelter-tracks.jpg
         alt: "A challenge poster beside the L tracks"
         position: "70% 50%"
-      - src: ../../assets/work/sprint-crash-test/train-card.jpg
-        alt: "A challenge card on the L"
+      - src: ../../assets/work/sprint-crash-test/shelter-street.jpg
+        alt: "A challenge poster on a downtown street, beside a row of bikes"
+      - src: ../../assets/work/sprint-crash-test/platform.jpg
+        alt: "A challenge poster over the L platform at Howard"
       - src: ../../assets/work/sprint-crash-test/phone.jpg
         alt: "Taking a challenge on a phone"
       - src: ../../assets/work/sprint-crash-test/l-train.jpg

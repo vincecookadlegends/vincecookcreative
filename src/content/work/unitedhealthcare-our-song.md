@@ -88,10 +88,12 @@ story:
   - layout: strip
     color: "#002677"
     label: "#CodeOfTheDay"
-    ticker: ["Activity involving dancing and other rhythmic movements", "Activities involving walking", "Lack of adequate sleep", "Other visual distortions"]
+    ticker: ["Activity involving dancing and other rhythmic movements", "Activities involving walking", "Lack of adequate sleep", "Open wound of nose", "Other visual distortions"]
     pictures:
       - src: ../../assets/work/unitedhealthcare-our-song/outdoor.jpg
         alt: "An outdoor board of a man covered in bees, coded foreign body accidentally entering other orifice"
+      - src: ../../assets/work/unitedhealthcare-our-song/banner-nose.jpg
+        alt: "A web banner of a selfie with a prairie dog, coded open wound of nose"
       - src: ../../assets/work/unitedhealthcare-our-song/facebook.jpg
         alt: "A Facebook post coded flatulence, eructation and gas pain"
       - src: ../../assets/work/unitedhealthcare-our-song/toy-car.jpg

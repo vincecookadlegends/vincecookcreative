@@ -23,6 +23,7 @@ hero:
   src: ../../assets/work/mcdonalds-fresh-salads/board.jpg
   alt: "The Fresh Salads billboard in Chicago, its letters grown from real lettuce"
   position: "45% 50%"
+  whole: true
 turn: "So we grew one."
 lede: "How do you prove how fresh McDonald's salads are? **You grow one on a billboard, from seeds.**"
 results:
@@ -60,8 +61,8 @@ story:
         alt: "The billboard on the evening news"
       - src: ../../assets/work/mcdonalds-fresh-salads/press-adweek.jpg
         alt: "Adweek: McD's Soars With Salad in the Sky"
-      - src: ../../assets/work/mcdonalds-fresh-salads/press-crains.jpg
-        alt: "Crain's Chicago Business: McD scores again"
+      - src: ../../assets/work/mcdonalds-fresh-salads/press-adgabber.jpg
+        alt: "AdGabber: Making of McDonald's Lettuce Billboard"
       - src: ../../assets/work/mcdonalds-fresh-salads/press-illini.jpg
         alt: "The Daily Illini: Professor designs fast-food billboard"
       - src: ../../assets/work/mcdonalds-fresh-salads/press-brandcurve.jpg

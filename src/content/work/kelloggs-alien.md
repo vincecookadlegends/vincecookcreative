@@ -83,10 +83,10 @@ story:
     pictures:
       - src: ../../assets/work/kelloggs-alien/press-adfreak.jpg
         alt: "AdFreak: Raisin Bran Crunch turns alien's life around"
-      - src: ../../assets/work/kelloggs-alien/press-site.jpg
-        alt: "A blog post: You Guys, We Should Buy More Raisin Bran Crunch"
-      - src: ../../assets/work/kelloggs-alien/press-viral.jpg
-        alt: "Best Viral: Exclusive Miles Melman video"
+      - src: ../../assets/work/kelloggs-alien/press-creativity.jpg
+        alt: "Creativity: Raisin Bran Crunch: Alien, in the Top 5"
+      - src: ../../assets/work/kelloggs-alien/press-buzzfeed.jpg
+        alt: "BuzzFeed: Miles Melman"
   - layout: flow
     title: "Cereal, in pop culture."
     short: "Pop culture"
