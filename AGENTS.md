@@ -37,9 +37,9 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   "You can't …" line and its top award. Order is `wallOrder` in `src/lib/work.ts`. Client names stay in type,
   not logos (his call).
 - Type is Poppins everywhere, in sentence case; `.display` (ExtraBold, tight) is the big type. The opener's
-  headline alone is Samsung Sharp Sans Bold, thickened, kept as drawn shapes in `src/data/opener.json`. That font
-  is all rights reserved: never add its files to this repo, and settle permission (or license Sharp Sans, or
-  switch the headline to Poppins ExtraBold) before the domain moves over.
+  headline alone is Samsung Sharp Sans Bold, thickened, kept as drawn shapes in `src/data/opener.json`. It stays:
+  Vince's decision, 2026-12-23, after more than ten years of using this lettering. Keep it as drawn shapes and never
+  add the font's files to this repo.
 - Yellow is rationed: the home opener, and on a case page the one band that answers the can't, plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
   Ad Legends keeps its own black and gold panel.
