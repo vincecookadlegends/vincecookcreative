@@ -123,6 +123,7 @@ story:
         alt: "Unthink voyeurism on the side of a Chicago trolley"
   - layout: shout
     shout: "Unthink out of home."
+    flips: ["love.", "selfies.", "facelifts.", "ham.", "sightseeing.", "pets.", "voyeurism.", "eye candy.", "beauty."]
     after: "We dominated Chicago with iconic Magritte images that challenged people to question and rethink the world around them."
   - layout: strip
     label: "The posters"

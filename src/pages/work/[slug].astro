@@ -237,7 +237,19 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 						<section class="blk shout" id={id} data-ch={ch}>
 							{head}
 							<div class="shout-row">
-								<p class="display slam" style={shoutSize(b.shout ?? '')}>{headline(b.shout ?? '')}</p>
+								{b.flips.length > 0 ? (
+									<p class="display slam" style={shoutSize(b.shout ?? '')} data-flips>
+										{b.shout!.split(' ')[0]}{' '}
+										<span class="flips">
+											{b.flips.map((f) => (
+												<span class="fw" aria-hidden="true">{f}</span>
+											))}
+											<span class="fw on">{b.shout!.split(' ').slice(1).join(' ')}</span>
+										</span>
+									</p>
+								) : (
+									<p class="display slam" style={shoutSize(b.shout ?? '')}>{headline(b.shout ?? '')}</p>
+								)}
 								{b.after && <p class="after rise">{headline(b.after)}</p>}
 							</div>
 						</section>
@@ -402,6 +414,33 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		};
 		addEventListener('scroll', progress, { passive: true });
 		progress();
+	}
+
+	// A shout with flips runs through its endings when it reaches the middle of the screen, then rests on
+	// the last one. It runs again when you come back to it, or point at it.
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.querySelectorAll<HTMLElement>('[data-flips]').forEach((line) => {
+			const box = line.querySelector<HTMLElement>('.flips')!;
+			const words = [...box.querySelectorAll<HTMLElement>('.fw')];
+			let now = words.length - 1;
+			let timer = 0;
+			const turn = (to: number) => {
+				words.forEach((w, i) => {
+					w.classList.toggle('off', i === now && i !== to);
+					w.classList.toggle('on', i === to);
+				});
+				now = to;
+				if (to < words.length - 1) timer = window.setTimeout(() => turn(to + 1), 800);
+				else timer = 0;
+			};
+			const play = () => {
+				if (timer) return;
+				box.classList.add('go');
+				turn(0);
+			};
+			line.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && play());
+			new IntersectionObserver(([e]) => e.isIntersecting && play(), { rootMargin: '-30% 0px -30% 0px' }).observe(box);
+		});
 	}
 
 	// Any story picture opens full size; arrows and the keyboard step through the page's pictures.
@@ -896,6 +935,54 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		font-size: var(--sz);
 		line-height: 0.95;
 		text-wrap: balance;
+	}
+
+	/* The ending of a shout flips over like a departure board. Every ending sits in the same spot. */
+	.flips {
+		display: grid;
+		justify-items: start;
+	}
+
+	.fw {
+		grid-area: 1 / 1;
+		white-space: nowrap;
+		visibility: hidden;
+		backface-visibility: hidden;
+		transform-origin: 50% 55%;
+	}
+
+	.fw.on {
+		visibility: visible;
+	}
+
+	.flips.go .fw.on {
+		animation: flip-in 0.26s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+	}
+
+	.flips.go .fw.off {
+		visibility: visible;
+		animation: flip-out 0.15s ease-in both;
+	}
+
+	/* Edge-on, a word still draws as a hairline, so it's hidden at that point. */
+	@keyframes flip-in {
+		0% {
+			transform: perspective(5em) rotateX(90deg);
+			opacity: 0;
+		}
+		1% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes flip-out {
+		99% {
+			opacity: 1;
+		}
+		100% {
+			transform: perspective(5em) rotateX(-90deg);
+			opacity: 0;
+		}
 	}
 
 	.after {

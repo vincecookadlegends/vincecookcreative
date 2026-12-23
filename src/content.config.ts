@@ -28,6 +28,8 @@ const block = (image: () => z.ZodTypeAny) =>
 		ask: z.string().optional(),
 		shout: z.string().optional(),
 		after: z.string().optional(),
+		/** For a shout: endings that flip past after its first word before it settles on the line itself. */
+		flips: z.array(z.string()).default([]),
 		ticker: z.array(z.string()).default([]),
 		label: z.string().optional(),
 		/** The band color behind a strip, e.g. the backdrop of the product shots. */
