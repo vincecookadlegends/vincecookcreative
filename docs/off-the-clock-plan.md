@@ -20,6 +20,10 @@ of something enormous. The line, in the site's own voice: **You can't lie down o
      over his head, to the horizon in front, so there is land at both ends, the top one upside down, and the whole
      sky between. Full width, one after another. You scroll down out of an upside-down world, through the
      sky, and land on your feet. Place and year sit at the landing. The page itself does the work; no controls.
+     **His next idea (2026-12-23), to be designed once the mosaic is built:** the tall pictures side by side, scrolled
+     through sideways, with the sky in the middle. Every horizon lines up, so the skies join into one long band with
+     the world hanging off both edges. It suits these pictures and can replace the one-after-another version. To solve:
+     lining up horizons that sit at different heights in each frame, phones, and a way in for keyboards.
    - **Army**: portraits and machines he shot himself in May 2004, on the set of "Cut from the same cloth", and later
      put in a book for the generals. His stills only: the film is the director's.
    - **Around the world**: the best single pictures from everywhere else, place and year underneath.
@@ -47,9 +51,14 @@ The home page gets one band under the work wall, a strip of the lying-down pictu
 
 1. The lying-down mosaic (material exists).
 2. Design, starting with Lake Huyck (pictures exist; needs his story).
-3. Photography. Found in his Google Photos, 2026-12-23: the Namibia album (55), three army pictures, dozens of 180°
-   shots at full size, and uncropped originals of many of the lying-down pictures. The army book itself is not found
-   yet. His picks come first; the faces in Namibia, mostly children, need his word on permission.
-4. Art (none found on the drive yet; needs photos of the pieces).
+3. Photography. Downloaded from his Google Photos on 2026-12-23 into `upload/photography/`, which git ignores: the
+   Namibia album (55), three army pictures, and 100 from the 180° search. 81 of those are tall sweeps from 2021 to
+   2025, about 40 different views once near-repeats are dropped: Horseshoe Bend, the Grand Canyon, red desert, Spain, sunsets,
+   vineyards, the coast. Some have black stitching gaps at the edges and need a small trim.
+   The rest of the army pictures are not found: the four army folders in his iCloud Drive are empty. Look on the
+   Seagate 2TB drive. His picks come first; the faces in Namibia, mostly children, need his word on permission.
+4. Art. Found 2026-12-23 in `iCloud Drive (Archive)/Desktop/vince/vince artwork gallery`, copied to
+   `upload/photography/art-gallery/`: about a dozen paintings, prints and drawings, plus his table and pillows. They
+   are phone snapshots, so the best pieces want a new photo in flat daylight. Needs titles, years, media and sizes.
 
 None of this holds up moving the domain.
