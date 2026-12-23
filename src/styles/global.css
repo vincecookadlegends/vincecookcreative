@@ -1,15 +1,17 @@
-/* Only the upright font file: the site uses no italics. */
-@import '@fontsource-variable/instrument-sans/index.css';
-/* Archivo with its width axis: the condensed caps of the headline and the client names. */
-@import '@fontsource-variable/archivo/wdth.css';
+/* Poppins throughout, upright only: the site uses no italics. */
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/poppins/latin-800.css';
 
 :root {
 	--ground: #ffffff;
 	--ink: #141414;
 	--quiet: #8b8882;
 	--rule: #d9d5cd;
-	--font: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
-	--display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+	--yellow: #ffd400;
+	--font: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
 	--foil: linear-gradient(95deg, hsl(26, 75%, 30%) 0%, hsl(41, 82%, 56%) 14%, hsl(24, 78%, 28%) 30%, hsl(42, 84%, 60%) 50%, hsl(28, 74%, 32%) 68%, hsl(40, 82%, 58%) 84%, hsl(26, 75%, 30%) 100%);
 	--gutter: clamp(1.25rem, 4vw, 3.5rem);
 	--measure: 38rem;
@@ -26,7 +28,7 @@ html {
 	background: var(--ground);
 	color: var(--ink);
 	font-family: var(--font);
-	font-size: 112.5%; /* 18px */
+	font-size: 106.25%; /* 17px */
 	line-height: 1.55;
 	-webkit-text-size-adjust: 100%;
 	text-rendering: optimizeLegibility;
@@ -113,7 +115,6 @@ h3 {
 	}
 }
 
-/* Client names in condensed caps: the home wall and the case pages. */
 /* Gold foil type: the gradient clipped to the letters, with the #foil texture over it. */
 .foil {
 	background-image: var(--foil);
@@ -124,13 +125,12 @@ h3 {
 	filter: url(#foil);
 }
 
-.brand-caps {
-	font-family: var(--display);
-	font-stretch: 62%;
-	font-weight: 900;
-	text-transform: uppercase;
-	line-height: 0.9;
-	letter-spacing: 0.005em;
+/* The big type: client names, chapter numbers and the lines that shout. */
+.display {
+	font-weight: 800;
+	line-height: 0.95;
+	letter-spacing: -0.045em;
+	word-spacing: 0.06em;
 }
 
 /* Text pages: About, Speaking, Ad Legends */
@@ -144,9 +144,11 @@ h3 {
 
 .page-head h1 {
 	max-width: 18ch;
-	font-size: clamp(2.25rem, 6vw, 5.25rem);
-	letter-spacing: -0.035em;
-	line-height: 1.02;
+	font-size: clamp(2.2rem, 5.8vw, 5.25rem);
+	font-weight: 800;
+	letter-spacing: -0.045em;
+	word-spacing: 0.06em;
+	line-height: 1;
 	text-wrap: balance;
 }
 

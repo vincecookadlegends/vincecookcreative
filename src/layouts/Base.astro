@@ -9,9 +9,11 @@ interface Props {
 	/** Page title; the site name is added after it. Leave out on the home page. */
 	title?: string;
 	description?: string;
+	/** The header's ground: yellow on the home page, so it runs into the opener. */
+	tone?: 'yellow';
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, tone } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
 const path = sitePath(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>
@@ -39,7 +41,8 @@ const year = new Date().getFullYear();
 	<body>
 		<FoilDefs />
 		<a class="skip visually-hidden" href="#main">Skip to content</a>
-		<header class="site-header wrap">
+		<header class:list={['site-header', tone]}>
+			<div class="wrap bar-in">
 			<a class="name" href={link('/')}>{site.name}</a>
 			<nav aria-label="Main">
 				<ul>
@@ -54,6 +57,7 @@ const year = new Date().getFullYear();
 					}
 				</ul>
 			</nav>
+			</div>
 		</header>
 
 		<main id="main">
@@ -94,7 +98,15 @@ const year = new Date().getFullYear();
 		z-index: 10;
 	}
 
-	.site-header {
+	.site-header.yellow {
+		background: var(--yellow);
+	}
+
+	.site-header.yellow nav a {
+		color: var(--ink);
+	}
+
+	.bar-in {
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
@@ -103,15 +115,11 @@ const year = new Date().getFullYear();
 		font-size: 0.95rem;
 	}
 
-	/* His name, in the headline's condensed caps: the one place the site says it. */
 	.name {
-		font-family: var(--display);
-		font-stretch: 62%;
-		font-size: 1.75rem;
-		font-weight: 900;
+		font-size: 1.35rem;
+		font-weight: 700;
 		line-height: 1;
-		letter-spacing: 0.01em;
-		text-transform: uppercase;
+		letter-spacing: -0.03em;
 		text-decoration: none;
 	}
 
@@ -125,6 +133,7 @@ const year = new Date().getFullYear();
 	}
 
 	nav a {
+		font-weight: 500;
 		text-decoration: none;
 		color: var(--quiet);
 	}
@@ -186,9 +195,16 @@ const year = new Date().getFullYear();
 	}
 
 	@media (max-width: 40rem) {
-		.site-header {
+		.bar-in {
 			flex-direction: column;
-			gap: 0.5rem;
+			align-items: stretch;
+			gap: 0.75rem;
+			padding-block: 1.15rem;
+		}
+
+		nav ul {
+			justify-content: space-between;
+			gap: 0.25rem 0.75rem;
 		}
 
 		.small {

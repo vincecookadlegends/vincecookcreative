@@ -30,13 +30,17 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
 
 The plan is in `docs/redesign-plan.md`: read it before building anything. In short:
 
-- Home (replaced "The Can't List" on 2026-12-20, after seven rounds of mockups in `public/explore/`):
-  a gold foil panel with "DO WHAT YOU CAN'T." stacked in condensed caps, his lead-in paragraph and the
-  seated portrait; a quiet row of award show logos; then a wall of tiles, each with the client's name in
-  big white caps over its still, the "You can't …" line and its top award. Order is `wallOrder` in
-  `src/lib/work.ts`. Client names stay in type, not logos (his call). The foil filter borrows the Ad
-  Legends foil (`src/components/FoilDefs.astro`); the type is Archivo, not Poppins, so the brands rhyme
-  without matching.
+- Home (opener agreed 2026-12-23, after three rounds on a design canvas): "Do what you can't." on flat yellow
+  (`--yellow`, #FFD400), Vince sitting on the words with his chair's shadow, his lead-in and what he does
+  (`src/components/Opener.astro`; one composition for desktop, a stacked one for phones). Then a quiet row of
+  award show logos and a wall of tiles, each with the client's name big and white over its still, the
+  "You can't …" line and its top award. Order is `wallOrder` in `src/lib/work.ts`. Client names stay in type,
+  not logos (his call).
+- Type is Poppins everywhere, in sentence case; `.display` (ExtraBold, tight) is the big type. The opener's
+  headline alone is Samsung Sharp Sans Bold, thickened, kept as drawn shapes in `src/data/opener.json`. That font
+  is all rights reserved: never add its files to this repo, and settle permission (or license Sharp Sans, or
+  switch the headline to Poppins ExtraBold) before the domain moves over.
+- Vince wants a current photo of himself, beard and all; when there is one it replaces `src/assets/vince-cutout.png`.
 - Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/about`, `/404`, plus redirects from
   every old Squarespace URL.
 - Case studies are an Astro content collection with a `format` of `campaign` or `piece`; films are

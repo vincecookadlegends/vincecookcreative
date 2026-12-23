@@ -34,7 +34,7 @@ const story = data.story;
 const hasStory = story.length > 0;
 
 // The client's name, set to fill the width: long names with spaces break onto two lines.
-const brand = curly(brandOf(entry)).toUpperCase();
+const brand = curly(brandOf(entry));
 const words = brand.split(' ');
 let lines = [brand];
 if (brand.length > 10 && words.length > 1) {
@@ -46,9 +46,9 @@ if (brand.length > 10 && words.length > 1) {
 	}
 }
 // A first guess at the size, in vw; a script on the page makes it fit exactly.
-const fs = Math.min(31.5, 184 / Math.max(...lines.map((l) => l.length)));
+const fs = Math.min(31.5, 150 / Math.max(...lines.map((l) => l.length)));
 // How far the photo rides up over the name: less when one long name is set small, so it stays readable.
-const ov = lines.length === 1 && fs < 18 ? 0.3 : 0.5;
+const ov = lines.length === 1 && fs < 24 ? 0.3 : 0.5;
 
 const hero = data.hero?.src ?? stillFor(entry.id);
 const heroPosition = data.hero?.position ?? '50% 25%';
@@ -65,14 +65,20 @@ const chapters = blocks.filter((b) => b.n);
 // Films a story doesn't play itself go in a band of their own.
 const played = new Set(story.filter((b) => b.layout === 'film').map((b) => b.vimeo ?? data.films[0]?.vimeo));
 const films = hasStory ? data.films.filter((f) => !played.has(f.vimeo)) : data.films;
-// Shouts are set as big as their column allows: a long word gets a smaller size, so it never overflows.
-const shoutSize = (text: string) => {
-	const words = text.split(/\s+/).filter(Boolean);
-	const longest = Math.max(...words.map((w) => w.length));
-	// More words means more lines: keep a long shout from running taller than the screen.
-	const sz = Math.min(22, 58 / (0.52 * longest), 50 / words.length);
-	const szm = Math.min(30, 86 / (0.52 * longest), 75 / words.length);
+// Shouts and the turn are set as big as their column allows: a long word gets a smaller size, so it never overflows.
+const shoutSize = (text: string, wide = false) => {
+	const longest = Math.max(...text.split(/\s+/).map((w) => w.length));
+	// The longest word has to fit across, and all of them in a block no taller than the screen.
+	const fits = (most: number, across: number, down: number) =>
+		Math.min(most, across / (0.66 * longest), Math.sqrt((across * down) / (0.6 * text.length)));
+	const sz = fits(wide ? 13 : 14, wide ? 88 : 58, wide ? 27 : 34);
+	const szm = fits(19, 88, 95);
 	return `--sz: ${sz.toFixed(2)}vw; --szm: ${szm.toFixed(2)}vw`;
+};
+// A ticker loops by sliding half its length, so each half has to be wider than the screen.
+const tickerRun = (items: string[]) => {
+	const half = Array(Math.ceil(110 / (items.join('').length + items.length * 3))).fill(items).flat();
+	return [...half, ...half];
 };
 const filmFor = (vimeo?: string) => data.films.find((f) => f.vimeo === vimeo) ?? data.films[0];
 
@@ -81,7 +87,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 <Base title={`${data.client}: ${data.project}`} description={data.summary ?? curly(data.cant)}>
 	<nav class="bar" aria-label="Chapters">
-		<span class="brand-caps who">{curly(brandOf(entry))}</span>
+		<span class="display who">{curly(brandOf(entry))}</span>
 		{
 			chapters.map((c) => (
 				<a href={`#c${c.n}`}>
@@ -94,7 +100,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	<article>
 		<header class="open" style={`--fs: ${fs.toFixed(2)}; --ov: ${ov}`}>
-			<p class="word brand-caps" aria-hidden="true">
+			<p class="word display" aria-hidden="true">
 				{lines.map((l) => <span>{l}</span>)}
 			</p>
 			<div class="open-row">
@@ -135,13 +141,13 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		{
 			(data.turn || data.lede || data.results.length > 0) && (
 				<section class="turn">
-					{data.turn && <p class="yup brand-caps foil slam">{curly(data.turn)}</p>}
+					{data.turn && <p class="yup display foil slam" style={shoutSize(data.turn, true)}>{curly(data.turn)}</p>}
 					{data.lede && <p class="lede rise" set:html={inline(data.lede)} />}
 					{data.results.length > 0 && (
 						<ul class="stats rise" role="list">
 							{data.results.map((r) => (
 								<li>
-									<span class="sn brand-caps">{r.figure}</span>
+									<span class="sn display">{r.figure}</span>
 									<span class="st">{curly(r.label)}</span>
 								</li>
 							))}
@@ -167,7 +173,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 				const ch = b.ch || undefined;
 				const head = b.title && (
 					<div class="chead rise">
-						<span class="num brand-caps">{b.n}</span>
+						<span class="num display">{b.n}</span>
 						<h2>{curly(b.title)}</h2>
 					</div>
 				);
@@ -228,7 +234,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 						<section class="blk shout" id={id} data-ch={ch}>
 							{head}
 							<div class="shout-row">
-								<p class="brand-caps foil slam" style={shoutSize(b.shout ?? '')}>{curly(b.shout ?? '')}</p>
+								<p class="display foil slam" style={shoutSize(b.shout ?? '')}>{curly(b.shout ?? '')}</p>
 								{b.after && <p class="after rise">{curly(b.after)}</p>}
 							</div>
 						</section>
@@ -239,8 +245,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 						<section class="blk strip" id={id} data-ch={ch} style={b.color && `--band: ${b.color}`}>
 							{head}
 							{b.ticker.length > 0 && (
-								<div class="ticker brand-caps" aria-hidden="true">
-									{[...b.ticker, ...b.ticker].map((t) => (
+								<div class="ticker display" aria-hidden="true">
+									{tickerRun(b.ticker).map((t) => (
 										<span>{t}</span>
 									))}
 								</div>
@@ -250,7 +256,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 							</div>
 							{b.label && (
 								<div class="strip-foot">
-									<span class="brand-caps count">{b.label}</span>
+									<span class="display count">{b.label}</span>
 									<span class="drag">Swipe</span>
 								</div>
 							)}
@@ -339,7 +345,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 			{nextStill && <Image src={nextStill} alt="" widths={[800, 1200, 1800, 2400]} sizes="100vw" />}
 			<span class="next-in">
 				<span class="next-label">Next</span>
-				<span class="brand-caps next-name">{curly(brandOf(next))}</span>
+				<span class="display next-name">{curly(brandOf(next))}</span>
 				<span class="next-cant">{curly(next.data.cant)}</span>
 			</span>
 		</a>
@@ -442,7 +448,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	}
 
 	h2 {
-		font-weight: 650;
+		font-weight: 700;
 	}
 
 	/* The chapter bar */
@@ -458,8 +464,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		backdrop-filter: blur(10px);
 		-webkit-backdrop-filter: blur(10px);
 		border-bottom: 1px solid rgb(0 0 0 / 0.08);
-		font: 700 0.62rem/1 var(--display);
-		letter-spacing: 0.18em;
+		font: 700 0.62rem/1 var(--font);
+		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		transform: translateY(-101%);
 		transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -471,8 +477,9 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.bar .who {
 		margin-right: auto;
-		font-size: 1.25rem;
-		letter-spacing: 0.01em;
+		font-size: 1.05rem;
+		letter-spacing: -0.03em;
+		text-transform: none;
 	}
 
 	.bar a {
@@ -523,7 +530,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		z-index: 1;
 		margin: 0 0 0 -0.04em;
 		font-size: var(--size);
-		line-height: 0.78;
+		line-height: 0.9;
 		white-space: nowrap;
 	}
 
@@ -563,18 +570,18 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.eyebrow {
 		margin: 0 0 1.4rem;
-		font: 700 0.68rem/1.4 var(--display);
-		letter-spacing: 0.26em;
+		font: 700 0.68rem/1.4 var(--font);
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: var(--quiet);
 	}
 
 	h1 {
 		max-width: 13ch;
-		font-size: clamp(2.4rem, 5.2vw, 6.2rem);
-		line-height: 0.98;
-		letter-spacing: -0.025em;
-		font-weight: 650;
+		font-size: clamp(2.1rem, 4.6vw, 5.6rem);
+		line-height: 1.02;
+		letter-spacing: -0.035em;
+		font-weight: 700;
 		text-wrap: balance;
 	}
 
@@ -612,8 +619,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		grid-column: 1 / -1;
 		margin: 0;
 		padding-bottom: 4vw;
-		font-size: 17.5vw;
-		line-height: 0.8;
+		font-size: var(--sz);
+		line-height: 0.95;
 	}
 
 	.lede {
@@ -643,8 +650,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	}
 
 	.sn {
-		font-size: clamp(3.4rem, 6.4vw, 7.6rem);
-		line-height: 0.8;
+		font-size: clamp(2.6rem, 4.6vw, 5.4rem);
+		line-height: 0.95;
 	}
 
 	.st {
@@ -706,8 +713,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	}
 
 	.num {
-		font-size: clamp(4rem, 9vw, 10rem);
-		line-height: 0.78;
+		font-size: clamp(3.4rem, 7.4vw, 8.2rem);
+		line-height: 0.8;
 	}
 
 	.chead h2 {
@@ -762,8 +769,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.tag {
 		margin: 0;
-		font: 700 0.68rem/1.5 var(--display);
-		letter-spacing: 0.22em;
+		font: 700 0.68rem/1.5 var(--font);
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: #8b8378;
 	}
@@ -854,8 +861,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	.shout-row .foil {
 		grid-column: 1 / 9;
 		margin: 0;
-		font-size: var(--sz, 22vw);
-		line-height: 0.76;
+		font-size: var(--sz);
+		line-height: 0.95;
 	}
 
 	.after {
@@ -863,7 +870,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		margin: 0;
 		padding-bottom: 1.6vw;
 		font-size: clamp(1.2rem, 1.8vw, 1.9rem);
-		font-weight: 650;
+		font-weight: 700;
 		line-height: 1.2;
 		letter-spacing: -0.01em;
 	}
@@ -891,7 +898,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.ticker span {
 		padding-right: 2.4vw;
-		font-size: clamp(2.2rem, 4.4vw, 5rem);
+		font-size: clamp(1.7rem, 3.3vw, 3.8rem);
 		white-space: nowrap;
 	}
 
@@ -950,14 +957,15 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		justify-content: space-between;
 		align-items: center;
 		padding: 2vw var(--pad) 0;
-		font: 700 0.68rem var(--display);
-		letter-spacing: 0.22em;
+		font: 700 0.68rem var(--font);
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 	}
 
 	.count {
-		font-size: clamp(3rem, 6vw, 6.8rem);
-		letter-spacing: 0;
+		font-size: clamp(2.2rem, 4.4vw, 5rem);
+		letter-spacing: -0.045em;
+		text-transform: none;
 	}
 
 	.drag::after {
@@ -1015,8 +1023,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		grid-column: 1 / 6;
 		grid-row: 2;
 		margin: -1vw 0 0;
-		font: 700 0.68rem/1.6 var(--display);
-		letter-spacing: 0.22em;
+		font: 700 0.68rem/1.6 var(--font);
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: var(--quiet);
 	}
@@ -1064,7 +1072,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		padding: 0 var(--pad);
 		font-size: clamp(1.2rem, 1.9vw, 2rem);
 		line-height: 1.3;
-		font-weight: 550;
+		font-weight: 500;
 	}
 
 	.bleed-text p {
@@ -1100,7 +1108,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		margin-top: -10vw;
 		font-size: clamp(1.2rem, 1.9vw, 2rem);
 		line-height: 1.3;
-		font-weight: 550;
+		font-weight: 500;
 	}
 
 	.pair-text p {
@@ -1154,8 +1162,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		display: flex;
 		gap: 0.8rem;
 		align-items: center;
-		font: 700 0.68rem var(--display);
-		letter-spacing: 0.26em;
+		font: 700 0.68rem var(--font);
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 	}
 
@@ -1173,8 +1181,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	.next-name {
 		display: block;
 		margin-top: 0.6vw;
-		font-size: min(17vw, 16rem);
-		line-height: 0.8;
+		font-size: min(10.5vw, 11rem);
+		line-height: 0.95;
 	}
 
 	.next-cant {
@@ -1277,7 +1285,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 				to {
 					transform: none;
 					opacity: 1;
-					letter-spacing: 0.005em;
+					letter-spacing: -0.045em;
 				}
 			}
 
@@ -1335,7 +1343,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 			grid-template-columns: 1fr;
 			grid-template-areas: 'hero' 'copy';
 			gap: 0;
-			margin-top: calc(var(--size) * -0.12);
+			margin-top: calc(var(--size) * 0.14);
 		}
 
 		.open-copy {
@@ -1348,7 +1356,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		.yup {
-			font-size: 21vw;
+			font-size: var(--szm);
 			padding-bottom: 8vw;
 		}
 
@@ -1410,7 +1418,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		.shout-row .foil {
-			font-size: var(--szm, 30vw);
+			font-size: var(--szm);
 		}
 
 		.after {
@@ -1426,7 +1434,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		.count {
-			font-size: min(3rem, 10vw);
+			font-size: min(2.2rem, 7.4vw);
 		}
 
 		.stagger-grid {
@@ -1513,7 +1521,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		.next-name {
-			font-size: 24vw;
+			font-size: 10.5vw;
 		}
 	}
 

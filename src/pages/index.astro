@@ -2,11 +2,11 @@
 import LaurelBranch from '../components/LaurelBranch.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Opener from '../components/Opener.astro';
 import Laurel from '../components/Laurel.astro';
 import { getWall, stillFor, brandOf } from '../lib/work';
 import { curly } from '../lib/typeset';
 import { link } from '../lib/link';
-import portrait from '../assets/portrait-seated.jpg';
 
 const wall = await getWall();
 
@@ -39,30 +39,8 @@ const shows: [string, string, number][] = [
 ];
 ---
 
-<Base>
-	<section class="hero wrap" aria-labelledby="line">
-		<div class="panel">
-			<div class="portrait">
-				<Image
-					src={portrait}
-					alt="Vince Cook, smiling, sitting cross-legged on a white chair"
-					widths={[360, 540, 690]}
-					sizes="(min-width: 56rem) 30rem, 70vw"
-					loading="eager"
-					fetchpriority="high"
-				/>
-			</div>
-			<div class="copy">
-				<h1 class="brand-caps" id="line">Do what<br />you<br />can’t.</h1>
-				<p class="intro">
-					You can’t make an ostrich fly. You can’t make a sundial out of a billboard. You can’t make a grown man
-					cry over a glass cleaner. You can’t grow a salad on an ad. I’ve been told you can’t many times in my
-					career. Maybe I’m a poor listener.
-				</p>
-				<p class="by">— Vince Cook, co-founder of <a href={link('/ad-legends/')}>AdLegends.ai</a></p>
-			</div>
-		</div>
-	</section>
+<Base tone="yellow">
+	<Opener />
 
 	<section class="shows wrap" aria-label="Award shows">
 		<LaurelBranch side="left" />
@@ -95,7 +73,7 @@ const shows: [string, string, number][] = [
 									loading={i < 2 ? 'eager' : 'lazy'}
 								/>
 							)}
-							<span class="brand-caps name">{curly(brandOf(w))}</span>
+							<span class="display name">{curly(brandOf(w))}</span>
 						</div>
 						<p class="cant">{curly(w.data.cant)}</p>
 						{w.data.awards[0] && (
@@ -112,94 +90,7 @@ const shows: [string, string, number][] = [
 </Base>
 
 <style>
-	/* The gold foil panel: the line, the lead-in and the seated portrait. */
-	.panel {
-		position: relative;
-		isolation: isolate;
-		display: grid;
-		grid-template-columns: 0.95fr 1.05fr;
-		align-items: center;
-		gap: 2vw;
-		padding: 2vw 3vw 0;
-		min-height: min(76vh, 760px);
-		overflow: hidden;
-	}
-
-	.panel::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background-image: linear-gradient(
-			95deg,
-			hsl(26, 75%, 30%) 0%,
-			hsl(41, 82%, 56%) 14%,
-			hsl(24, 78%, 28%) 30%,
-			hsl(42, 84%, 60%) 50%,
-			hsl(28, 74%, 32%) 68%,
-			hsl(40, 82%, 58%) 84%,
-			hsl(26, 75%, 30%) 100%
-		);
-		filter: url(#foil);
-	}
-
-	.portrait {
-		position: relative;
-		align-self: end;
-		justify-self: center;
-		width: 85%;
-		max-width: 30rem;
-	}
-
-	/* A smooth glow keeps the foil grain off the photo. */
-	.portrait::before {
-		content: '';
-		position: absolute;
-		inset: -10% -30% -4%;
-		z-index: -1;
-		background: radial-gradient(closest-side, #ddb65c 0%, #ddb65c 55%, rgb(221 182 92 / 0) 100%);
-	}
-
-	.portrait img {
-		width: 100%;
-		mix-blend-mode: multiply;
-	}
-
-	.copy {
-		padding-block: 3vw;
-		color: #100905;
-	}
-
-	h1 {
-		font-size: clamp(5.25rem, 12.5vw, 14.5rem);
-		line-height: 0.8;
-	}
-
-	.intro {
-		max-width: 44ch;
-		margin: 2.2vw 0 0;
-		font-size: clamp(1rem, 1.3vw, 1.3rem);
-		font-weight: 500;
-		line-height: 1.42;
-	}
-
-	/* The sign-off, in the headline's condensed caps. */
-	.by {
-		margin: 1.3rem 0 0;
-		font-family: var(--display);
-		font-stretch: 62%;
-		font-size: clamp(1.35rem, 1.8vw, 1.75rem);
-		font-weight: 900;
-		line-height: 1;
-		letter-spacing: 0.01em;
-		text-transform: uppercase;
-	}
-
-	.by a {
-		text-decoration: none;
-	}
-
-	/* The award shows, quiet, under the panel, between two gold laurel branches like bookends. */
+	/* The award shows, quiet, under the opener, between two laurel branches like bookends. */
 	.shows {
 		display: flex;
 		align-items: center;
@@ -280,16 +171,16 @@ const shows: [string, string, number][] = [
 		position: absolute;
 		left: 1rem;
 		right: 1rem;
-		bottom: 0.7rem;
+		bottom: 0.8rem;
 		z-index: 1;
 		color: #fff;
-		font-size: clamp(1.9rem, 3.3vw, 3.75rem);
+		font-size: clamp(1.7rem, 2.75vw, 3.1rem);
 	}
 
 	.tile.wide .name {
 		left: 1.5rem;
 		bottom: 1rem;
-		font-size: clamp(3rem, 6.5vw, 7.5rem);
+		font-size: clamp(2.6rem, 5.3vw, 6.2rem);
 	}
 
 	.cant {
@@ -318,26 +209,6 @@ const shows: [string, string, number][] = [
 	}
 
 	@media (max-width: 56rem) {
-		.panel {
-			grid-template-columns: 1fr;
-			padding-top: 8vw;
-		}
-
-		.copy {
-			padding: 0;
-		}
-
-		.portrait {
-			order: 2;
-			width: 70%;
-			max-width: 20rem;
-		}
-
-		.portrait::before {
-			inset: -6% -40% -4%;
-			background: radial-gradient(closest-side, #ddb65c 0%, #ddb65c 35%, rgb(221 182 92 / 0) 100%);
-		}
-
 		.shows img {
 			height: calc(var(--h, 2) * 0.72rem);
 		}
@@ -364,7 +235,7 @@ const shows: [string, string, number][] = [
 		.tile.wide .name {
 			left: 1rem;
 			bottom: 0.7rem;
-			font-size: clamp(2.25rem, 11vw, 3.75rem);
+			font-size: clamp(1.7rem, 8.6vw, 3.1rem);
 		}
 	}
 </style>
