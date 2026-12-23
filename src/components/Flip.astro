@@ -1,0 +1,188 @@
+---
+// The flip film: every picture of Vince lying down, cut so he never moves while the world behind him changes.
+// Frames are in public/flip (01.webp, and 01-s.webp for phones); places, years and how long each holds
+// (milliseconds) are in src/data/lying-down.json. Never set a hold under 320: faster is a strobe.
+import data from '../data/lying-down.json';
+import { link } from '../lib/link';
+
+const frames = data.film as [string, number, number][];
+const [place, year] = frames[0];
+---
+
+<figure class="flip" data-base={link('/flip/')} data-frames={JSON.stringify(frames)}>
+	<button type="button" class="screen" aria-label="Pause the film">
+		<img
+			src={link('/flip/01.webp')}
+			srcset={`${link('/flip/01-s.webp')} 720w, ${link('/flip/01.webp')} 1280w`}
+			sizes="100vw"
+			width="1280"
+			height="853"
+			alt={`Vince Cook flat on his back in ${frames.length - 1} places, one after another. He stays in the same spot while the world behind him changes, from Istanbul in 2015 to Miami Beach in 2026.`}
+		/>
+	</button>
+	<figcaption aria-hidden="true">
+		<span class="display place">{place}</span>
+		<span class="display year">{year}</span>
+	</figcaption>
+</figure>
+
+<script>
+	for (const el of document.querySelectorAll<HTMLElement>('.flip')) {
+		const frames: [string, number, number][] = JSON.parse(el.dataset.frames!);
+		const button = el.querySelector<HTMLButtonElement>('.screen')!;
+		const first = button.querySelector('img')!;
+		const place = el.querySelector('.place')!;
+		const year = el.querySelector('.year')!;
+		const small = matchMedia('(max-width: 40rem)').matches ? '-s' : '';
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const pics: HTMLImageElement[] = [first];
+		let at = 0;
+		let timer = 0;
+		let paused = still;
+		let seen = false;
+
+		// Each frame waits, decoded, behind the first; showing one is only a change of visibility.
+		const load = async (i: number) => {
+			if (pics[i]) return;
+			const img = new Image();
+			img.alt = '';
+			img.src = `${el.dataset.base}${String(i + 1).padStart(2, '0')}${small}.webp`;
+			await img.decode();
+			button.append(img);
+			pics[i] = img;
+		};
+		let loading = false;
+		const loadAll = async () => {
+			if (loading) return;
+			loading = true;
+			for (let i = 1; i < frames.length; i += 4) {
+				await Promise.allSettled([0, 1, 2, 3].filter((n) => i + n < frames.length).map((n) => load(i + n)));
+			}
+		};
+
+		const show = (i: number) => {
+			pics[at]?.classList.remove('on');
+			at = i;
+			pics[at].classList.add('on');
+			place.textContent = frames[at][0];
+			year.textContent = String(frames[at][1]);
+		};
+		const step = () => {
+			const next = (at + 1) % frames.length;
+			if (pics[next]) show(next);
+			play(pics[next] ? frames[at][2] : 150);
+		};
+		const play = (wait = frames[at][2]) => {
+			clearTimeout(timer);
+			if (!paused && seen) timer = window.setTimeout(step, wait);
+		};
+		const label = () => {
+			button.setAttribute('aria-label', paused ? 'Play the film' : 'Pause the film');
+			el.classList.toggle('paused', paused);
+		};
+
+		first.classList.add('on');
+		label();
+		button.addEventListener('click', () => {
+			paused = !paused;
+			label();
+			loadAll();
+			if (paused) clearTimeout(timer);
+			else step();
+		});
+		new IntersectionObserver(
+			([e]) => {
+				seen = e.isIntersecting;
+				if (!seen) clearTimeout(timer);
+				else if (!paused) {
+					loadAll();
+					play();
+				}
+			},
+			{ threshold: 0.15 },
+		).observe(el);
+	}
+</script>
+
+<style>
+	.flip {
+		margin: 0;
+	}
+
+	.screen {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		background: #111;
+		cursor: pointer;
+	}
+
+	.screen :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 100%;
+		visibility: hidden;
+	}
+
+	/* Before the script runs, and without it, the first picture stands. */
+	.screen img:first-child,
+	.screen :global(img.on) {
+		visibility: visible;
+	}
+
+	.screen :global(img.on) {
+		z-index: 1;
+	}
+
+	/* The play button, when paused. */
+	.paused .screen::after {
+		content: '';
+		position: absolute;
+		z-index: 2;
+		left: 50%;
+		top: 50%;
+		width: clamp(4rem, 8vw, 6.5rem);
+		aspect-ratio: 1;
+		translate: -50% -50%;
+		border-radius: 50%;
+		background: var(--yellow)
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23141414'/%3E%3C/svg%3E")
+			center / 60% no-repeat;
+	}
+
+	figcaption {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1.5rem;
+		margin-top: clamp(0.8rem, 1.6vw, 1.4rem);
+		font-size: clamp(1.25rem, 3.4vw, 3.4rem);
+	}
+
+	.place {
+		/* Two lines' room on a phone, so a long name never moves the page. */
+		min-height: 1.9em;
+	}
+
+	.year {
+		font-variant-numeric: tabular-nums;
+	}
+
+	@media (min-width: 48rem) {
+		.screen {
+			aspect-ratio: 16 / 9;
+		}
+
+		.place {
+			min-height: 0;
+			white-space: nowrap;
+		}
+	}
+</style>

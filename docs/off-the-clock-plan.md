@@ -1,6 +1,19 @@
 # Plan: "Off the clock" (Vince's own photography, art and design)
 
-Asked for by Vince on 2026-12-23. Status: a proposal; nothing built, names not agreed.
+Asked for by Vince on 2026-12-23. Status, same day: the opening page (flip film and mosaic) and Photography (Namibia,
+Army) are built, linked from the menu and the home page. Next: 180°, then Design, then Art. The words are Claude's drafts, for Vince to edit.
+
+## Built
+
+- **Flip film** (`src/components/Flip.astro`), his idea: every picture cut so he stays in the same spot while the world
+  changes. 51 frames in `public/flip/`, two sizes; places and hold times in `src/data/lying-down.json`. No hold under
+  320 ms. It ends on the word POSSIBLE. A video copy for posting is in `upload/flip/` (not in git).
+- **Mosaic**: 46 pictures in `src/assets/lying-down/`, same data file. Order matters: the big and tall tiles fill six
+  columns and two columns with no holes. Any change means checking the last rows at both widths.
+- Not used: pictures where someone else lies beside him (Himmafushi in the Maldives, a beach, two with a friend),
+  until he says so.
+- **Namibia**: 16 pictures, children's faces cleared by Vince 2026-12-23. **Army**: three, as a placeholder until he
+  finds the rest.
 
 ## The idea
 
@@ -29,7 +42,9 @@ of something enormous. The line, in the site's own voice: **You can't lie down o
    - **Around the world**: the best single pictures from everywhere else, place and year underneath.
    Eight to twelve pictures a chapter, each shown whole.
 3. `/off-the-clock/design/`: buildings, interiors and objects. A few projects told as short stories
-   with before and after, like the case pages. Lake Huyck Resort leads.
+   with before and after, like the case pages. Lake Huyck Resort leads. He added two houses he
+   designed (2026-12-23). The before-and-afters have to be built by matching old room photos with new ones. Which houses
+   and where the photos are: `upload/houses.md`, which git ignores, because this repo is public.
 4. `/off-the-clock/art/`: one piece at a time with room around it: title, year, medium, size.
 
 The home page gets one band under the work wall, a strip of the lying-down pictures, linking in.
@@ -45,7 +60,7 @@ The home page gets one band under the work wall, a strip of the lying-down pictu
   said they can go up.
 - Strip location data from every photo before it goes in.
 - Only pictures and work that are his; anyone who drew or built with him gets a credit.
-- No recognizable children or private people without Vince's OK. No home addresses.
+- No recognizable children or private people without Vince's OK (Namibia: given). No home addresses.
 
 ## Order
 
@@ -56,7 +71,7 @@ The home page gets one band under the work wall, a strip of the lying-down pictu
    2025, about 40 different views once near-repeats are dropped: Horseshoe Bend, the Grand Canyon, red desert, Spain, sunsets,
    vineyards, the coast. Some have black stitching gaps at the edges and need a small trim.
    The rest of the army pictures are not found: the four army folders in his iCloud Drive are empty. Look on the
-   Seagate 2TB drive. His picks come first; the faces in Namibia, mostly children, need his word on permission.
+   Seagate 2TB drive. The faces in Namibia were cleared by Vince on 2026-12-23.
 4. Art. Found 2026-12-23 in `iCloud Drive (Archive)/Desktop/vince/vince artwork gallery`, copied to
    `upload/photography/art-gallery/`: about a dozen paintings, prints and drawings, plus his table and pillows. They
    are phone snapshots, so the best pieces want a new photo in flat daylight. Needs titles, years, media and sizes.

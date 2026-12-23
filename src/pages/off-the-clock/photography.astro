@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { link } from '../../lib/link';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/photography/**/*.jpg', { eager: true });
+const at = (path: string) => files[`../../assets/photography/${path}.jpg`].default;
+
+// Each chapter is rows of one or two pictures, all shown whole; a pair shares one height.
+const chapters: { name: string; when: string; text?: string; rows: [file: string, alt: string][][] }[] = [
+	{
+		name: 'Namibia',
+		when: 'July 2007',
+		rows: [
+			[['namibia/portrait', 'A young woman in a patterned headscarf looks straight into the camera']],
+			[
+				['namibia/aviators', 'A small boy in oversized aviator sunglasses, the photographer reflected in both lenses'],
+				['namibia/schoolgirls', 'Two schoolgirls in blue uniforms, one whispering to the other'],
+			],
+			[['namibia/dance', 'Two girls dance at sunset while others clap in a circle around them']],
+			[
+				['namibia/hands', 'Children’s hands stacked on top of one another'],
+				['namibia/palms', 'A dark, weathered hand resting in a pale one, both palms up'],
+			],
+			[['namibia/walk', 'A man in a white hat walks toward a village holding the hands of two small children']],
+			[
+				['namibia/laughing', 'A boy laughs with both hands up, friends crowding in around him'],
+				['namibia/boys', 'A row of boys lying on their stomachs, grinning at the camera'],
+			],
+			[['namibia/house', 'Four people stand talking beside a round thatched house']],
+			[
+				['namibia/necklace', 'A child with a beaded necklace looks off to one side'],
+				['namibia/swings', 'Children on a red and blue swing set in the open grassland'],
+			],
+			[
+				['namibia/tree', 'Cattle packed into the shade of a single enormous tree'],
+				['namibia/field', 'Long evening shadows across a field of tall grass'],
+			],
+			[['namibia/sunset', 'Two boys walk past thatched roofs, black against a low sun']],
+			[['namibia/lanterns', 'Three lit oil lanterns in a row in the dark']],
+		],
+	},
+	{
+		name: 'Army',
+		when: 'May 2004',
+		text: 'Taken on the set of “Cut from the same cloth,” and later made into a book for the generals.',
+		rows: [
+			[['army/tank', 'A tank barrel stenciled Crazyhorse, another tank raising dust in the sun behind it']],
+			[
+				['army/mirror', 'A soldier in a helmet, seen in the side mirror of a truck'],
+				['army/crew', 'A soldier smoking inside a vehicle, light coming through the open hatch, another watching beside him'],
+			],
+		],
+	},
+];
+---
+
+<Base title="Photography" description="Photographs by Vince Cook: Namibia, and the U.S. Army.">
+	<header class="page-head wrap">
+		<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a></p>
+		<h1>Photography</h1>
+	</header>
+
+	{
+		chapters.map((c, n) => (
+			<section class="chapter wrap" aria-labelledby={`c${n}`}>
+				<div class="head">
+					<h2 class="display" id={`c${n}`}>
+						{c.name}
+					</h2>
+					<p>
+						<span>{c.when}</span>
+						{c.text && <span class="text">{c.text}</span>}
+					</p>
+				</div>
+				{c.rows.map((row, r) => (
+					<div class="row">
+						{row.map(([file, alt]) => {
+							const src = at(file);
+							const share = src.width / src.height;
+							return (
+								<Image
+									src={src}
+									alt={alt}
+									style={`flex: ${share.toFixed(4)} 1 0`}
+									widths={row.length > 1 ? [480, 800, 1200, 1600] : [640, 1080, 1600, 2400]}
+									sizes={`(min-width: 48rem) ${row.length > 1 ? 50 : 95}vw, 95vw`}
+									quality={82}
+									loading={n + r === 0 ? 'eager' : 'lazy'}
+								/>
+							);
+						})}
+					</div>
+				))}
+			</section>
+		))
+	}
+</Base>
+
+<style>
+	.page-head {
+		padding-bottom: 0;
+	}
+
+	.label a {
+		text-decoration: none;
+	}
+
+	.label a:hover {
+		text-decoration: underline;
+	}
+
+	.chapter {
+		margin-top: clamp(3rem, 6vw, 5rem);
+	}
+
+	.chapter + .chapter {
+		margin-top: clamp(5rem, 11vw, 10rem);
+	}
+
+	/* A bold rule opens each chapter; its name and the small type share a last baseline. */
+	.head {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: clamp(1rem, 2vw, 1.75rem);
+		align-items: last baseline;
+		padding-block: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+		border-top: 5px solid var(--ink);
+	}
+
+	.head h2 {
+		grid-column: 1 / 9;
+		font-size: clamp(2.6rem, 7vw, 6.5rem);
+	}
+
+	.head p {
+		grid-column: 9 / -1;
+		margin: 0;
+	}
+
+	.head span {
+		display: block;
+	}
+
+	.head .text {
+		margin-top: 0.4rem;
+		text-wrap: balance;
+	}
+
+	.row {
+		display: flex;
+		gap: clamp(0.75rem, 1.5vw, 1.5rem);
+		margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
+	}
+
+	.row img {
+		min-width: 0;
+		width: 100%;
+	}
+
+	@media (max-width: 47.99rem) {
+		.head h2,
+		.head p {
+			grid-column: 1 / -1;
+		}
+
+		.head p {
+			margin-top: 0.8rem;
+		}
+
+		.row {
+			flex-direction: column;
+		}
+
+		.row img {
+			flex: none !important;
+		}
+	}
+</style>

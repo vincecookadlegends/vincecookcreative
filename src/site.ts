@@ -25,6 +25,7 @@ export const site = {
 		{ label: 'Work', href: '/#work' },
 		{ label: 'Speaking', href: '/speaking/' },
 		{ label: 'Ad Legends', href: '/ad-legends/' },
+		{ label: 'Off the clock', href: '/off-the-clock/' },
 		{ label: 'About', href: '/about/' },
 	],
 };

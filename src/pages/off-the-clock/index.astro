@@ -1,0 +1,359 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Flip from '../../components/Flip.astro';
+import data from '../../data/lying-down.json';
+import namibia from '../../assets/photography/namibia/portrait.jpg';
+import { link } from '../../lib/link';
+
+type Shot = { slug: string; place: string; year: number; alt: string; size?: 'big' | 'tall' };
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/lying-down/*.jpg', { eager: true });
+const wall = await Promise.all(
+	(data.wall as Shot[]).map(async (s) => {
+		const src = files[`../../assets/lying-down/${s.slug}.jpg`].default;
+		const full = await getImage({ src, width: Math.min(1800, src.width), quality: 80 });
+		return { ...s, src, full, alt: `Vince lying ${s.alt}` };
+	}),
+);
+---
+
+<Base
+	title="Off the clock"
+	description="What Vince Cook makes when nobody hired him. Eleven years of lying down around the world, and his photography."
+>
+	<header class="page-head wrap">
+		<p class="label">Off the clock</p>
+		<h1>You can’t lie down on the job.</h1>
+	</header>
+
+	<div class="wrap">
+		<Flip />
+	</div>
+
+	<div class="intro wrap">
+		<h2 class="display">Eleven years. Nine&nbsp;countries. One&nbsp;position.</h2>
+		<p>
+			Wherever I go, I find the spot and lie down. No client, no brief. I hold still and let the world do
+			the work.
+		</p>
+	</div>
+
+	<ul class="mosaic" role="list">
+		{
+			wall.map((s) => (
+				<li class={s.size}>
+					<a href={s.full.src} data-w={s.full.attributes.width} data-h={s.full.attributes.height}>
+						<Image
+							src={s.src}
+							alt={s.alt}
+							widths={s.size === 'big' ? [480, 800, 1200] : [320, 480, 800]}
+							sizes={s.size === 'big' ? '(min-width: 48rem) 33vw, 100vw' : '(min-width: 48rem) 17vw, 50vw'}
+							quality={78}
+						/>
+						<span class="where" aria-hidden="true">
+							{s.place}, {s.year}
+						</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+
+	<dialog class="viewer" aria-label="Picture viewer">
+		<figure>
+			<img alt="" />
+			<figcaption aria-live="polite"></figcaption>
+		</figure>
+		<button type="button" class="prev" aria-label="Previous picture">←</button>
+		<button type="button" class="next" aria-label="Next picture">→</button>
+		<button type="button" class="close" aria-label="Close">×</button>
+	</dialog>
+
+	<section class="doors wrap" aria-label="Galleries">
+		<a class="door" href={link('/off-the-clock/photography/')}>
+			<Image
+				src={namibia}
+				alt=""
+				widths={[640, 1080, 1600, 2400]}
+				sizes="(min-width: 48rem) 66vw, 100vw"
+				quality={82}
+			/>
+			<div>
+				<h2 class="display">Photography</h2>
+				<p>Namibia, and soldiers cut from the same cloth.</p>
+			</div>
+		</a>
+	</section>
+</Base>
+
+<script>
+	const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+	const pic = viewer.querySelector('img')!;
+	const caption = viewer.querySelector('figcaption')!;
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('.mosaic a')];
+	let at = 0;
+
+	const show = (i: number) => {
+		at = (i + links.length) % links.length;
+		const a = links[at];
+		pic.removeAttribute('src');
+		pic.width = Number(a.dataset.w);
+		pic.height = Number(a.dataset.h);
+		pic.src = a.href;
+		pic.alt = a.querySelector('img')!.alt;
+		caption.textContent = a.querySelector('.where')!.textContent!.trim();
+	};
+
+	links.forEach((a, i) =>
+		a.addEventListener('click', (e) => {
+			if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+			e.preventDefault();
+			show(i);
+			viewer.showModal();
+		}),
+	);
+	viewer.querySelector('.prev')!.addEventListener('click', () => show(at - 1));
+	viewer.querySelector('.next')!.addEventListener('click', () => show(at + 1));
+	viewer.querySelector('.close')!.addEventListener('click', () => viewer.close());
+	viewer.addEventListener('keydown', (e) => {
+		if (e.key === 'ArrowLeft') show(at - 1);
+		if (e.key === 'ArrowRight') show(at + 1);
+	});
+	// A click on the dark around the picture closes it; a sideways swipe turns the page.
+	viewer.addEventListener('click', (e) => {
+		if (e.target === viewer || (e.target as Element).tagName === 'FIGURE') viewer.close();
+	});
+	let from = 0;
+	viewer.addEventListener('touchstart', (e) => (from = e.touches[0].clientX), { passive: true });
+	viewer.addEventListener('touchend', (e) => {
+		const moved = e.changedTouches[0].clientX - from;
+		if (Math.abs(moved) > 50) show(at + (moved < 0 ? 1 : -1));
+	});
+	viewer.addEventListener('close', () => links[at].focus());
+</script>
+
+<style>
+	.page-head {
+		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
+	}
+
+	.page-head h1 {
+		max-width: 16ch;
+	}
+
+	/* Twelve columns: the line starts on the first, the words on the ninth, sharing a last baseline. */
+	.intro {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: clamp(1rem, 2vw, 1.75rem);
+		align-items: last baseline;
+		padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4.5rem);
+	}
+
+	.intro h2 {
+		grid-column: 1 / 8;
+		font-size: clamp(2.2rem, 5.2vw, 4.9rem);
+	}
+
+	.intro p {
+		grid-column: 9 / -1;
+		margin: 0;
+	}
+
+	/* Edge to edge, every picture whole at 4:3. The big and tall ones are in the data; the count fills six
+	   columns and two columns exactly, so change one and check the last row. */
+	.mosaic {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		grid-auto-flow: dense;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.mosaic li {
+		aspect-ratio: 4 / 3;
+	}
+
+	.mosaic .big {
+		grid-area: span 2 / span 2;
+	}
+
+	.mosaic .tall {
+		grid-row: span 2;
+		aspect-ratio: auto;
+	}
+
+	.mosaic a {
+		position: relative;
+		display: block;
+		height: 100%;
+		overflow: hidden;
+		cursor: zoom-in;
+	}
+
+	.mosaic .tall a {
+		position: relative;
+	}
+
+	.mosaic img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.mosaic .tall img {
+		position: absolute;
+		inset: 0;
+		object-position: 50% 100%;
+	}
+
+	.where {
+		position: absolute;
+		inset: auto 0 0;
+		padding: 2rem 0.8rem 0.6rem;
+		background: linear-gradient(transparent, rgb(0 0 0 / 0.7));
+		color: #fff;
+		font-size: 0.85rem;
+		font-weight: 600;
+		line-height: 1.25;
+		opacity: 0;
+		transition: opacity 0.2s;
+	}
+
+	.mosaic a:hover .where,
+	.mosaic a:focus-visible .where {
+		opacity: 1;
+	}
+
+	.mosaic a:focus-visible {
+		outline: 4px solid var(--yellow);
+		outline-offset: -4px;
+	}
+
+	.viewer {
+		width: 100vw;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		padding: 0;
+		border: 0;
+		background: #0d0c0b;
+		color: #fff;
+	}
+
+	.viewer figure {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		justify-items: center;
+		align-items: center;
+		gap: 1rem;
+		height: 100%;
+		margin: 0;
+		padding: 4rem clamp(0px, 6vw, 6rem) 1.5rem;
+	}
+
+	.viewer img {
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: 100%;
+	}
+
+	.viewer figcaption {
+		padding-inline: 4rem;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	.viewer button {
+		position: absolute;
+		width: 3rem;
+		height: 3rem;
+		border: 0;
+		background: none;
+		color: #fff;
+		font: 500 1.6rem/1 var(--font);
+		cursor: pointer;
+	}
+
+	.viewer button:focus-visible {
+		outline-color: var(--yellow);
+		outline-offset: -2px;
+	}
+
+	.close {
+		top: 0.5rem;
+		right: 0.75rem;
+		font-size: 2.2rem !important;
+	}
+
+	.prev {
+		bottom: 0.75rem;
+		left: 0.75rem;
+	}
+
+	.next {
+		bottom: 0.75rem;
+		right: 0.75rem;
+	}
+
+	.doors {
+		margin-top: clamp(4rem, 9vw, 8rem);
+	}
+
+	.door {
+		display: grid;
+		gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
+		text-decoration: none;
+	}
+
+	.door h2 {
+		font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+		text-decoration: underline 0.06em transparent;
+		text-underline-offset: 0.12em;
+		transition: text-decoration-color 0.15s;
+	}
+
+	.door:hover h2,
+	.door:focus-visible h2 {
+		text-decoration-color: currentColor;
+	}
+
+	.door p {
+		margin: 0.8rem 0 0;
+	}
+
+	@media (min-width: 48rem) {
+		.mosaic {
+			grid-template-columns: repeat(6, 1fr);
+		}
+
+		.door {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			align-items: end;
+		}
+
+		.door img {
+			grid-column: 1 / 8;
+		}
+
+		.door div {
+			grid-column: 8 / -1;
+		}
+	}
+
+	@media (max-width: 47.99rem) {
+		.intro h2,
+		.intro p {
+			grid-column: 1 / -1;
+		}
+
+		.intro p {
+			margin-top: 1.25rem;
+		}
+	}
+</style>
