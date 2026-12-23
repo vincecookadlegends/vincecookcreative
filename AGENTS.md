@@ -43,7 +43,9 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - Yellow is rationed: the home opener, and on a case page the one band that answers the can't, plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
   Ad Legends keeps its own black and gold panel.
-- Vince wants a current photo of himself, beard and all; when there is one it replaces `src/assets/vince-cutout.png`.
+- The seated photo in the opener (`src/assets/vince-cutout.png`) is the current one, supplied by Vince on
+  2026-12-23. Cut to the same canvas and feet as before, so
+  `src/data/opener.json` and the chair's shadow still fit.
 - Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/about`, `/404`, plus redirects from
   every old Squarespace URL.
 - Case studies are an Astro content collection with a `format` of `campaign` or `piece`; films are
