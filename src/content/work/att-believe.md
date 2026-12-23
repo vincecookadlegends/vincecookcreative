@@ -154,6 +154,18 @@ story:
     pictures:
       - src: ../../assets/work/att-believe/bridge.jpg
         alt: "Men standing under a highway bridge with the city skyline behind"
+  - layout: flow
+    title: "Walls for Dallas."
+    short: "The murals"
+    text:
+      - "Mural designs for Dallas, shown here as mockups."
+    pictures:
+      - src: ../../assets/work/att-believe/mural-believers.jpg
+        alt: "Mockup of a mural on a brick building: Sabrina N., homeless counselor, behind the painted words We the believers are magnificent"
+  - layout: flow
+    pictures:
+      - src: ../../assets/work/att-believe/mural-roses.jpg
+        alt: "Mockup of a mural on white brick: a boy named Suede M. with the words We are roses coming out of concrete"
 ---
 
 The story above is the case. The original text, from the old site, for reference:
