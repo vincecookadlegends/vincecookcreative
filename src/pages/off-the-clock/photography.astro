@@ -1,55 +1,118 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Sky from '../../components/Sky.astro';
+import Viewer from '../../components/Viewer.astro';
+import diary from '../../assets/photography/diary.jpg';
 import { link } from '../../lib/link';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/photography/**/*.jpg', { eager: true });
 const at = (path: string) => files[`../../assets/photography/${path}.jpg`].default;
 
+// Namibia is a mosaic: every picture whole, none cropped, fitted edge to edge. A layout is a tree: a name is a
+// picture, "row" sets its parts side by side at one height, "col" stacks them at one width. Change it freely; the
+// sizes work themselves out.
+const namibia: Record<string, string> = {
+	portrait: 'A young woman in a patterned headscarf looks straight into the camera',
+	aviators: 'A small boy in oversized aviator sunglasses, the photographer reflected in both lenses',
+	schoolgirls: 'Two schoolgirls in blue uniforms, one whispering to the other',
+	dance: 'Two girls dance at sunset while others clap in a circle around them',
+	hands: 'Children’s hands stacked on top of one another',
+	palms: 'A dark, weathered hand resting in a pale one, both palms up',
+	walk: 'A man in a white hat walks toward a village holding the hands of two small children',
+	laughing: 'A boy laughs with both hands up, friends crowding in around him',
+	boys: 'A row of boys lying on their stomachs, grinning at the camera',
+	house: 'Four people stand talking beside a round thatched house',
+	necklace: 'A child with a beaded necklace looks off to one side',
+	swings: 'Children on a red and blue swing set in the open grassland',
+	tree: 'Cattle packed into the shade of a single enormous tree',
+	field: 'Long evening shadows across a field of tall grass',
+	sunset: 'Two boys walk past thatched roofs, black against a low sun',
+	lions: 'Two male lions in long grass, one watching, one asleep on his side',
+	elephant: 'An elephant walking through grass under a pink evening sky',
+	lanterns: 'Three lit oil lanterns in a row in the dark',
+	fireplace: 'A lodge sitting room at night, lit by a fire, lanterns and a thick candle',
+	windshield: 'The sun coming up through mist, seen through a truck’s windshield',
+};
+
+type Node = string | { row: Node[] } | { col: Node[] };
+const wide: Node = {
+	col: [
+		{
+			row: [
+				'portrait',
+				{ col: [{ row: ['aviators', 'schoolgirls'] }, { row: ['palms', 'hands'] }] },
+			],
+		},
+		{
+			row: [
+				{ col: ['walk', { row: ['laughing', 'boys'] }] },
+				'dance',
+				{ col: ['house', { row: ['swings', 'tree'] }] },
+			],
+		},
+		{
+			row: [
+				'sunset',
+				'necklace',
+				{ col: [{ row: ['field', 'lions', 'elephant'] }, { row: ['lanterns', 'fireplace', 'windshield'] }] },
+			],
+		},
+	],
+};
+const narrow: Node = {
+	col: [
+		'portrait',
+		{ row: ['aviators', 'schoolgirls'] },
+		'dance',
+		{ row: ['palms', 'hands'] },
+		'walk',
+		{ row: ['laughing', 'boys'] },
+		'sunset',
+		{ row: ['necklace', { col: ['swings', 'tree'] }] },
+		'house',
+		{ row: ['field', 'lions'] },
+		{ row: ['lanterns', 'elephant'] },
+		{ row: ['fireplace', 'windshield'] },
+	],
+};
+
+const shape = (n: Node): number => {
+	if (typeof n === 'string') return at(`namibia/${n}`).width / at(`namibia/${n}`).height;
+	if ('row' in n) return n.row.reduce((sum, c) => sum + shape(c), 0);
+	return 1 / n.col.reduce((sum, c) => sum + 1 / shape(c), 0);
+};
+/** Where each picture sits, in percent of the whole: left, top, width, height. */
+const place = (n: Node, x = 0, y = 0, w = 100, h = 100, out: Record<string, number[]> = {}) => {
+	if (typeof n === 'string') out[n] = [x, y, w, h];
+	else if ('row' in n)
+		for (const c of n.row) {
+			const cw = (w * shape(c)) / shape(n);
+			place(c, x, y, cw, h, out);
+			x += cw;
+		}
+	else
+		for (const c of n.col) {
+			const ch = (h * shape(n)) / shape(c);
+			place(c, x, y, w, ch, out);
+			y += ch;
+		}
+	return out;
+};
+const W = place(wide);
+const N = place(narrow);
+const spot = (r: number[], k: string) => ['l', 't', 'w', 'h'].map((s, i) => `--${k}${s}:${r[i].toFixed(3)}%`).join(';');
+const mosaic = await Promise.all(
+	Object.keys(W).map(async (name) => {
+		const src = at(`namibia/${name}`);
+		const full = await getImage({ src, width: Math.min(2000, src.width), quality: 82 });
+		return { name, src, full, alt: namibia[name], w: W[name], n: N[name] };
+	}),
+);
+
 // Each chapter is rows of one or two pictures, all shown whole; a pair shares one height.
 const chapters: { name: string; when: string; text?: string; rows: [file: string, alt: string][][] }[] = [
-	{
-		name: 'Namibia',
-		when: '2007',
-		rows: [
-			[['namibia/portrait', 'A young woman in a patterned headscarf looks straight into the camera']],
-			[
-				['namibia/aviators', 'A small boy in oversized aviator sunglasses, the photographer reflected in both lenses'],
-				['namibia/schoolgirls', 'Two schoolgirls in blue uniforms, one whispering to the other'],
-			],
-			[['namibia/dance', 'Two girls dance at sunset while others clap in a circle around them']],
-			[
-				['namibia/hands', 'Children’s hands stacked on top of one another'],
-				['namibia/palms', 'A dark, weathered hand resting in a pale one, both palms up'],
-			],
-			[['namibia/walk', 'A man in a white hat walks toward a village holding the hands of two small children']],
-			[
-				['namibia/laughing', 'A boy laughs with both hands up, friends crowding in around him'],
-				['namibia/boys', 'A row of boys lying on their stomachs, grinning at the camera'],
-			],
-			[['namibia/house', 'Four people stand talking beside a round thatched house']],
-			[
-				['namibia/necklace', 'A child with a beaded necklace looks off to one side'],
-				['namibia/swings', 'Children on a red and blue swing set in the open grassland'],
-			],
-			[
-				['namibia/tree', 'Cattle packed into the shade of a single enormous tree'],
-				['namibia/field', 'Long evening shadows across a field of tall grass'],
-			],
-			[['namibia/sunset', 'Two boys walk past thatched roofs, black against a low sun']],
-			[
-				['namibia/lions', 'Two male lions in long grass, one watching, one asleep on his side'],
-				['namibia/elephant', 'An elephant walking through grass under a pink evening sky'],
-			],
-			[['namibia/lanterns', 'Three lit oil lanterns in a row in the dark']],
-			[
-				['namibia/fireplace', 'A lodge sitting room at night, lit by a fire, lanterns and a thick candle'],
-				['namibia/windshield', 'The sun coming up through mist, seen through a truck’s windshield'],
-			],
-		],
-	},
 	{
 		name: 'Army',
 		when: 'May 2004',
@@ -82,6 +145,57 @@ const chapters: { name: string; when: string; text?: string; rows: [file: string
 			</div>
 		</div>
 		<Sky />
+	</section>
+
+	<section class="chapter" aria-labelledby="namibia">
+		<div class="wrap">
+			<div class="head">
+				<h2 class="display" id="namibia">Namibia</h2>
+				<p>2007</p>
+			</div>
+			<div class="story">
+				<p class="lead">
+					I went to Namibia for Procter & Gamble and spent two months in the desert, living with&nbsp;the&nbsp;people there
+					and shooting a documentary.
+				</p>
+				<p>
+					Girls there often left school when their periods started. The project built schools, brought in water, and
+					gave them the education and the protection they needed to stay.
+				</p>
+				<p>
+					It was also a marketing effort: it raised awareness and money for people the world had pushed to the
+					edge. These photos are the story of&nbsp;my&nbsp;journey.
+				</p>
+			</div>
+		</div>
+		<ul
+			class="mosaic"
+			role="list"
+			style={`--wide:${shape(wide).toFixed(4)};--narrow:${shape(narrow).toFixed(4)}`}
+		>
+			{
+				mosaic.map((m) => (
+					<li style={`${spot(m.w, 'w')};${spot(m.n, 'n')}`}>
+						<a href={m.full.src} data-view data-w={m.full.attributes.width} data-h={m.full.attributes.height}>
+							<Image
+								src={m.src}
+								alt={m.alt}
+								widths={[240, 480, 800, 1200, 1800].filter((w) => w <= m.src.width)}
+								sizes={`(min-width: 48rem) ${Math.ceil(m.w[2])}vw, ${Math.ceil(m.n[2])}vw`}
+								quality={80}
+							/>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<div class="diary wrap">
+			<Image src={diary} alt="A hand writing in an open notebook" widths={[480, 800, diary.width]} sizes="(min-width: 48rem) 48vw, 95vw" quality={82} />
+			<div>
+				<h3 class="display">The diary</h3>
+				<p>I kept one while I was there. Pages to come.</p>
+			</div>
+		</div>
 	</section>
 
 	{
@@ -118,6 +232,8 @@ const chapters: { name: string; when: string; text?: string; rows: [file: string
 			</section>
 		))
 	}
+
+	<Viewer />
 </Base>
 
 <style>
@@ -171,6 +287,106 @@ const chapters: { name: string; when: string; text?: string; rows: [file: string
 		text-wrap: balance;
 	}
 
+	/* The story starts on column 3. */
+	.story {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: clamp(1.25rem, 2vw, 1.75rem) clamp(1rem, 2vw, 1.75rem);
+		padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+	}
+
+	.story p {
+		grid-column: 3 / span 4;
+		margin: 0;
+		text-wrap: pretty;
+	}
+
+	.story p + p + p {
+		grid-column: 7 / span 4;
+	}
+
+	.story .lead {
+		grid-column: 3 / 12;
+		font-size: clamp(1.35rem, 2.5vw, 2.3rem);
+		font-weight: 600;
+		line-height: 1.3;
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+	}
+
+	.mosaic {
+		position: relative;
+		aspect-ratio: var(--narrow);
+		/* Pulled out by half a gap so the pictures meet the edges of the screen. */
+		margin: 0 -2px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.mosaic li {
+		position: absolute;
+		left: var(--nl);
+		top: var(--nt);
+		width: var(--nw);
+		height: var(--nh);
+		padding: 2px;
+	}
+
+	.mosaic a {
+		display: block;
+		height: 100%;
+		cursor: zoom-in;
+	}
+
+	.mosaic a:focus-visible {
+		outline: 4px solid var(--yellow);
+		outline-offset: -4px;
+	}
+
+	.mosaic img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.diary {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
+		align-items: end;
+		margin-top: clamp(2.5rem, 5vw, 4.5rem);
+	}
+
+	.diary img {
+		grid-column: 1 / 7;
+		width: 100%;
+	}
+
+	.diary div {
+		grid-column: 7 / -1;
+	}
+
+	.diary h3 {
+		font-size: clamp(2rem, 4.4vw, 4.2rem);
+	}
+
+	.diary p {
+		margin: 0.8rem 0 0;
+	}
+
+	@media (min-width: 48rem) {
+		.mosaic {
+			aspect-ratio: var(--wide);
+		}
+
+		.mosaic li {
+			left: var(--wl);
+			top: var(--wt);
+			width: var(--ww);
+			height: var(--wh);
+		}
+	}
+
 	.row {
 		display: flex;
 		gap: clamp(0.75rem, 1.5vw, 1.5rem);
@@ -184,7 +400,12 @@ const chapters: { name: string; when: string; text?: string; rows: [file: string
 
 	@media (max-width: 47.99rem) {
 		.head h2,
-		.head p {
+		.head p,
+		.story p,
+		.story p + p + p,
+		.story .lead,
+		.diary img,
+		.diary div {
 			grid-column: 1 / -1;
 		}
 

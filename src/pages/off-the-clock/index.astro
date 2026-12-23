@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Flip from '../../components/Flip.astro';
+import Viewer from '../../components/Viewer.astro';
 import data from '../../data/lying-down.json';
 import namibia from '../../assets/photography/namibia/portrait.jpg';
 import { link } from '../../lib/link';
@@ -44,7 +45,7 @@ const wall = await Promise.all(
 		{
 			wall.map((s) => (
 				<li class={s.size}>
-					<a href={s.full.src} data-w={s.full.attributes.width} data-h={s.full.attributes.height}>
+					<a href={s.full.src} data-view={`${s.place}, ${s.year}`} data-w={s.full.attributes.width} data-h={s.full.attributes.height}>
 						<Image
 							src={s.src}
 							alt={s.alt}
@@ -61,15 +62,7 @@ const wall = await Promise.all(
 		}
 	</ul>
 
-	<dialog class="viewer" aria-label="Picture viewer">
-		<figure>
-			<img alt="" />
-			<figcaption aria-live="polite"></figcaption>
-		</figure>
-		<button type="button" class="prev" aria-label="Previous picture">←</button>
-		<button type="button" class="next" aria-label="Next picture">→</button>
-		<button type="button" class="close" aria-label="Close">×</button>
-	</dialog>
+	<Viewer />
 
 	<section class="doors wrap" aria-label="Galleries">
 		<a class="door" href={link('/off-the-clock/photography/')}>
@@ -87,52 +80,6 @@ const wall = await Promise.all(
 		</a>
 	</section>
 </Base>
-
-<script>
-	const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
-	const pic = viewer.querySelector('img')!;
-	const caption = viewer.querySelector('figcaption')!;
-	const links = [...document.querySelectorAll<HTMLAnchorElement>('.mosaic a')];
-	let at = 0;
-
-	const show = (i: number) => {
-		at = (i + links.length) % links.length;
-		const a = links[at];
-		pic.removeAttribute('src');
-		pic.width = Number(a.dataset.w);
-		pic.height = Number(a.dataset.h);
-		pic.src = a.href;
-		pic.alt = a.querySelector('img')!.alt;
-		caption.textContent = a.querySelector('.where')!.textContent!.trim();
-	};
-
-	links.forEach((a, i) =>
-		a.addEventListener('click', (e) => {
-			if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-			e.preventDefault();
-			show(i);
-			viewer.showModal();
-		}),
-	);
-	viewer.querySelector('.prev')!.addEventListener('click', () => show(at - 1));
-	viewer.querySelector('.next')!.addEventListener('click', () => show(at + 1));
-	viewer.querySelector('.close')!.addEventListener('click', () => viewer.close());
-	viewer.addEventListener('keydown', (e) => {
-		if (e.key === 'ArrowLeft') show(at - 1);
-		if (e.key === 'ArrowRight') show(at + 1);
-	});
-	// A click on the dark around the picture closes it; a sideways swipe turns the page.
-	viewer.addEventListener('click', (e) => {
-		if (e.target === viewer || (e.target as Element).tagName === 'FIGURE') viewer.close();
-	});
-	let from = 0;
-	viewer.addEventListener('touchstart', (e) => (from = e.touches[0].clientX), { passive: true });
-	viewer.addEventListener('touchend', (e) => {
-		const moved = e.changedTouches[0].clientX - from;
-		if (Math.abs(moved) > 50) show(at + (moved < 0 ? 1 : -1));
-	});
-	viewer.addEventListener('close', () => links[at].focus());
-</script>
 
 <style>
 	.page-head {
@@ -232,73 +179,6 @@ const wall = await Promise.all(
 	.mosaic a:focus-visible {
 		outline: 4px solid var(--yellow);
 		outline-offset: -4px;
-	}
-
-	.viewer {
-		width: 100vw;
-		height: 100dvh;
-		max-width: none;
-		max-height: none;
-		padding: 0;
-		border: 0;
-		background: #0d0c0b;
-		color: #fff;
-	}
-
-	.viewer figure {
-		display: grid;
-		grid-template-rows: minmax(0, 1fr) auto;
-		justify-items: center;
-		align-items: center;
-		gap: 1rem;
-		height: 100%;
-		margin: 0;
-		padding: 4rem clamp(0px, 6vw, 6rem) 1.5rem;
-	}
-
-	.viewer img {
-		width: auto;
-		height: auto;
-		max-width: 100%;
-		max-height: 100%;
-	}
-
-	.viewer figcaption {
-		padding-inline: 4rem;
-		font-weight: 600;
-		text-align: center;
-	}
-
-	.viewer button {
-		position: absolute;
-		width: 3rem;
-		height: 3rem;
-		border: 0;
-		background: none;
-		color: #fff;
-		font: 500 1.6rem/1 var(--font);
-		cursor: pointer;
-	}
-
-	.viewer button:focus-visible {
-		outline-color: var(--yellow);
-		outline-offset: -2px;
-	}
-
-	.close {
-		top: 0.5rem;
-		right: 0.75rem;
-		font-size: 2.2rem !important;
-	}
-
-	.prev {
-		bottom: 0.75rem;
-		left: 0.75rem;
-	}
-
-	.next {
-		bottom: 0.75rem;
-		right: 0.75rem;
 	}
 
 	.doors {
