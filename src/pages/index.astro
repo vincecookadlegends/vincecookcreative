@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Opener from '../components/Opener.astro';
 import Laurel from '../components/Laurel.astro';
 import { getWall, stillFor, brandOf } from '../lib/work';
-import { curly } from '../lib/typeset';
+import { curly, head } from '../lib/typeset';
 import { link } from '../lib/link';
 
 const wall = await getWall();
@@ -75,7 +75,7 @@ const shows: [string, string, number][] = [
 							)}
 							<span class="display name">{curly(brandOf(w))}</span>
 						</div>
-						<p class="cant">{curly(w.data.cant)}</p>
+						<p class="cant">{head(w.data.cant)}</p>
 						{w.data.awards[0] && (
 							<p class="award">
 								<Laurel class="laurel" />

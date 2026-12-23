@@ -45,10 +45,10 @@ story:
       - src: ../../assets/work/windex-glass/hospital.jpg
         alt: "A family seen through a hospital window"
   - layout: flow
-    title: "A song by a 12 year old."
+    title: "A song by a 12-year-old."
     short: "The song"
     text:
-      - "A stirring song by a 12 year old budding artist and songwriter, **Grace VanderWaal**, carried the film."
+      - "A stirring song by a 12-year-old budding artist and songwriter, **Grace VanderWaal**, carried the film."
       - "It in effect launched her first music video, and her 2018 tour as well."
     ask: "So did people feel it?"
     pictures:
@@ -70,7 +70,7 @@ story:
 
 The story above is the case. The original text, from the old site, for reference:
 
-When trades try to reveal a conspiracy behind a wildly viral piece you’ve drawn some attention for your client. Although the Adage (article) is satire, the millions and millions of views in less than a week, blogs, reposts and Ads of the Day revealed how the world is starving for simple, emotional stories. Shot entirely through glass surfaces and built on an insight of how they quietly intersect our lives, combined with a stirring song by a 12 year old budding artist/songwriter, Grace Vanderwaal, it was the perfect recipe for Windex to relaunch its brand. It in effect, launched her first music video and 2018 tour as well. (article) The film was so massively popular it became YouTube’s ad of the year. (article).
+When trades try to reveal a conspiracy behind a wildly viral piece you’ve drawn some attention for your client. Although the Adage (article) is satire, the millions and millions of views in less than a week, blogs, reposts and Ads of the Day revealed how the world is starving for simple, emotional stories. Shot entirely through glass surfaces and built on an insight of how they quietly intersect our lives, combined with a stirring song by a 12-year-old budding artist/songwriter, Grace Vanderwaal, it was the perfect recipe for Windex to relaunch its brand. It in effect, launched her first music video and 2018 tour as well. (article) The film was so massively popular it became YouTube’s ad of the year. (article).
 
 ## It got attention.
 

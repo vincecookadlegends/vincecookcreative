@@ -40,6 +40,9 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   headline alone is Samsung Sharp Sans Bold, thickened, kept as drawn shapes in `src/data/opener.json`. It stays:
   Vince's decision, 2026-12-23, after more than ten years of using this lettering. Keep it as drawn shapes and never
   add the font's files to this repo.
+- Line breaks matter to him: no one-word last lines, no lines left hanging on "a", "of" or "the". Headlines and
+  short lines go through `head()` in `src/lib/typeset.ts` and are balanced in CSS; story text goes through `inline()`.
+  Chapter numbers share a baseline with the first line of their headline.
 - Yellow is rationed: the home opener, and on a case page the one band that answers the can't, plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
   Ad Legends keeps its own black and gold panel.
@@ -50,7 +53,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   every old Squarespace URL.
 - Case studies are an Astro content collection with a `format` of `campaign` or `piece`; films are
   Vimeo embeds that load only on play.
-- Case pages (agreed 2026-12-20, from the Ziploc mockup in `public/explore/case-ziploc.html`) scroll as a
+- Case pages (agreed 2026-12-20) scroll as a
   story: the client's name filling the width with a photo cutting across it, the can't, then chapters,
   then the next case in wall order. A case file can carry `hero`, `turn` (the can't answered on a yellow band),
   `lede`, `results` and a `story` of blocks laid out as film, flow, shout, strip, stagger, bleed or pair

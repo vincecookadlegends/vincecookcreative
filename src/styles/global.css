@@ -81,6 +81,20 @@ h3 {
 	line-height: 1.1;
 }
 
+/* Line breaks: headlines and short lines come out even, and running text never ends on one word. */
+h1,
+h2,
+h3,
+.big {
+	text-wrap: balance;
+}
+
+p,
+li,
+figcaption {
+	text-wrap: pretty;
+}
+
 .wrap {
 	width: 100%;
 	padding-inline: var(--gutter);

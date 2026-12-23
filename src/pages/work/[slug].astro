@@ -11,7 +11,7 @@ import Base from '../../layouts/Base.astro';
 import Film from '../../components/Film.astro';
 import Laurel from '../../components/Laurel.astro';
 import { getWall, stillFor, brandOf, type Work } from '../../lib/work';
-import { curly, inline } from '../../lib/typeset';
+import { curly, head as headline, inline } from '../../lib/typeset';
 import { link } from '../../lib/link';
 
 export async function getStaticPaths() {
@@ -67,7 +67,10 @@ const played = new Set(story.filter((b) => b.layout === 'film').map((b) => b.vim
 const films = hasStory ? data.films.filter((f) => !played.has(f.vimeo)) : data.films;
 // Shouts and the turn are set as big as their column allows: a long word gets a smaller size, so it never overflows.
 const shoutSize = (text: string, wide = false) => {
-	const longest = Math.max(...text.split(/\s+/).map((w) => w.length));
+	const longest = Math.max(
+		...text.split(/\s+/).map((w) => w.length),
+		...headline(text).split(' ').map((run) => run.length * 0.9),
+	);
 	// The longest word has to fit across, and all of them in a block no taller than the screen.
 	const fits = (most: number, across: number, down: number) =>
 		Math.min(most, across / (0.66 * longest), Math.sqrt((across * down) / (0.6 * text.length)));
@@ -121,7 +124,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 				}
 				<div class="open-copy">
 					<p class="eyebrow">{facts.join(' · ')}</p>
-					<h1>{curly(data.cant)}</h1>
+					<h1>{headline(data.cant)}</h1>
 					{
 						data.awards.length > 0 && (
 							<ul class="awards" role="list" aria-label="Awards">
@@ -141,14 +144,14 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		{
 			(data.turn || data.lede || data.results.length > 0) && (
 				<section class="turn">
-					{data.turn && <p class="yup display slam" style={shoutSize(data.turn, true)}>{curly(data.turn)}</p>}
+					{data.turn && <p class="yup display slam" style={shoutSize(data.turn, true)}>{headline(data.turn)}</p>}
 					{data.lede && <p class="lede rise" set:html={inline(data.lede)} />}
 					{data.results.length > 0 && (
 						<ul class="stats rise" role="list">
 							{data.results.map((r) => (
 								<li>
 									<span class="sn display">{r.figure}</span>
-									<span class="st">{curly(r.label)}</span>
+									<span class="st">{headline(r.label)}</span>
 								</li>
 							))}
 						</ul>
@@ -174,7 +177,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 				const head = b.title && (
 					<div class="chead rise">
 						<span class="num display">{b.n}</span>
-						<h2>{curly(b.title)}</h2>
+						<h2>{headline(b.title)}</h2>
 					</div>
 				);
 				const text = b.text.map((t) => <p class="rise" set:html={inline(t)} />);
@@ -224,7 +227,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 							<div class:list={['flow-body', { bare: !p1 }]}>
 								{pic(p1, '(min-width: 52rem) 30vw, 100vw', 'reveal')}
 								{text}
-								{b.ask && <p class="ask rise">{curly(b.ask)}</p>}
+								{b.ask && <p class="ask rise">{headline(b.ask)}</p>}
 							</div>
 						</section>
 					);
@@ -234,8 +237,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 						<section class="blk shout" id={id} data-ch={ch}>
 							{head}
 							<div class="shout-row">
-								<p class="display slam" style={shoutSize(b.shout ?? '')}>{curly(b.shout ?? '')}</p>
-								{b.after && <p class="after rise">{curly(b.after)}</p>}
+								<p class="display slam" style={shoutSize(b.shout ?? '')}>{headline(b.shout ?? '')}</p>
+								{b.after && <p class="after rise">{headline(b.after)}</p>}
 							</div>
 						</section>
 					);
@@ -346,7 +349,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 			<span class="next-in">
 				<span class="next-label">Next</span>
 				<span class="display next-name">{curly(brandOf(next))}</span>
-				<span class="next-cant">{curly(next.data.cant)}</span>
+				<span class="next-cant">{headline(next.data.cant)}</span>
 			</span>
 		</a>
 	</article>
@@ -449,6 +452,15 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	h2 {
 		font-weight: 700;
+	}
+
+	/* Short lines break evenly, like the headlines. */
+	.st,
+	.after,
+	.ask,
+	.note,
+	.next-cant {
+		text-wrap: balance;
 	}
 
 	/* The chapter bar */
@@ -709,7 +721,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		display: grid;
 		grid-template-columns: auto 1fr;
 		gap: 2vw;
-		align-items: start;
+		align-items: first baseline;
 		margin: 0 0 4vw;
 		padding: 0 var(--pad);
 	}
@@ -721,7 +733,6 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.chead h2 {
 		max-width: 17ch;
-		padding-top: 0.15em;
 		font-size: clamp(1.9rem, 3.6vw, 4.2rem);
 		line-height: 1;
 		letter-spacing: -0.022em;
