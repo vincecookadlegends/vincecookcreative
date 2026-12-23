@@ -50,6 +50,9 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   width with the words under it; a tall, square or low-resolution one takes half the page beside the chapter's head.
 - Ads always show whole and legible (his note, 2026-12-23): never crop, cover or freeze one mid-pan. Pairs sit side by side; a `hero` that
   is the ad itself carries `whole: true`.
+- The next case at the foot of a page shows its picture whole beside the words (2026-12-23), never cropped or under type.
+- Words someone really said go in quotation marks (his note, 2026-12-23), as in "McDonald's is back!"; headlines and campaign lines don't.
+- A `wall` block is a mosaic of square portraits around one line (AT&T). It only packs if the cells add up to 72; see `src/content.config.ts`.
 - Yellow is rationed: the home opener, and on a case page the one band that answers the can't, plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
   Ad Legends keeps its own black and gold panel.
@@ -63,7 +66,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - Case pages (agreed 2026-12-20) scroll as a
   story: the client's name filling the width with a photo cutting across it, the can't, then chapters,
   then the next case in wall order. A case file can carry `hero`, `turn` (the can't answered on a yellow band),
-  `lede`, `results` and a `story` of blocks laid out as film, flow, shout, strip, stagger, bleed or pair
+  `lede`, `results` and a `story` of blocks laid out as film, flow, shout, strip, stagger, wall, bleed or pair
   (see `src/content.config.ts`). Without a story, the page shows its Markdown text and films in the same
   frame. Ziploc is the model; give other cases a story as their pictures turn up.
 - Contact is an email link only: no form, no public phone number.

@@ -26,7 +26,7 @@ hero:
   alt: "The McDonald's Sundial billboard in Chicago, its arm casting a shadow toward the breakfast items"
   position: "66% 50%"
   whole: true
-turn: "Of course it can."
+turn: "\"Of course it can.\""
 lede: "\"Can that thing actually work?\" the head of creative asked when I presented the idea. I naively said, \"of course it can.\" Six months later, **a working sundial** told Chicago what McDonald's was serving at every hour of the morning."
 results:
   - figure: "$50M+"
@@ -82,7 +82,7 @@ story:
       - src: ../../assets/work/mcdonalds-sundial/press-paper.jpg
         alt: ""
   - layout: shout
-    shout: "Brilliant."
+    shout: "\"Brilliant.\""
     after: "One of the most awarded pieces of creative in the world. Several Grand Prix, and the Clio Hall of Fame."
   - layout: stagger
     label: "Around the globe"

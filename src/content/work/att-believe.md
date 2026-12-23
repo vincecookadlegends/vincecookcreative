@@ -36,7 +36,7 @@ story:
       - src: ../../assets/work/att-believe/man.jpg
         alt: ""
   - layout: flow
-    title: "The company got the hell out of the way."
+    title: "The company \"got the hell out of the way.\""
     short: "The movement"
     text:
       - "Not from a savvy social campaign. The corporation decided to build a better company from the inside out: to invest in towers and networks, in employees and in their struggling communities."
@@ -48,21 +48,104 @@ story:
   - layout: shout
     shout: "Believe."
     after: "Dallas, Atlanta, New York, Chicago and many, many others caught the fire."
-  - layout: strip
-    color: "#161616"
-    label: "The Believers"
+  - layout: wall
+    shout: "It started with 5 guys in a garage."
     ticker: ["Believe Dallas", "Believe Atlanta", "Believe New York", "Believe Chicago"]
+    label: "A wall of 43 portraits of the people in the Believe films, from children to grandparents to AT&T employees"
     pictures:
-      - src: ../../assets/work/att-believe/curls.jpg
-        alt: "Portrait of a girl with curly hair"
-      - src: ../../assets/work/att-believe/beanie.jpg
-        alt: "Portrait of a man in a knit hat"
-      - src: ../../assets/work/att-believe/smile.jpg
-        alt: "Portrait of a smiling woman"
-      - src: ../../assets/work/att-believe/locks.jpg
-        alt: "Portrait of a man with long locks"
-      - src: ../../assets/work/att-believe/grandmother.jpg
-        alt: "Portrait of a grandmother"
+      - src: ../../assets/work/att-believe/wall/023.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/017.jpg
+        alt: ""
+        big: true
+      - src: ../../assets/work/att-believe/wall/057.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/048.jpg
+        alt: ""
+        big: true
+      - src: ../../assets/work/att-believe/wall/121.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/083.jpg
+        alt: ""
+        big: true
+      - src: ../../assets/work/att-believe/wall/014.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/152.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/061.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/059.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/068.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/102.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/052.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/104.jpg
+        alt: ""
+        big: true
+      - src: ../../assets/work/att-believe/wall/117.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/097.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/070.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/040.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/127.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/105.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/081.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/162.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/010.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/146.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/055.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/123.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/120.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/046.jpg
+        alt: ""
+        big: true
+      - src: ../../assets/work/att-believe/wall/077.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/132.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/032.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/137.jpg
+        alt: ""
+        big: true
+      - src: ../../assets/work/att-believe/wall/035.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/019.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/037.jpg
+        alt: ""
+        big: true
+      - src: ../../assets/work/att-believe/wall/041.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/029.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/013.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/113.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/004.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/056.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/140.jpg
+        alt: ""
+      - src: ../../assets/work/att-believe/wall/087.jpg
+        alt: ""
   - layout: bleed
     title: "Gang members who put down guns."
     short: "The people"
@@ -71,15 +154,6 @@ story:
     pictures:
       - src: ../../assets/work/att-believe/bridge.jpg
         alt: "Men standing under a highway bridge with the city skyline behind"
-  - layout: stagger
-    label: "AT&T employees, Believe Atlanta"
-    pictures:
-      - src: ../../assets/work/att-believe/believe-atlanta.jpg
-        alt: "An AT&T employee in a Believe Atlanta T-shirt"
-      - src: ../../assets/work/att-believe/studio-woman.jpg
-        alt: "Studio portrait of a woman"
-      - src: ../../assets/work/att-believe/studio-coat.jpg
-        alt: "Studio portrait of a man in a fur-hooded coat"
 ---
 
 The story above is the case. The original text, from the old site, for reference:

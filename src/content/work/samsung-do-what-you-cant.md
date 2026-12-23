@@ -82,7 +82,7 @@ story:
       - src: ../../assets/work/samsung-do-what-you-cant/casey.jpg
         alt: ""
   - layout: shout
-    shout: "Do what you can't."
+    shout: "\"Do what you can't.\""
     after: "Casey made it his life mantra."
   - layout: film
     vimeo: "211616576"

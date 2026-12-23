@@ -66,11 +66,14 @@ const chapters = blocks.filter((b) => b.n);
 const played = new Set(story.filter((b) => b.layout === 'film').map((b) => b.vimeo ?? data.films[0]?.vimeo));
 const films = hasStory ? data.films.filter((f) => !played.has(f.vimeo)) : data.films;
 // Shouts and the turn are set as big as their column allows: a long word gets a smaller size, so it never overflows.
+// Something someone said keeps its quotation marks; the opening one hangs, so the lines still line up.
+const said = (text = '') => /^["“]/.test(text);
 const shoutSize = (text: string, wide = false) => {
-	const longest = Math.max(
-		...text.split(/\s+/).map((w) => w.length),
-		...headline(text).split(' ').map((run) => run.length * 0.9),
+	let longest = Math.max(
+		...text.replace(/["“”]/g, '').split(/\s+/).map((w) => w.length),
+		...headline(text).replace(/[“”]/g, '').split(' ').map((run) => run.length * 0.9),
 	);
+	if (said(text)) longest += 1;
 	// The longest word has to fit across, and all of them in a block no taller than the screen.
 	const fits = (most: number, across: number, down: number) =>
 		Math.min(most, across / (0.66 * longest), Math.sqrt((across * down) / (0.6 * text.length)));
@@ -144,7 +147,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		{
 			(data.turn || data.lede || data.results.length > 0) && (
 				<section class="turn">
-					{data.turn && <p class="yup display slam" style={shoutSize(data.turn, true)}>{headline(data.turn)}</p>}
+					{data.turn && <p class:list={["yup display slam", { said: said(data.turn) }]} style={shoutSize(data.turn, true)}>{headline(data.turn)}</p>}
 					{data.lede && <p class="lede rise" set:html={inline(data.lede)} />}
 					{data.results.length > 0 && (
 						<ul class="stats rise" role="list">
@@ -254,7 +257,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 										</span>
 									</p>
 								) : (
-									<p class="display slam" style={shoutSize(b.shout ?? '')}>{headline(b.shout ?? '')}</p>
+									<p class:list={["display slam", { said: said(b.shout) }]} style={shoutSize(b.shout ?? '')}>{headline(b.shout ?? '')}</p>
 								)}
 								{b.after && <p class="after rise">{headline(b.after)}</p>}
 							</div>
@@ -281,6 +284,34 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 									<span class="drag">Swipe</span>
 								</div>
 							)}
+						</section>
+					);
+				}
+				if (b.layout === 'wall') {
+					return (
+						<section class="blk wall" id={id} data-ch={ch}>
+							{head}
+							{b.ticker.length > 0 && (
+								<div class="ticker display" aria-hidden="true">
+									{tickerRun(b.ticker).map((t) => (
+										<span>{t}</span>
+									))}
+								</div>
+							)}
+							<div class="tiles">
+								<p class="display wall-line">{headline(b.shout ?? '')}</p>
+								{b.pictures.map((p, k) => (
+									<Image
+										src={p.src}
+										alt={p.alt}
+										class:list={['tile', { big: p.big }]}
+										widths={p.big ? [240, 480, 720] : [130, 260, 480]}
+										sizes={p.big ? '(min-width: 52rem) 17vw, 34vw' : '(min-width: 52rem) 9vw, 17vw'}
+										style={`--d: ${(k * 17) % b.pictures.length}`}
+									/>
+								))}
+							</div>
+							{b.label && <p class="visually-hidden">{b.label}</p>}
 						</section>
 					);
 				}
@@ -363,11 +394,11 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		<a class="next" href={link(`/work/${next.id}/`)}>
-			{nextStill && <Image src={nextStill} alt="" widths={[800, 1200, 1800, 2400]} sizes="100vw" />}
-			<span class="next-in">
-				<span class="next-label">Next</span>
-				<span class="display next-name">{curly(brandOf(next))}</span>
+			<span class="next-label">Next</span>
+			<span class="display next-name">{curly(brandOf(next))}</span>
+			<span class="next-row">
 				<span class="next-cant">{headline(next.data.cant)}</span>
+				{nextStill && <Image src={nextStill} alt="" widths={[800, 1200, 1800]} sizes="(min-width: 52rem) 64vw, 92vw" />}
 			</span>
 		</a>
 	</article>
@@ -1048,6 +1079,52 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		text-wrap: balance;
 	}
 
+	.said {
+		padding-left: 0.5em;
+		text-indent: -0.5em;
+	}
+
+	/* wall: everyone, edge to edge. */
+	.wall {
+		margin-top: 7vw;
+		padding: 0;
+		background: #0f0e0c;
+		color: #fff;
+	}
+
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		grid-auto-flow: dense;
+		gap: 2px;
+	}
+
+	.wall-line {
+		grid-area: 3 / 5 / 5 / 9;
+		display: grid;
+		align-items: center;
+		margin: 0;
+		padding: 0 2vw;
+		background: #fff;
+		color: var(--ink, #111);
+		font-size: 3.7vw;
+		line-height: 1;
+		text-wrap: balance;
+	}
+
+	.tiles :global(.tile) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+
+	.tiles :global(.big) {
+		grid-column: span 2;
+		grid-row: span 2;
+	}
+
 	/* The ending of a shout flips over like a departure board. Every ending sits in the same spot. */
 	.flips {
 		display: grid;
@@ -1366,47 +1443,23 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		max-width: 36em;
 	}
 
-	/* The next case */
+	/* The next case: its name, and its picture shown whole, never cropped or covered. */
 	.next {
-		position: relative;
 		display: block;
-		height: min(78vh, 52vw);
 		margin-top: 10vw;
-		overflow: hidden;
-		background: #1a1612;
+		padding: 5vw var(--pad);
+		background: #0f0e0c;
 		color: #fff;
 		text-decoration: none;
 	}
 
-	.dark + .next {
+	.dark + .next,
+	.bleed + .next {
 		margin-top: 0;
 	}
 
-	.next :global(img) {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transition: transform 1.4s;
-	}
-
-	.next:hover :global(img) {
-		transform: scale(1.04);
-	}
-
-	.next::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(transparent 30%, rgb(0 0 0 / 0.72));
-	}
-
-	.next-in {
-		position: absolute;
-		inset: auto var(--pad) 4vw;
-		z-index: 1;
-		display: block;
+	.dark + .next {
+		border-top: 1px solid rgb(255 255 255 / 0.25);
 	}
 
 	.next-label {
@@ -1432,15 +1485,32 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	.next-name {
 		display: block;
 		margin-top: 0.6vw;
-		font-size: min(10.5vw, 11rem);
+		font-size: min(10.5vw, 13rem);
 		line-height: 0.95;
 	}
 
+	.next-row {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 2vw;
+		align-items: end;
+		margin-top: 3vw;
+	}
+
+	.next-row :global(img) {
+		grid-column: 5 / -1;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: 82vh;
+	}
+
 	.next-cant {
-		display: block;
-		margin-top: 1vw;
-		font-size: clamp(1.1rem, 1.7vw, 1.8rem);
+		grid-column: 1 / 5;
+		font-size: clamp(1.1rem, 1.9vw, 2.1rem);
+		line-height: 1.2;
 		font-weight: 600;
+		text-wrap: balance;
 	}
 
 	/* Motion, where the browser ties it to scrolling. Everything reads the same without it. */
@@ -1500,6 +1570,23 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 				to {
 					clip-path: inset(0);
 					transform: none;
+				}
+			}
+
+			/* The wall fills up person by person as it comes into view. */
+			.tiles {
+				view-timeline: --tiles;
+			}
+
+			.tiles :global(.tile) {
+				animation: join linear both;
+				animation-timeline: --tiles;
+				animation-range: entry calc(15% + var(--d) * 1.5%) entry calc(30% + var(--d) * 1.5%);
+			}
+
+			@keyframes join {
+				from {
+					opacity: 0;
 				}
 			}
 
@@ -1691,6 +1778,21 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 			font-size: var(--szm);
 		}
 
+		.wall {
+			margin-top: 14vw;
+			padding: 0;
+		}
+
+		.tiles {
+			grid-template-columns: repeat(6, 1fr);
+		}
+
+		.wall-line {
+			grid-area: 6 / 2 / 8 / 6;
+			padding: 0 4vw;
+			font-size: 7.2vw;
+		}
+
 		.after {
 			margin-top: 5vw;
 		}
@@ -1800,8 +1902,16 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		.next {
-			height: 118vw;
 			margin-top: 18vw;
+			padding: 10vw var(--pad) 12vw;
+		}
+
+		.next-row {
+			display: flex;
+			flex-direction: column;
+			gap: 6vw;
+			align-items: flex-start;
+			margin-top: 4vw;
 		}
 
 		.next-name {

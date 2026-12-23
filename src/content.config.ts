@@ -3,9 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // A picture in a case study's story. Paths are relative to the case file, e.g.
-// ../../assets/work/<slug>/tote.jpg. `position` is a CSS object-position, for crops.
+// ../../assets/work/<slug>/tote.jpg. `position` is a CSS object-position, for crops. `big` is a double tile in a wall.
 const picture = (image: () => z.ZodTypeAny) =>
-	z.object({ src: image(), alt: z.string(), position: z.string().optional() });
+	z.object({ src: image(), alt: z.string(), position: z.string().optional(), big: z.boolean().default(false) });
 
 // One block of a case study's story, laid out in one of a few ways. A block with a title starts a
 // new numbered chapter and shows in the chapter bar; one without carries on the chapter before it.
@@ -14,12 +14,14 @@ const picture = (image: () => z.ZodTypeAny) =>
 //   shout:   a line set huge (`shout`), with a short line after it (`after`).
 //   strip:   pictures you swipe through on a colored band, names running past (`ticker`).
 //   stagger: three pictures at staggered heights, with a small label.
+//   wall:    a full-width mosaic of square portraits around one line (`shout`). It packs into 12 columns, or 6 on a phone:
+//            the line takes 8 cells, a `big` picture 4 and the rest 1, and they must add up to 72. `label` describes it.
 //   bleed:   one picture, full width, with the words laid over it.
 //   pair:    two pictures side by side at one height, with the words under them (`apart: false` overlaps them).
 // In text, **two stars** around words set them bold.
 const block = (image: () => z.ZodTypeAny) =>
 	z.object({
-		layout: z.enum(['film', 'flow', 'shout', 'strip', 'stagger', 'bleed', 'pair']),
+		layout: z.enum(['film', 'flow', 'shout', 'strip', 'stagger', 'wall', 'bleed', 'pair']),
 		title: z.string().optional(),
 		/** The chapter's short name in the bar at the top, e.g. "The drop". */
 		short: z.string().optional(),

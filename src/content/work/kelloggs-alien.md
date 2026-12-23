@@ -44,7 +44,7 @@ story:
       - src: ../../assets/work/kelloggs-alien/portrait.jpg
         alt: ""
   - layout: shout
-    shout: "Never, ever, ever."
+    shout: "\"Never, ever, ever.\""
     after: "A brand that said it would never, ever, ever use an alien to sell cereal. It did take an autograph from Ozzy Osbourne to get it done."
   - layout: strip
     color: "#4b2a7b"
