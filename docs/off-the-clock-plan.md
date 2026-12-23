@@ -12,11 +12,11 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   columns and two columns with no holes. Any change means checking the last rows at both widths.
 - Himmafushi in the Maldives, with a woman beside him, is in with his OK (2026-12-23). Not used: a beach in Winnetka
   and two with a friend, until he says so.
-- **180°** (`src/components/Sky.astro`), his side-by-side idea: 26 skies joined into one, run by the time of day each was
+- **180°** (`src/components/Sky.astro`), his side-by-side idea: 30 skies joined into one, run by the time of day each was
   taken (8:39 am to 9:15 pm, 2021 to 2025), with "Turn it over" to stand the upside-down half on its feet. Pictures in
   `src/assets/photography/sky/` are scaled and trimmed a little so both horizons line up near 15% and 80% of the height;
-  a new one must be prepared the same way. Places and times in `src/data/sky.json`. People who could be recognized were
-  trimmed out or their picture left out (an Oregon vineyard, a courtyard in Granada).
+  a new one must be prepared the same way. Places and times in `src/data/sky.json`. The people in these pictures
+  are family or people he knows; he cleared all of them on 2026-12-23.
 - **Namibia**: 20 pictures, children's faces cleared by Vince 2026-12-23. The lions and the elephant may be from South
   Africa; he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
   finds the rest.
