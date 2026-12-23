@@ -2,6 +2,7 @@
 cant: "You can't make finding a job almost impossible."
 format: piece
 order: 5
+stillFocus: "15% 50%"
 client: "U.S. Army"
 project: "Special Forces"
 legacyPath: "/army-special-forces"

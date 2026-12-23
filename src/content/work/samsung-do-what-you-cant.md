@@ -2,6 +2,7 @@
 cant: "You can't rebuild a brand by making an ostrich fly."
 format: campaign
 order: 1
+stillFocus: "22% 50%"
 year: 2017
 client: "Samsung"
 project: "Do What You Can't"

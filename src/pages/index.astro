@@ -71,6 +71,7 @@ const shows: [string, string, number, number][] = [
 								<Image
 									src={still}
 									alt=""
+									style={w.data.stillFocus && `object-position: ${w.data.stillFocus}`}
 									widths={[480, 800, 1200, 1800]}
 									sizes={wide ? '(min-width: 50rem) 62vw, 100vw' : '(min-width: 50rem) 30vw, 100vw'}
 									loading={i < 2 ? 'eager' : 'lazy'}

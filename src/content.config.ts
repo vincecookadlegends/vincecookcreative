@@ -55,6 +55,8 @@ const work = defineCollection({
 		format: z.enum(['campaign', 'piece']),
 		/** Position within its run on the home list. */
 		order: z.number(),
+		/** Which part of the still a home tile keeps when it crops, as a CSS position (default: the middle). */
+		stillFocus: z.string().optional(),
 		client: z.string(),
 		/** The short name set in caps on the home wall and the case page, when the client name is long. */
 		brand: z.string().optional(),
