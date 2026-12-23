@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { site } from '../site';
 import { link, sitePath } from '../lib/link';
-import FoilDefs from '../components/FoilDefs.astro';
+import InkDefs from '../components/InkDefs.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 
 interface Props {
@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
 		<meta name="generator" content={Astro.generator} />
 	</head>
 	<body>
-		<FoilDefs />
+		<InkDefs />
 		<a class="skip visually-hidden" href="#main">Skip to content</a>
 		<header class:list={['site-header', tone]}>
 			<div class="wrap bar-in">

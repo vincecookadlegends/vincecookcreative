@@ -12,7 +12,6 @@
 	--rule: #d9d5cd;
 	--yellow: #ffd400;
 	--font: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
-	--foil: linear-gradient(95deg, hsl(26, 75%, 30%) 0%, hsl(41, 82%, 56%) 14%, hsl(24, 78%, 28%) 30%, hsl(42, 84%, 60%) 50%, hsl(28, 74%, 32%) 68%, hsl(40, 82%, 58%) 84%, hsl(26, 75%, 30%) 100%);
 	--gutter: clamp(1.25rem, 4vw, 3.5rem);
 	--measure: 38rem;
 	color-scheme: light;
@@ -113,16 +112,6 @@ h3 {
 		transition: none !important;
 		animation: none !important;
 	}
-}
-
-/* Gold foil type: the gradient clipped to the letters, with the #foil texture over it. */
-.foil {
-	background-image: var(--foil);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-	-webkit-text-fill-color: transparent;
-	filter: url(#foil);
 }
 
 /* The big type: client names, chapter numbers and the lines that shout. */

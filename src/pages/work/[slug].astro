@@ -546,6 +546,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		grid-template-areas: 'copy hero';
 		gap: 4vw;
 		margin-top: calc(var(--size) * var(--ov) * -1);
+		padding-bottom: 3.5vw;
 	}
 
 	.hero {
@@ -564,7 +565,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.open-copy {
 		grid-area: copy;
-		padding: calc(var(--size) * var(--ov) + 3vw) 0 6vw;
+		padding: calc(var(--size) * var(--ov) + 3vw) 0 2vw;
 	}
 
 	.eyebrow {
@@ -621,6 +622,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		padding-bottom: 4vw;
 		font-size: var(--sz);
 		line-height: 0.95;
+		text-wrap: balance;
 	}
 
 	.lede {
@@ -858,6 +860,10 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		padding-top: 2vw;
 	}
 
+	.turn + .shout {
+		padding-top: 8vw;
+	}
+
 	.shout-row {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -871,6 +877,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		margin: 0;
 		font-size: var(--sz);
 		line-height: 0.95;
+		text-wrap: balance;
 	}
 
 	.after {
@@ -1352,6 +1359,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 			grid-template-areas: 'hero' 'copy';
 			gap: 0;
 			margin-top: calc(var(--size) * 0.14);
+			padding-bottom: 0;
 		}
 
 		.open-copy {
@@ -1417,7 +1425,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 			margin: 0 0 7vw;
 		}
 
-		.shout {
+		.shout,
+		.turn + .shout {
 			padding-top: 12vw;
 		}
 

@@ -40,6 +40,9 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   headline alone is Samsung Sharp Sans Bold, thickened, kept as drawn shapes in `src/data/opener.json`. That font
   is all rights reserved: never add its files to this repo, and settle permission (or license Sharp Sans, or
   switch the headline to Poppins ExtraBold) before the domain moves over.
+- Yellow is rationed: the home opener, and on a case page the one band that answers the can't, plus play buttons,
+  the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
+  Ad Legends keeps its own black and gold panel.
 - Vince wants a current photo of himself, beard and all; when there is one it replaces `src/assets/vince-cutout.png`.
 - Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/about`, `/404`, plus redirects from
   every old Squarespace URL.
@@ -47,7 +50,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   Vimeo embeds that load only on play.
 - Case pages (agreed 2026-12-20, from the Ziploc mockup in `public/explore/case-ziploc.html`) scroll as a
   story: the client's name filling the width with a photo cutting across it, the can't, then chapters,
-  then the next case in wall order. A case file can carry `hero`, `turn` (the can't answered in gold),
+  then the next case in wall order. A case file can carry `hero`, `turn` (the can't answered on a yellow band),
   `lede`, `results` and a `story` of blocks laid out as film, flow, shout, strip, stagger, bleed or pair
   (see `src/content.config.ts`). Without a story, the page shows its Markdown text and films in the same
   frame. Ziploc is the model; give other cases a story as their pictures turn up.

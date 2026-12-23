@@ -11,7 +11,7 @@ const picture = (image: () => z.ZodTypeAny) =>
 // new numbered chapter and shows in the chapter bar; one without carries on the chapter before it.
 //   film:    the case's film on a dark band, up to three pictures as its poster, words beside it.
 //   flow:    words that wrap around one tall picture.
-//   shout:   a line set huge in gold (`shout`), with a short line after it (`after`).
+//   shout:   a line set huge (`shout`), with a short line after it (`after`).
 //   strip:   pictures you swipe through on a colored band, names running past (`ticker`).
 //   stagger: three pictures at staggered heights, with a small label.
 //   bleed:   one picture, full width, with the words laid over it.
@@ -64,7 +64,7 @@ const work = defineCollection({
 		credits: z.array(z.object({ name: z.string(), role: z.string() })).optional(),
 		/** The photo that cuts across the client's name at the top of the page. The still, if left out. */
 		hero: picture(image).optional(),
-		/** The answer to the can't, set big in gold under the opener, e.g. "Yup, you can." */
+		/** The answer to the can't, set big on a yellow band under the opener, e.g. "Yup, you can." */
 		turn: z.string().optional(),
 		/** The opening paragraph, set large beside the results. */
 		lede: z.string().optional(),
