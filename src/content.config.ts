@@ -15,7 +15,7 @@ const picture = (image: () => z.ZodTypeAny) =>
 //   strip:   pictures you swipe through on a colored band, names running past (`ticker`).
 //   stagger: three pictures at staggered heights, with a small label.
 //   bleed:   one picture, full width, with the words laid over it.
-//   pair:    two pictures overlapping, with the words under them.
+//   pair:    two pictures overlapping, with the words under them (`apart: true` sets them side by side).
 // In text, **two stars** around words set them bold.
 const block = (image: () => z.ZodTypeAny) =>
 	z.object({
@@ -34,6 +34,8 @@ const block = (image: () => z.ZodTypeAny) =>
 		color: z.string().optional(),
 		/** For a film block: which of the case's films to play. The first, if left out. */
 		vimeo: z.string().optional(),
+		/** For a pair: side by side, so neither picture covers the other. */
+		apart: z.boolean().default(false),
 		pictures: z.array(picture(image)).default([]),
 	});
 

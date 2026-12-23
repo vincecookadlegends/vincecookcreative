@@ -307,7 +307,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 					);
 				}
 				return (
-					<section class="blk pair" id={id} data-ch={ch}>
+					<section class:list={['blk', 'pair', { apart: b.apart }]} id={id} data-ch={ch}>
 						{head}
 						<div class="pair-grid">
 							{pic(p1, '(min-width: 52rem) 64vw, 100vw', 'p1 reveal')}
@@ -717,6 +717,11 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		padding-top: 0;
 	}
 
+	.stagger + .flow.cont,
+	.strip + .flow.cont {
+		padding-top: 7vw;
+	}
+
 	.chead {
 		display: grid;
 		grid-template-columns: auto 1fr;
@@ -871,8 +876,10 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		padding-top: 2vw;
 	}
 
-	.turn + .shout {
-		padding-top: 8vw;
+	.turn + .shout,
+	.strip + .shout,
+	.bleed + .shout {
+		padding-top: 7vw;
 	}
 
 	.shout-row {
@@ -949,6 +956,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		padding: 3.4vw var(--pad) 0;
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
+		scroll-padding-inline: var(--pad);
 		scrollbar-width: none;
 	}
 
@@ -1139,6 +1147,23 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.pair-text p {
 		margin: 0 0 0.6em;
+	}
+
+	/* apart: the same two pictures side by side, when both are work and neither should cover the other. */
+	.apart .p1 {
+		grid-column: 1 / 8;
+	}
+
+	.apart .p2 {
+		grid-column: 8 / 13;
+		margin-top: 8vw;
+		outline: 0;
+	}
+
+	.apart .pair-text {
+		grid-column: 1 / 8;
+		max-width: 38ch;
+		margin-top: 1vw;
 	}
 
 	/* The next case */
@@ -1437,7 +1462,9 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		.shout,
-		.turn + .shout {
+		.turn + .shout,
+		.strip + .shout,
+		.bleed + .shout {
 			padding-top: 12vw;
 		}
 
@@ -1455,6 +1482,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 		.strip {
 			margin-top: 14vw;
+			padding-top: 0;
 		}
 
 		.row figure {
@@ -1541,6 +1569,20 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 			grid-column: 1 / -1;
 			grid-row: 3;
 			margin-top: 7vw;
+		}
+
+		.apart .p1,
+		.apart .p2,
+		.apart .pair-text {
+			grid-column: 1 / -1;
+		}
+
+		.apart .p2 {
+			margin-top: 0;
+		}
+
+		.apart .pair-text {
+			margin-top: 4vw;
 		}
 
 		.next {
