@@ -6,12 +6,15 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 ## Built
 
 - **The film** (`src/components/Flip.astro`), his idea, second version (2026-12-23): a speed run. Every horizontal
-  picture shown whole and as he shot it, one after another, very fast. 74 frames in `public/flip/`, two sizes; places
+  picture shown whole and as he shot it, one after another, very fast. 152 frames in `public/flip/` (three digits, by date), two sizes; places
   and years in `src/data/lying-down.json`. 170 ms a picture, and never under: more cuts than that can set off a
   seizure. It ends on the word POSSIBLE. The first version cut each picture so he never moved; he found the frames
   piling up odd, so don't go back to it. The video in `upload/flip/` (not in git) is still that first version.
-- **Mosaic**: 49 pictures in `src/assets/lying-down/`, same data file. Order matters: the big and tall tiles fill six
-  columns and two columns with no holes. Any change means checking the last rows at both widths.
+- **Mosaic**: 154 pictures in `src/assets/lying-down/`, same data file: he asked for all of them on 2026-12-24 ("Add them
+  all and I'll cut later"). `wall` is the opening 37, picked and ordered by hand; `more` is the rest by date, behind the
+  "See all 154" button. In each list the big and tall tiles fill six columns and two columns with no holes: any cut means
+  checking the last rows at both widths. Two places are guesses to confirm with him: `somewhere-white` (October 2017) and
+  `montevideo-crew`.
 - Himmafushi in the Maldives, with a woman beside him, is in. He has said yes to all the people in his own
   photos, from 2026-12-23 on.
 - **180°** (`src/components/Sky.astro`), his side-by-side idea: 88 skies from 47 places joined into one, run by the time
@@ -61,15 +64,19 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   listing-style photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August
   2020. Asked about the photos, he said on 2026-12-23: "All photos were taken by me, just to confirm". The marked one stays out.
   It closes on his night shot in the snow.
-  **The cabins** (his ask, 2026-12-23): the A-frame outside (July 2022 to June 2024) slides; two views of the room and the log
+  **The cabins** (his ask, 2026-12-23): the A-frame outside (July 2022 to August 2024, the canoe hung between the windows) slides, the old photo
+  leveled and laid onto the new one; two views of the room and the log
   cabin's kitchen sit side by side. The pictures of the A-frame with a black ceiling are mockups (he confirmed on 2026-12-23 that the ceiling is white): don't show them as finished.
-  Links to lakehuyckresort.com.
+  On 2026-12-24 he asked for romantic afters over matched ones: lamps, fall light, better angles. The log kitchen's after
+  shows the wood-paneled ceiling. Links to lakehuyckresort.com.
   **The sketchbook** (his idea, 2026-12-23: the finished photo shows how it was inspired by a sketch): six of his drawings beside
-  the rooms as built. Three line up well enough to slide: the sketch was moved and scaled as one piece, never stretched, so
-  what doesn't match is what changed. The drawings, fireplace and bath are from his Google Photos (search "pencil drawing of a room":
+  the rooms as built. Three line up well enough to slide: the sketch was moved and scaled as one piece (since 2026-12-24 the
+  fireplace and kitchen sketches are also widened or narrowed by up to 15% to fit the new photos), so what doesn't match is what changed. The drawings, fireplace and bath are from his Google Photos (search "pencil drawing of a room":
   over 40), the cabin rooms from his cabin folder on the Desktop. The stone fireplace and the herringbone bathroom (his ask,
-  2026-12-23) each have two sliders: the old room to the new one, from real photos of the same corner, and the sketch to the
-  finished room. The old photos were shifted to line up, nothing drawn in. One more pair is ready to add: the entry stairs with the picture window
+  2026-12-23) open on a slider from the old room to the new one, from real photos of the same corner. The fireplace has a
+  second, the sketch to the finished one straight on. The bathroom sketch stands on its own beside the vanity and the shower:
+  a second slider there repeated the first (his note, 2026-12-24). Never use one after photo twice on the page.
+  "Now you can." sits right under the opening drawing, where it answers the headline (his note, 2026-12-24). The old photos were shifted to line up, nothing drawn in. One more pair is ready to add: the entry stairs with the picture window
   (Google Photos, search "white staircase entryway house").
 
 ## The idea

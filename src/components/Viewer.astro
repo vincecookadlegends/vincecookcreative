@@ -18,7 +18,8 @@
 	const pic = viewer.querySelector('img')!;
 	const caption = viewer.querySelector('figcaption')!;
 	const all = [...document.querySelectorAll<HTMLAnchorElement>('a[data-view]')];
-	// The pictures next and previous walk through: the ones in the same mosaic.
+	// The pictures next and previous walk through: the ones in the same mosaic, or in the same data-set of mosaics.
+	const set = (a: Element) => a.closest('[data-set]') ?? a.closest('ul');
 	let links = all;
 	let at = 0;
 
@@ -37,7 +38,7 @@
 		a.addEventListener('click', (e) => {
 			if (e.metaKey || e.ctrlKey || e.shiftKey) return;
 			e.preventDefault();
-			links = all.filter((b) => b.closest('ul') === a.closest('ul'));
+			links = all.filter((b) => set(b) === set(a));
 			show(links.indexOf(a));
 			viewer.showModal();
 		}),

@@ -13,13 +13,16 @@ import { link } from '../../lib/link';
 type Shot = { slug: string; place: string; year: number; alt: string; size?: 'big' | 'tall' };
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/lying-down/*.jpg', { eager: true });
-const wall = await Promise.all(
-	(data.wall as Shot[]).map(async (s) => {
+const load = (shots: Shot[]) => Promise.all(
+	shots.map(async (s) => {
 		const src = files[`../../assets/lying-down/${s.slug}.jpg`].default;
 		const full = await getImage({ src, width: Math.min(1800, src.width), quality: 80 });
 		return { ...s, src, full, alt: `Vince lying ${s.alt}` };
 	}),
 );
+// The opening set, then everything else by date behind a button.
+const wall = await load(data.wall as Shot[]);
+const more = await load(data.more as Shot[]);
 ---
 
 <Base
@@ -36,33 +39,49 @@ const wall = await Promise.all(
 	</div>
 
 	<div class="intro wrap">
-		<h2 class="display">Eleven years. Ten&nbsp;countries. One&nbsp;position.</h2>
+		<h2 class="display">Eleven years. Eleven&nbsp;countries. One&nbsp;position.</h2>
 		<p>
 			Wherever I go, I find the spot and lie down. No client, no brief. I hold still and let the world do
 			the work.
 		</p>
 	</div>
 
-	<ul class="mosaic" role="list">
+	<div data-set>
 		{
-			wall.map((s) => (
-				<li class={s.size}>
-					<a href={s.full.src} data-view={`${s.place}, ${s.year}`} data-w={s.full.attributes.width} data-h={s.full.attributes.height}>
-						<Image
-							src={s.src}
-							alt={s.alt}
-							widths={s.size === 'big' ? [480, 800, 1200] : [320, 480, 800]}
-							sizes={s.size === 'big' ? '(min-width: 48rem) 33vw, 100vw' : '(min-width: 48rem) 17vw, 50vw'}
-							quality={78}
-						/>
-						<span class="where" aria-hidden="true">
-							{s.place}, {s.year}
-						</span>
-					</a>
-				</li>
-			))
+			[wall, more].map((shots, i) => {
+				const list = (
+					<ul class="mosaic" role="list">
+						{shots.map((s) => (
+							<li class={s.size}>
+								<a href={s.full.src} data-view={`${s.place}, ${s.year}`} data-w={s.full.attributes.width} data-h={s.full.attributes.height}>
+									<Image
+										src={s.src}
+										alt={s.alt}
+										widths={s.size === 'big' ? [480, 800, 1200] : [320, 480, 800]}
+										sizes={s.size === 'big' ? '(min-width: 48rem) 33vw, 100vw' : '(min-width: 48rem) 17vw, 50vw'}
+										quality={78}
+									/>
+									<span class="where" aria-hidden="true">
+										{s.place}, {s.year}
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				);
+				return i === 0 ? (
+					list
+				) : (
+					<details class="more">
+						<summary>
+							<span>See all {wall.length + more.length}</span>
+						</summary>
+						{list}
+					</details>
+				);
+			})
 		}
-	</ul>
+	</div>
 
 	<Viewer />
 
@@ -195,6 +214,48 @@ const wall = await Promise.all(
 	.mosaic a:focus-visible {
 		outline: 4px solid var(--yellow);
 		outline-offset: -4px;
+	}
+
+	/* The rest of the pictures. Once open, the button has done its job. */
+	.more summary {
+		display: flex;
+		justify-content: center;
+		padding: clamp(2rem, 4vw, 3.25rem) 1rem 0;
+		list-style: none;
+		cursor: pointer;
+	}
+
+	.more summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.more summary span {
+		padding: 0.95rem 1.9rem;
+		background: var(--yellow);
+		color: #141414;
+		font-weight: 700;
+	}
+
+	.more summary:hover span {
+		background: #141414;
+		color: #fff;
+	}
+
+	.more summary:focus-visible {
+		outline: none;
+	}
+
+	.more summary:focus-visible span {
+		outline: 4px solid #141414;
+		outline-offset: 3px;
+	}
+
+	.more[open] summary {
+		display: none;
+	}
+
+	.more .mosaic {
+		margin-top: 4px;
 	}
 
 	.doors {

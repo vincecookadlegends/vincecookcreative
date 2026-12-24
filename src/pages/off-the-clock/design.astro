@@ -63,6 +63,7 @@ import lakeBefore from '../../assets/design/cabins/lake-before.jpg';
 import lakeAfter from '../../assets/design/cabins/lake-after.jpg';
 import loftBefore from '../../assets/design/cabins/loft-before.jpg';
 import loftAfter from '../../assets/design/cabins/loft-after.jpg';
+import aFrameLamps from '../../assets/design/cabins/a-frame-lamps.jpg';
 import oakBefore from '../../assets/design/cabins/kitchen-before.jpg';
 import oakAfter from '../../assets/design/cabins/kitchen-after.jpg';
 import fireplace from '../../assets/design/sketchbook/fireplace.jpg';
@@ -81,7 +82,7 @@ import hearthBuilt from '../../assets/design/sketchbook/hearth-built.jpg';
 import cabinBathBefore from '../../assets/design/sketchbook/cabin-bath-before.jpg';
 import cabinBathAfter from '../../assets/design/sketchbook/cabin-bath-after.jpg';
 import cabinBathSketch from '../../assets/design/sketchbook/cabin-bath-sketch.jpg';
-import cabinBathBuilt from '../../assets/design/sketchbook/cabin-bath-built.jpg';
+import cabinVanity from '../../assets/design/sketchbook/cabin-vanity.jpg';
 import cabinShower from '../../assets/design/sketchbook/cabin-shower.jpg';
 
 type Shot = { src: ImageMetadata; alt: string };
@@ -131,16 +132,16 @@ const pairs: (Shot & { note: string })[][] = [
 const cabinRooms: (Shot & { note: string })[][] = [
 	[
 		{ src: lakeBefore, note: 'July 2022', alt: 'The A-frame from the loft: gray boards, a red coffee table, an old electric stove and a covered skylight' },
-		{ src: lakeAfter, note: 'March 2026', alt: 'The same room with white boards, an open skylight, an antler chandelier, a black kitchen and leather chairs' },
+		{ src: lakeAfter, note: 'And now', alt: 'The same end of the room in the fall, lamps lit, a fire in the wood stove, leather chairs and the lake gold behind the glass' },
 	],
 	[
 		{ src: loftBefore, note: 'July 2022', alt: 'The A-frame facing the loft, with a gray sectional, a flowered tablecloth and blue walls' },
-		{ src: loftAfter, note: 'March 2026', alt: 'The same view with leather sofas, black cabinets and light coming through the skylight' },
+		{ src: loftAfter, note: 'And now', alt: 'The same room at dusk, with leather sofas, a cowhide rug, lit lamps and the stairs up to the loft' },
 	],
 ];
 const oak: (Shot & { note: string })[] = [
 	{ src: oakBefore, note: 'July 2022', alt: 'The log cabin’s old kitchen, with oak cabinets, a scalloped valance and laminate counters' },
-	{ src: oakAfter, note: 'After', alt: 'The same corner with black cabinets, white tile, butcher block counters, open shelves and an antler chandelier' },
+	{ src: oakAfter, note: 'And now', alt: 'The same kitchen under a wood-paneled ceiling, with black cabinets, white tile, butcher block counters, red lamps and an antler chandelier' },
 ];
 // Drawing and room, side by side; the ones that line up get a slider instead.
 const drawn: { id: string; title: string; words: string; pair: Shot[] }[] = [
@@ -154,12 +155,13 @@ const drawn: { id: string; title: string; words: string; pair: Shot[] }[] = [
 		],
 	},
 ];
-// Rooms with a photo from before the work: old room to new across the page, then the sketch to the room beside a close-up.
+// Rooms with a photo from before the work: old room to new across the page, then the sketch. The sketch gets its own slider
+// only when a second photo lines up with it; otherwise it stands as a drawing beside photos the page hasn’t used yet.
 const rebuilt: {
 	id: string; title: string; words: string; focus: string; start: number;
 	room: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
-	sketch: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
-	close: Shot;
+	sketch?: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
+	beside: Shot[];
 }[] = [
 	{
 		id: 'stone',
@@ -176,10 +178,10 @@ const rebuilt: {
 		sketch: {
 			before: hearthSketch,
 			after: hearthBuilt,
-			alt: 'The finished fireplace: a timber mantel over river stones, a wood stove and shelves of books',
+			alt: 'The finished fireplace straight on: a timber mantel over river stones, a wood stove with a tall black pipe and shelves of books on both sides',
 			label: 'Slide between the sketch of the fireplace and the finished one',
 		},
-		close: { src: hearth, alt: 'The stove burning in front of the river stones, with a leather chair pulled up to it' },
+		beside: [{ src: hearth, alt: 'The stove burning in front of the river stones, with a leather chair pulled up to it' }],
 	},
 	{
 		id: 'herringbone',
@@ -193,13 +195,11 @@ const rebuilt: {
 			alt: 'The cabin bathroom with a heavy timber vanity, two round mirrors and a glass shower in herringbone tile',
 			label: 'Slide between the old bathroom and the new one',
 		},
-		sketch: {
-			before: cabinBathSketch,
-			after: cabinBathBuilt,
-			alt: 'The finished vanity and shower, seen from the same side as the sketch',
-			label: 'Slide between the sketch of the bathroom and the finished one',
-		},
-		close: { src: cabinShower, alt: 'The shower straight on: gray and brown wood-look tile laid in a herringbone, behind glass' },
+		beside: [
+			{ src: cabinBathSketch, alt: 'The bathroom in blue pen on lined paper: a heavy vanity marked “Vanity”, a tall window and a herringbone shower' },
+			{ src: cabinVanity, alt: 'The finished vanity in lamplight, thick old timbers under a white basin and two round mirrors' },
+			{ src: cabinShower, alt: 'The shower straight on: gray and brown wood-look tile laid in a herringbone, behind glass' },
+		],
 	},
 ];
 // A row of pictures at one height, each whole.
@@ -227,6 +227,11 @@ const draft = import.meta.env.DEV;
 		label="Slide between the drawing and the finished house"
 		loading="eager"
 	/>
+
+	<!-- The answer to the headline, right under the drawing that turns into the house. -->
+	<section class="answer" aria-label="The answer">
+		<p class="display wrap">Now you&nbsp;can.</p>
+	</section>
 
 	<section class="intro wrap" aria-labelledby="forest">
 		<h2 class="display" id="forest">Forest Avenue</h2>
@@ -343,10 +348,6 @@ const draft = import.meta.env.DEV;
 				<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1900]} sizes="(min-width: 48rem) 48vw, 92vw" quality={84} /></div>
 			))}
 		</div>
-	</section>
-
-	<section class="answer" aria-label="You can’t live in a drawing">
-		<p class="display wrap">Now you&nbsp;can.</p>
 	</section>
 
 	<section class="next wrap" aria-labelledby="black">
@@ -531,11 +532,11 @@ const draft = import.meta.env.DEV;
 		<Compare
 			before={aFrameBefore}
 			after={aFrameAfter}
-			alt="The A-frame painted black, with new barn lamps and a red canoe on the deck"
+			alt="The A-frame painted black, with barn lamps by the doors and a red canoe hung between the windows"
 			label="Slide between the brown A-frame and the black one"
 			narrow="5 / 4"
-			focus="62% 50%"
-			start={58}
+			focus="52% 50%"
+			start={50}
 		/>
 	</section>
 
@@ -554,12 +555,13 @@ const draft = import.meta.env.DEV;
 				))}
 			</div>
 		))}
+		<Image class="again" src={aFrameLamps} alt="The whole A-frame at dusk, white boards glowing in the lamplight, with the skylight, an antler chandelier and fall leaves outside the glass" widths={[640, 1080, 1600, 2400, 3000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={84} />
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="oak">
 		<div class="head">
 			<h2 class="display" id="oak">So long, golden&nbsp;oak.</h2>
-			<p>The log cabin’s kitchen, same corner. The&nbsp;valance went&nbsp;too.</p>
+			<p>The log cabin’s kitchen. The valance went, and the ceiling went&nbsp;wood.</p>
 		</div>
 		{[oak].map((row) => (
 			<div class="row">
@@ -616,8 +618,9 @@ const draft = import.meta.env.DEV;
 		<Compare
 			before={sinkSketch}
 			after={sink}
-			alt="The finished cabin kitchen: white tile, two black lamps over a wooden window, open shelves and a black fridge"
+			alt="The finished cabin kitchen: white tile, two black lamps over a wooden window, open shelves and a black fridge, under a wood ceiling with an antler chandelier"
 			label="Slide between the sketch of the kitchen wall and the finished one"
+			wide="5 / 3"
 			narrow="4 / 3"
 			focus="50% 45%"
 		/>
@@ -648,8 +651,10 @@ const draft = import.meta.env.DEV;
 			<Compare {...r.room} wide="3 / 2" narrow="5 / 4" focus={r.focus} start={r.start} />
 			<div class="wrap">
 				<div class="row">
-					<div style="--grow:0.8"><Compare {...r.sketch} wide="4 / 5" narrow="4 / 5" focus="50% 50%" sizes="(min-width: 48rem) 36vw, 92vw" /></div>
-					<div style={`--grow:${r.close.src.width / r.close.src.height}`}><Image src={r.close.src} alt={r.close.alt} widths={[480, 800, 1200, 1800, 2200]} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} /></div>
+					{r.sketch && <div style="--grow:0.8"><Compare {...r.sketch} wide="4 / 5" narrow="4 / 5" focus="50% 50%" sizes="(min-width: 48rem) 36vw, 92vw" /></div>}
+					{share(r.beside).map((s) => (
+						<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1800, 2200].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} /></div>
+					))}
 				</div>
 			</div>
 		</section>
@@ -726,7 +731,7 @@ const draft = import.meta.env.DEV;
 		gap: clamp(0.75rem, 1.4vw, 1.25rem);
 	}
 
-	/* The next house, after the yellow band. */
+	/* The next house. */
 	.next {
 		margin-top: clamp(4.5rem, 10vw, 9rem);
 	}
@@ -770,7 +775,6 @@ const draft = import.meta.env.DEV;
 	}
 
 	.answer {
-		margin-top: clamp(0.75rem, 1.4vw, 1.25rem);
 		padding-block: clamp(3.5rem, 9vw, 8rem);
 		background: var(--yellow);
 		color: #000;

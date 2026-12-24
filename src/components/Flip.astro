@@ -1,6 +1,6 @@
 ---
 // The speed run: every horizontal picture of Vince lying down, each shown whole and as he shot it, one after another
-// and very fast. Frames are in public/flip (01.webp, and 01-s.webp for phones); places and years are in
+// and very fast. Frames are in public/flip (001.webp, and 001-s.webp for phones); places and years are in
 // src/data/lying-down.json. Never set PACE under 170: more than six cuts a second can set off a seizure.
 import data from '../data/lying-down.json';
 import { link } from '../lib/link';
@@ -13,11 +13,11 @@ const [place, year] = frames[0];
 <figure class="flip" data-base={link('/flip/')} data-frames={JSON.stringify(frames)} data-pace={PACE}>
 	<button type="button" class="screen" aria-label="Pause the film">
 		<img
-			src={link('/flip/01.webp')}
-			srcset={`${link('/flip/01-s.webp')} 640w, ${link('/flip/01.webp')} 1200w`}
+			src={link('/flip/001.webp')}
+			srcset={`${link('/flip/001-s.webp')} 640w, ${link('/flip/001.webp')} 1080w`}
 			sizes="(min-width: 48rem) 65vw, 100vw"
-			width="1200"
-			height="900"
+			width="1080"
+			height="810"
 			alt={`${frames.length} pictures of Vince Cook flat on his back, one after another, very fast, from Istanbul in 2015 to Miami Beach in 2026.`}
 		/>
 	</button>
@@ -50,7 +50,7 @@ const [place, year] = frames[0];
 			if (pics[i]) return;
 			const img = new Image();
 			img.alt = '';
-			img.src = `${el.dataset.base}${String(i + 1).padStart(2, '0')}${small}.webp`;
+			img.src = `${el.dataset.base}${String(i + 1).padStart(3, '0')}${small}.webp`;
 			await img.decode();
 			button.append(img);
 			pics[i] = img;
