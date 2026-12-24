@@ -44,18 +44,25 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   pictures are his phone snapshots, squared up, trimmed to the paper, and for three of them the lamp's yellow taken
   out. Better photos can replace them file for file. The table and pillows wait for Design; the giant feet are Unthink.
 
-- **Design** (`src/pages/off-the-clock/design.astro`): public since 2026-12-23. Two houses and a sketchbook.
+- **Design** (`src/pages/off-the-clock/design.astro`): public since 2026-12-23. Two houses, two cabins and a sketchbook.
   **Forest Avenue**: `Compare.astro` drags the architect's front elevation into the finished house. The drawing was stretched to
   the photo's perspective piece by piece, so the two line up. Then the plans with his handwriting (he confirmed it),
-  the back, the rooms, and a mosaic of his own details (`src/data/forest.ts`). The house number is painted out of the front
-  photo and cropped off the plans: keep it, and the town, off the site. Architect credited at his word: Drew Nelson,
-  WDN Architecture. The before photos are his to find; their spot shows on the dev server only. The room photos are from the 2019
+  the back, the rooms, and a mosaic of his own details (`src/data/forest.ts`). Keep the house number and the town out of the
+  words; numbers showing in photos are fine while the site isn't promoted (his say, 2026-12-23). Architect credited at his word: Drew Nelson,
+  WDN Architecture. He sent the before photos on 2026-12-23: the
+  front as he found it (a slider into the finished front), the new gable going up, and the ground floor at the studs. The room photos are from the 2019
   sale listing, photographer unknown.
   **The black house**: his Photoshop tests, on the photos they were made from. The wide "black" pictures are his mockups, not
-  photos of the finished house. The yard slider is his layered file over the untouched phone photo it came from, and the kitchen
-  slider the same. The house number is painted out of all of them. Never name its street or town here or on the site: he may
-  still live there. Not known: who took the 1983 print. The last picture, "And this one's a photo", is the real house in June
-  2025, from his Google Photos, its number painted out.
+  photos of the finished house. The yard mockup is a still beside the real garden; the tile slider is
+  his layered file over the photo it came from. Never name its street or town here or on the site: he may
+  still live there. Not known: who took the 1983 print. "And these are photos" slides from the real house in
+  May 2021 to June 2025, same spot. Then the rooms: kitchen, bedroom and bathroom slide; the living room, family room and front
+  hall sit side by side because they were shot from different spots. He sent these as finished pairs, but their old halves were
+  listing photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August 2020.
+  It closes on his night shot in the snow.
+  **The cabins** (his ask, 2026-12-23): the A-frame outside (July 2022 to June 2024) slides; two views of the room and the log
+  cabin's kitchen sit side by side. The pictures of the A-frame with a black ceiling are mockups: don't show them as finished.
+  Links to lakehuyckresort.com.
   **The sketchbook** (his idea, 2026-12-23: the finished photo shows how it was inspired by a sketch): six of his drawings beside
   the rooms as built. Three line up well enough to slide: the sketch was moved and scaled as one piece, never stretched, so
   what doesn't match is what changed. The drawings, fireplace and bath are from his Google Photos (search "pencil drawing of a room":
