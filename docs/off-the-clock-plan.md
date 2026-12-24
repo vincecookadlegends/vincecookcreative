@@ -58,7 +58,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   still live there. Not known: who took the 1983 print. "And these are photos" slides from the real house in
   May 2021 to June 2025, same spot. Then the rooms: kitchen, bedroom and bathroom slide; the living room, family room and front
   hall sit side by side because they were shot from different spots. He sent these as finished pairs, but their old halves were
-  listing photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August 2020.
+  listing-style photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August
+  2020. Asked about the photos, he said on 2026-12-23: "All photos were taken by me, just to confirm". The marked one stays out.
   It closes on his night shot in the snow.
   **The cabins** (his ask, 2026-12-23): the A-frame outside (July 2022 to June 2024) slides; two views of the room and the log
   cabin's kitchen sit side by side. The pictures of the A-frame with a black ceiling are mockups (he confirmed on 2026-12-23 that the ceiling is white): don't show them as finished.
