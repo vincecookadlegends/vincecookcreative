@@ -14,14 +14,14 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   columns and two columns with no holes. Any change means checking the last rows at both widths.
 - Himmafushi in the Maldives, with a woman beside him, is in. He has said yes to all the people in his own
   photos, from 2026-12-23 on.
-- **180°** (`src/components/Sky.astro`), his side-by-side idea: 30 skies joined into one, run by the time of day each was
-  taken (8:39 am to 9:15 pm, 2021 to 2025), with "Turn it over" to stand the upside-down half on its feet. Pictures in
-  `src/assets/photography/sky/` are scaled and trimmed a little so both horizons line up near 15% and 80% of the height;
-  a new one must be prepared the same way. Places and times in `src/data/sky.json`. The people in these pictures
-  are family or people he knows; he cleared all of them on 2026-12-23.
-  He has many more than 30, from around the world (his note, 2026-12-23). Google Photos has them, but its search only
-  reaches back to June 2023 and then stops answering. The way in: on his iPhone, Photos, Media Types, Panoramas, select
-  all, then AirDrop to the Mac or Save to Files in an iCloud Drive folder.
+- **180°** (`src/components/Sky.astro`), his side-by-side idea: 88 skies from 47 places joined into one, run by the time
+  of day each was taken (7:03 am to 8:56 pm, 2021 to 2026), with "Turn it over" to stand the upside-down half on its
+  feet and a slider to cross the day. He sent 527 pictures by AirDrop on 2026-12-23 (they are in his Downloads). His
+  rule: all one size, the wider ones over the thinner ones, and leave out what slipped in by accident. So every picture
+  in `src/assets/photography/sky/` is 978 × 2200, trimmed so both horizons sit near 17% and 80% of the height; a new one
+  must be prepared the same way. The thin early ones (Ronda, Barcelona, Mallorca, the Azores, Door County) are too narrow
+  for that size and are out. Places and times in `src/data/sky.json`. The people are family or people he knows; he
+  cleared all of them.
 - **Mexico, Italy, First days, Provence, Spain** (2008, 2005, 2005, 2004, 2003, by the cameras' own dates; Google's
   2007 is the upload date) are mosaics of everything in his albums of those names plus "some of my favorites", at his
   ask: put them all in and see. Only doubles of the same shot are out. Each trip's `story` and its pictures, in the

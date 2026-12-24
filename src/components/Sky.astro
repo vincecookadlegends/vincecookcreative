@@ -2,7 +2,7 @@
 // 180°: tall sweeps from the horizon behind Vince, over his head, to the one in front. Set side by side their
 // horizons line up, so the skies join into one and the world hangs off both edges. They run by time of day, so
 // scrolling sideways goes from morning to night. "Turn it over" stands the upside-down half on its feet.
-// Pictures are in src/assets/photography/sky, already lined up; places and times in src/data/sky.json.
+// Pictures are in src/assets/photography/sky, already lined up and all one size (978 × 2200); places and times in src/data/sky.json.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import data from '../data/sky.json';
@@ -32,6 +32,9 @@ const shots = data.map((s) => ({ ...s, src: files[`../assets/photography/sky/${s
 			</div>
 		</div>
 	</div>
+	<div class="wrap">
+		<input class="walk" type="range" min="0" max="1000" value="0" aria-label="Time of day" aria-valuetext={shots[0].time} />
+	</div>
 	<div class="foot wrap">
 		<p class="display time" aria-hidden="true">{shots[0].time}</p>
 		<p class="where" aria-hidden="true">{`${shots[0].place}, ${shots[0].year}`}</p>
@@ -50,6 +53,7 @@ const shots = data.map((s) => ({ ...s, src: files[`../assets/photography/sky/${s
 		const band = el.querySelector<HTMLElement>('.band')!;
 		const time = el.querySelector('.time')!;
 		const where = el.querySelector('.where')!;
+		const walk = el.querySelector<HTMLInputElement>('.walk')!;
 		const pics = [...band.querySelectorAll('img')];
 		const still = matchMedia('(prefers-reduced-motion: reduce)');
 		let over = false;
@@ -59,6 +63,7 @@ const shots = data.map((s) => ({ ...s, src: files[`../assets/photography/sky/${s
 		const day = () => (over ? max() - view.scrollLeft : view.scrollLeft) / Math.max(1, max());
 		let at = -1;
 		const read = () => {
+			if (document.activeElement !== walk || !walk.matches(':active')) walk.value = String(Math.round(day() * 1000));
 			// The reading point slides from the band's first edge to its last, so both ends get their turn.
 			const x = day() * band.offsetWidth;
 			let sum = 0;
@@ -68,8 +73,15 @@ const shots = data.map((s) => ({ ...s, src: files[`../assets/photography/sky/${s
 			at = i;
 			time.textContent = pics[i].dataset.time!;
 			where.textContent = pics[i].dataset.place!;
+			walk.setAttribute('aria-valuetext', `${pics[i].dataset.time}, ${pics[i].dataset.place}`);
 		};
 		view.addEventListener('scroll', read, { passive: true });
+
+		walk.addEventListener('input', () => {
+			const to = (Number(walk.value) / 1000) * max();
+			view.scrollLeft = over ? max() - to : to;
+			read();
+		});
 
 		const go = (way: number) =>
 			view.scrollBy({ left: way * view.clientWidth * 0.7, behavior: still.matches ? 'auto' : 'smooth' });
@@ -154,13 +166,45 @@ const shots = data.map((s) => ({ ...s, src: files[`../assets/photography/sky/${s
 		max-width: none;
 	}
 
+	/* A thin line from morning to night, to cross the day in one drag. */
+	.walk {
+		appearance: none;
+		display: block;
+		width: 100%;
+		height: 2.75rem;
+		margin: 0;
+		background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat;
+		cursor: grab;
+	}
+
+	.walk::-webkit-slider-thumb {
+		appearance: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		border: 0;
+		border-radius: 50%;
+		background: var(--yellow);
+	}
+
+	.walk::-moz-range-thumb {
+		width: 1.5rem;
+		height: 1.5rem;
+		border: 0;
+		border-radius: 50%;
+		background: var(--yellow);
+	}
+
+	.walk:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: -2px;
+	}
+
 	/* The clock sets the day; it, the place and the buttons share a baseline. */
 	.foot {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
 		column-gap: clamp(1rem, 2vw, 1.75rem);
 		align-items: baseline;
-		padding-top: clamp(0.8rem, 1.6vw, 1.4rem);
 	}
 
 	.foot p {
