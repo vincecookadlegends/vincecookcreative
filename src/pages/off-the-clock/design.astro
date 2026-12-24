@@ -1,7 +1,7 @@
 ---
 // Houses and things Vince designed. Forest Avenue: the architect's drawing, his ink on it, the house. The black house:
 // what he tried on a photo before he tried it on the house. Street numbers and towns stay off the site, and the black
-// house's street too. The sketchbook: his drawings of rooms, each beside the room as built (two houses, two cabins).
+// house's street too. The sketchbook: his drawings of rooms, each with the room as built (two houses, two cabins).
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
@@ -46,9 +46,15 @@ import sinkSketch from '../../assets/design/sketchbook/sink-sketch.jpg';
 import shelves from '../../assets/design/sketchbook/cabin-shelves.jpg';
 import shelvesSketch from '../../assets/design/sketchbook/cabin-shelves-sketch.jpg';
 import hearth from '../../assets/design/sketchbook/hearth.jpg';
+import hearthBefore from '../../assets/design/sketchbook/hearth-before.jpg';
+import hearthAfter from '../../assets/design/sketchbook/hearth-after.jpg';
 import hearthSketch from '../../assets/design/sketchbook/hearth-sketch.jpg';
-import vanity from '../../assets/design/sketchbook/vanity.jpg';
-import vanitySketch from '../../assets/design/sketchbook/vanity-sketch.jpg';
+import hearthBuilt from '../../assets/design/sketchbook/hearth-built.jpg';
+import cabinBathBefore from '../../assets/design/sketchbook/cabin-bath-before.jpg';
+import cabinBathAfter from '../../assets/design/sketchbook/cabin-bath-after.jpg';
+import cabinBathSketch from '../../assets/design/sketchbook/cabin-bath-sketch.jpg';
+import cabinBathBuilt from '../../assets/design/sketchbook/cabin-bath-built.jpg';
+import cabinShower from '../../assets/design/sketchbook/cabin-shower.jpg';
 
 type Shot = { src: ImageMetadata; alt: string };
 const plans: Shot[] = [
@@ -86,23 +92,53 @@ const drawn: { id: string; title: string; words: string; pair: Shot[] }[] = [
 			{ src: shelves, alt: 'The finished kitchen: a black fridge, wooden shelves of glasses on white paneling, and a sink under the sloping beam' },
 		],
 	},
+];
+// Rooms with a photo from before the work: old room to new across the page, then the sketch to the room beside a close-up.
+const rebuilt: {
+	id: string; title: string; words: string; focus: string; start: number;
+	room: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
+	sketch: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
+	close: Shot;
+}[] = [
 	{
 		id: 'stone',
 		title: 'Stone by\u00a0stone.',
-		words: 'A timber mantel, shelves on both sides and a hearth with its corners cut. I even drew the\u00a0rocks.',
-		pair: [
-			{ src: hearthSketch, alt: 'A pen sketch of a wood stove on a stone hearth, under a timber mantel with bookshelves either side' },
-			{ src: hearth, alt: 'The finished hearth: a wood stove burning in front of river stones, with a leather chair pulled up to it' },
-		],
+		words: 'This wall had a sofa and no fireplace. So I drew one: a timber mantel, shelves on both sides and, yes, every\u00a0rock.',
+		focus: '58% 50%',
+		start: 36,
+		room: {
+			before: hearthBefore,
+			after: hearthAfter,
+			alt: 'The cabin’s living room with a wood stove burning in a river stone fireplace, bookshelves either side and the lake outside',
+			label: 'Slide between the old living room and the one with the fireplace',
+		},
+		sketch: {
+			before: hearthSketch,
+			after: hearthBuilt,
+			alt: 'The finished fireplace: a timber mantel over river stones, a wood stove and shelves of books',
+			label: 'Slide between the sketch of the fireplace and the finished one',
+		},
+		close: { src: hearth, alt: 'The stove burning in front of the river stones, with a leather chair pulled up to it' },
 	},
 	{
 		id: 'herringbone',
 		title: 'Herringbone and\u00a0all.',
-		words: 'The heavy timber vanity, the window in the peak, the tile in the shower. It was all on one\u00a0page.',
-		pair: [
-			{ src: vanitySketch, alt: 'A green ink sketch of a bathroom under a pointed roof, with a timber vanity and a herringbone shower' },
-			{ src: vanity, alt: 'The finished bathroom: a timber vanity, round mirrors, windows in the peak and a herringbone tile shower' },
-		],
+		words: 'Out went the beige tub. The timber vanity and the herringbone shower were already on the\u00a0page.',
+		focus: '60% 50%',
+		start: 50,
+		room: {
+			before: cabinBathBefore,
+			after: cabinBathAfter,
+			alt: 'The cabin bathroom with a heavy timber vanity, two round mirrors and a glass shower in herringbone tile',
+			label: 'Slide between the old bathroom and the new one',
+		},
+		sketch: {
+			before: cabinBathSketch,
+			after: cabinBathBuilt,
+			alt: 'The finished vanity and shower, seen from the same side as the sketch',
+			label: 'Slide between the sketch of the bathroom and the finished one',
+		},
+		close: { src: cabinShower, alt: 'The shower straight on: gray and brown wood-look tile laid in a herringbone, behind glass' },
 	},
 ];
 // A row of pictures at one height, each whole.
@@ -376,6 +412,24 @@ const draft = import.meta.env.DEV;
 				{share(d.pair).map((s) => (
 					<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1800, 2200].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} /></div>
 				))}
+			</div>
+		</section>
+	))}
+
+	{rebuilt.map((r) => (
+		<section class="chapter" aria-labelledby={r.id}>
+			<div class="wrap">
+				<div class="head">
+					<h2 class="display" id={r.id}>{r.title}</h2>
+					<p>{r.words}</p>
+				</div>
+			</div>
+			<Compare {...r.room} wide="3 / 2" narrow="5 / 4" focus={r.focus} start={r.start} />
+			<div class="wrap">
+				<div class="row">
+					<div style="--grow:0.8"><Compare {...r.sketch} wide="4 / 5" narrow="4 / 5" focus="50% 50%" sizes="(min-width: 48rem) 36vw, 92vw" /></div>
+					<div style={`--grow:${r.close.src.width / r.close.src.height}`}><Image src={r.close.src} alt={r.close.alt} widths={[480, 800, 1200, 1800, 2200]} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} /></div>
+				</div>
 			</div>
 		</section>
 	))}

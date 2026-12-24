@@ -59,7 +59,9 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   **The sketchbook** (his idea, 2026-12-23: the finished photo shows how it was inspired by a sketch): six of his drawings beside
   the rooms as built. Three line up well enough to slide: the sketch was moved and scaled as one piece, never stretched, so
   what doesn't match is what changed. The drawings, fireplace and bath are from his Google Photos (search "pencil drawing of a room":
-  over 40), the cabin rooms from his cabin folder. One more pair is ready to add: the entry stairs with the picture window
+  over 40), the cabin rooms from his cabin folder on the Desktop. The stone fireplace and the herringbone bathroom (his ask,
+  2026-12-23) each have two sliders: the old room to the new one, from real photos of the same corner, and the sketch to the
+  finished room. The old photos were shifted to line up, nothing drawn in. One more pair is ready to add: the entry stairs with the picture window
   (Google Photos, search "white staircase entryway house").
 
 ## The idea
