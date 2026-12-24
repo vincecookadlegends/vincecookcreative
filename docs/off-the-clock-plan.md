@@ -6,14 +6,14 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 ## Built
 
 - **The film** (`src/components/Flip.astro`), his idea, second version (2026-12-23): a speed run. Every horizontal
-  picture shown whole and as he shot it, one after another, very fast. 152 frames in `public/flip/` (three digits, by date), two sizes; places
+  picture shown whole and as he shot it, one after another, very fast. 155 frames in `public/flip/` (three digits, by date), two sizes; places
   and years in `src/data/lying-down.json`. 170 ms a picture, and never under: more cuts than that can set off a
   seizure. It ends on the word POSSIBLE. The first version cut each picture so he never moved; he found the frames
   piling up odd, so don't go back to it. The video in `upload/flip/` (not in git) is still that first version.
-- **Mosaic**: 154 pictures in `src/assets/lying-down/`, same data file: he asked for all of them on 2026-12-24 ("Add them
+- **Mosaic**: 157 pictures in `src/assets/lying-down/`, same data file: he asked for all of them on 2026-12-24 ("Add them
   all and I'll cut later"). `wall` is the opening 37, picked and ordered by hand; `more` is the rest by date, behind the
-  "See all 154" button. In each list the big and tall tiles fill six columns and two columns with no holes: any cut means
-  checking the last rows at both widths. Two places are guesses to confirm with him: `somewhere-white` (October 2017) and
+  "See all 157" button. In each list the big and tall tiles fill six columns and two columns with no holes: any cut means
+  checking the last rows at both widths. `at-the-movies` is a real photo (his word, 2026-12-24). Two places are guesses to confirm with him: `somewhere-white` (October 2017) and
   `montevideo-crew`.
 - Himmafushi in the Maldives, with a woman beside him, is in. He has said yes to all the people in his own
   photos, from 2026-12-23 on.
