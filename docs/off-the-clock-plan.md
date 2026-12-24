@@ -1,7 +1,7 @@
 # Plan: "Off the clock" (Vince's own photography, art and design)
 
 Asked for by Vince on 2026-12-23. Status, same day: the opening page (flip film and mosaic) and Photography (Namibia,
-Army) are built, linked from the menu and the home page. 180° opens Photography. Art is public. Design is a draft. The words are Claude's drafts, for Vince to edit.
+Army) are built, linked from the menu and the home page. 180° opens Photography. Art and Design are public. The words are Claude's drafts, for Vince to edit.
 
 ## Built
 
@@ -44,7 +44,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   pictures are his phone snapshots, squared up, trimmed to the paper, and for three of them the lamp's yellow taken
   out. Better photos can replace them file for file. The table and pillows wait for Design; the giant feet are Unthink.
 
-- **Design** (`src/pages/off-the-clock/design.astro`, branch `design`): a draft, not public until Vince says so. Two houses and a sketchbook.
+- **Design** (`src/pages/off-the-clock/design.astro`): public since 2026-12-23. Two houses and a sketchbook.
   **Forest Avenue**: `Compare.astro` drags the architect's front elevation into the finished house. The drawing was stretched to
   the photo's perspective piece by piece, so the two line up. Then the plans with his handwriting (he confirmed it),
   the back, the rooms, and a mosaic of his own details (`src/data/forest.ts`). The house number is painted out of the front
