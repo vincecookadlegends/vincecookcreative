@@ -1,0 +1,302 @@
+---
+// Houses and things Vince designed. Forest Avenue is the first: the architect's drawing, his ink on it, the house.
+// The street number and the town stay off the site.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Compare from '../../components/Compare.astro';
+import Mosaic from '../../components/Mosaic.astro';
+import Viewer from '../../components/Viewer.astro';
+import { details } from '../../data/forest';
+import { link } from '../../lib/link';
+import front from '../../assets/design/forest/front.jpg';
+import frontDrawing from '../../assets/design/forest/front-drawing.png';
+import back from '../../assets/design/forest/back.jpg';
+import backDrawing from '../../assets/design/forest/back-drawing.png';
+import nailer from '../../assets/design/forest/plan-nailer.jpg';
+import planFront from '../../assets/design/forest/plan-front.jpg';
+import planSide from '../../assets/design/forest/plan-side.jpg';
+import porch from '../../assets/design/forest/porch.jpg';
+import roofDeck from '../../assets/design/forest/roof-deck.jpg';
+import kitchen from '../../assets/design/forest/kitchen.jpg';
+import living from '../../assets/design/forest/living.jpg';
+import dining from '../../assets/design/forest/dining.jpg';
+import bedroom from '../../assets/design/forest/bedroom.jpg';
+import blueBath from '../../assets/design/forest/blue-bath.jpg';
+import blackBath from '../../assets/design/forest/black-bath.jpg';
+import snow from '../../assets/design/forest/snow.jpg';
+import fire from '../../assets/design/forest/fire.jpg';
+
+type Shot = { src: ImageMetadata; alt: string };
+const plans: Shot[] = [
+	{ src: planFront, alt: 'The front of the house on the architect’s plan, with trim sizes written in pen over yellow highlighter' },
+	{ src: planSide, alt: 'The side of the house on the plan, its dormer and windows marked in yellow' },
+];
+const outside: Shot[] = [
+	{ src: porch, alt: 'Inside the screened porch, cedar to the peak, looking out at the garden' },
+	{ src: roofDeck, alt: 'A table and chairs on the roof deck, level with the treetops' },
+];
+const rooms: Shot[] = [
+	{ src: living, alt: 'The living room, with a fireplace, a grand piano and a coffered ceiling' },
+	{ src: dining, alt: 'The dining room, a long wooden table under a lantern' },
+];
+const baths: Shot[] = [
+	{ src: blueBath, alt: 'A bathroom with a shower in bright blue patterned tile and a double wooden vanity' },
+	{ src: blackBath, alt: 'A shower in black and white patterned tile with brass fittings' },
+];
+// A row of pictures at one height, each whole.
+const share = (list: Shot[]) => list.map((s) => ({ ...s, grow: s.src.width / s.src.height }));
+// The spot for his before photos, and the numbers on the details, show only on the dev server.
+const draft = import.meta.env.DEV;
+---
+
+<Base title="Design" description="A house Vince Cook designed, from the drawing to the drawer pulls.">
+	<header class="page-head wrap">
+		<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a></p>
+		<h1>You can’t live in a&nbsp;drawing.</h1>
+	</header>
+
+	<Compare
+		before={frontDrawing}
+		after={front}
+		alt="A gray three-story house with white trim, a deep front porch and an iron balcony under the gable"
+		label="Slide between the drawing and the finished house"
+	/>
+
+	<section class="intro wrap" aria-labelledby="forest">
+		<h2 class="display" id="forest">Forest Avenue</h2>
+		<div>
+			<p>I took an old house down to the studs and designed it back up, from the siding to the drawer&nbsp;pulls.</p>
+			<p class="credit">
+				Design: Vince Cook<br />
+				Architect: Drew Nelson, WDN&nbsp;Architecture
+			</p>
+		</div>
+	</section>
+
+	<section class="chapter wrap" aria-labelledby="pen">
+		<div class="head">
+			<h2 class="display" id="pen">First, the&nbsp;pen.</h2>
+			<p>The drawings are the architect’s. The ink is mine. The nail gun kept the page from blowing&nbsp;away.</p>
+		</div>
+		<Image
+			src={nailer}
+			alt="Architect’s plans covered in handwritten notes and yellow highlighter, held down by a plank and a nail gun"
+			widths={[640, 1080, 1600, 2028]}
+			sizes="(min-width: 100rem) 93rem, 92vw"
+			quality={84}
+		/>
+		<div class="row">
+			{share(plans).map((s) => (
+				<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1800]} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} /></div>
+			))}
+		</div>
+	</section>
+
+	{
+		draft && (
+			<section class="chapter wrap">
+				<div class="to-come">
+					<p class="display">Down to the&nbsp;studs.</p>
+					<p>Your before photos go here. This spot shows only on the draft.</p>
+				</div>
+			</section>
+		)
+	}
+
+	<section class="chapter wrap" aria-labelledby="back">
+		<div class="head">
+			<h2 class="display" id="back">Out back, it&nbsp;grew.</h2>
+			<p>A screened porch, a deck, and one more deck up on the&nbsp;roof.</p>
+		</div>
+		<div class="row">
+			{share([
+				{ src: backDrawing, alt: 'The architect’s drawing of the back of the house' },
+				{ src: back, alt: 'The finished back of the house, with wide cedar steps, a pergola and a screened porch' },
+			]).map((s) => (
+				<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1780, 1920].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 66vw, 92vw" quality={84} /></div>
+			))}
+		</div>
+		<div class="row">
+			{share(outside).map((s) => (
+				<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1900]} sizes="(min-width: 48rem) 48vw, 92vw" quality={82} /></div>
+			))}
+		</div>
+	</section>
+
+	<section class="chapter" aria-labelledby="rooms">
+		<div class="wrap">
+			<div class="head">
+				<h2 class="display" id="rooms">Then, the&nbsp;rooms.</h2>
+				<p>Coffered ceilings, a copper hood, light from the roof, and tile that isn’t&nbsp;shy.</p>
+			</div>
+			<Image src={kitchen} alt="The kitchen, with a long white island, black tile, a copper hood and lamps on black iron" widths={[640, 1080, 1600, 1920]} sizes="(min-width: 100rem) 93rem, 92vw" quality={84} />
+			<div class="row">
+				{share(rooms).map((s) => (
+					<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1900]} sizes="(min-width: 48rem) 48vw, 92vw" quality={82} /></div>
+				))}
+			</div>
+			<Image class="again" src={bedroom} alt="The bedroom under the roof, with skylights and doors to the roof deck" widths={[640, 1080, 1600, 1920]} sizes="(min-width: 100rem) 93rem, 92vw" quality={84} />
+			<div class="row">
+				{share(baths).map((s) => (
+					<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1900]} sizes="(min-width: 48rem) 48vw, 92vw" quality={82} /></div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="chapter" aria-labelledby="inch">
+		<div class="wrap">
+			<div class="head">
+				<h2 class="display" id="inch">Every last&nbsp;inch.</h2>
+				<p>The tile, the brass, the copper, the trim. I&nbsp;shot all of these in one&nbsp;day.</p>
+			</div>
+		</div>
+		<Mosaic of="design" dir="forest/details" pictures={details} numbers={draft} />
+	</section>
+
+	<section class="end" aria-label="The house, lived in">
+		<div class="row wrap">
+			{share([
+				{ src: snow, alt: 'The house in deep snow, trees white all around it' },
+				{ src: fire, alt: 'A fire burning in a stone ring in the garden at night, the porch glowing behind it' },
+			]).map((s) => (
+				<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1900]} sizes="(min-width: 48rem) 48vw, 92vw" quality={84} /></div>
+			))}
+		</div>
+		<div class="answer">
+			<p class="display wrap">Now you&nbsp;can.</p>
+		</div>
+	</section>
+
+	<Viewer />
+</Base>
+
+<style>
+	.page-head {
+		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
+	}
+
+	.label a {
+		text-decoration: none;
+	}
+
+	.label a:hover {
+		text-decoration: underline;
+	}
+
+	/* Twelve columns: headlines start on the first, words on the ninth, sharing a last baseline. */
+	.intro,
+	.head {
+		display: grid;
+		gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
+	}
+
+	.intro {
+		padding-top: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.intro h2 {
+		font-size: clamp(2.8rem, 8vw, 7.8rem);
+	}
+
+	.intro p,
+	.head p {
+		margin: 0;
+	}
+
+	.intro .credit {
+		margin-top: 1.25rem;
+		font-weight: 600;
+	}
+
+	.chapter {
+		overflow-x: clip;
+		margin-top: clamp(4.5rem, 10vw, 9rem);
+	}
+
+	.head {
+		padding-top: clamp(1rem, 2vw, 1.75rem);
+		border-top: 4px solid var(--ink);
+		margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+	}
+
+	.head h2 {
+		font-size: clamp(2.2rem, 5.2vw, 4.9rem);
+	}
+
+	.chapter img,
+	.end img {
+		width: 100%;
+	}
+
+	.row,
+	.again {
+		margin-top: clamp(0.75rem, 1.4vw, 1.25rem);
+	}
+
+	.row {
+		display: grid;
+		gap: clamp(0.75rem, 1.4vw, 1.25rem);
+	}
+
+	.to-come {
+		padding: clamp(3rem, 9vw, 8rem) var(--gutter);
+		border: 3px dashed var(--rule);
+		color: var(--quiet);
+		text-align: center;
+	}
+
+	.to-come p {
+		margin: 0;
+	}
+
+	.to-come .display {
+		margin-bottom: 1.25rem;
+		font-size: clamp(2.2rem, 5.2vw, 4.9rem);
+	}
+
+	.end {
+		margin-top: clamp(4.5rem, 10vw, 9rem);
+	}
+
+	.answer {
+		margin-top: clamp(0.75rem, 1.4vw, 1.25rem);
+		padding-block: clamp(3.5rem, 9vw, 8rem);
+		background: var(--yellow);
+		color: #000;
+	}
+
+	.answer p {
+		margin-block: 0;
+		font-size: clamp(3.4rem, 12vw, 12rem);
+	}
+
+	@media (min-width: 48rem) {
+		.intro,
+		.head {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			align-items: last baseline;
+		}
+
+		.intro h2,
+		.head h2 {
+			grid-column: 1 / 9;
+		}
+
+		.intro div,
+		.head p {
+			grid-column: 9 / -1;
+		}
+
+		/* One height, whatever the shapes. */
+		.row {
+			display: flex;
+		}
+
+		.row div {
+			flex: var(--grow) 1 0;
+			min-width: 0;
+		}
+	}
+</style>

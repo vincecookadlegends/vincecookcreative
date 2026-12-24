@@ -1,0 +1,114 @@
+---
+// Two pictures in the same place, with a line to drag across: the first shows left of it, the second right of it.
+// It is a range input underneath, so arrow keys and screen readers work too.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	before: ImageMetadata;
+	after: ImageMetadata;
+	alt: string;
+	/** Read out for the slider. */
+	label: string;
+}
+const { before, after, alt, label } = Astro.props;
+const sizes = '(max-width: 47.99rem) 215vw, 100vw';
+---
+
+<div class="compare" style="--at:50%">
+	<Image src={after} {alt} widths={[960, 1440, 1920]} {sizes} quality={84} loading="eager" />
+	<Image class="before" src={before} alt="" widths={[960, 1440, 1920, 2880, 3840]} {sizes} quality={86} loading="eager" />
+	<input type="range" min="0" max="100" step="0.5" value="50" aria-label={label} />
+	<span class="line" aria-hidden="true"><span>↔</span></span>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.compare').forEach((box) => {
+		const input = box.querySelector('input')!;
+		const set = () => box.style.setProperty('--at', `${input.value}%`);
+		input.addEventListener('input', set);
+		set();
+	});
+</script>
+
+<style>
+	.compare {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background: #fff;
+	}
+
+	.compare img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 61% 50%;
+	}
+
+	/* A pixel over, so no hairline of the picture under it shows at the edge. */
+	.compare .before {
+		inset: -1px;
+		width: calc(100% + 2px);
+		height: calc(100% + 2px);
+		max-width: none;
+		clip-path: inset(0 calc(100% - var(--at)) 0 0);
+	}
+
+	input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: ew-resize;
+		touch-action: pan-y;
+	}
+
+	.line {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: var(--at);
+		width: 4px;
+		margin-left: -2px;
+		background: var(--yellow);
+		pointer-events: none;
+	}
+
+	.line span {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		border-radius: 50%;
+		background: var(--yellow);
+		color: #000;
+		font-size: 1.5rem;
+		font-weight: 700;
+		transform: translate(-50%, -50%);
+	}
+
+	input:focus-visible + .line span {
+		outline: 3px solid #000;
+		outline-offset: 3px;
+	}
+
+	/* On a phone the pictures lose their empty sides, not the house. */
+	@media (max-width: 47.99rem) {
+		.compare {
+			aspect-ratio: 6 / 5;
+		}
+
+		.line span {
+			width: 3rem;
+			height: 3rem;
+		}
+	}
+</style>
