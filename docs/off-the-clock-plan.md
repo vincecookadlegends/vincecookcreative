@@ -44,7 +44,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   pictures are his phone snapshots, squared up, trimmed to the paper, and for three of them the lamp's yellow taken
   out. Better photos can replace them file for file. The table and pillows wait for Design; the giant feet are Unthink.
 
-- **Design** (`src/pages/off-the-clock/design.astro`, branch `design`): a draft, not public until Vince says so. Two houses.
+- **Design** (`src/pages/off-the-clock/design.astro`, branch `design`): a draft, not public until Vince says so. Two houses and a sketchbook.
   **Forest Avenue**: `Compare.astro` drags the architect's front elevation into the finished house. The drawing was stretched to
   the photo's perspective piece by piece, so the two line up. Then the plans with his handwriting (he confirmed it),
   the back, the rooms, and a mosaic of his own details (`src/data/forest.ts`). The house number is painted out of the front
@@ -54,7 +54,13 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   **The black house**: his Photoshop tests, on the photos they were made from. The wide "black" pictures are his mockups, not
   photos of the finished house. The yard slider is his layered file over the untouched phone photo it came from, and the kitchen
   slider the same. The house number is painted out of all of them. Never name its street or town here or on the site: he may
-  still live there. Not known: how much of the yard was built, who took the 1983 print.
+  still live there. Not known: who took the 1983 print. The last picture, "And this one's a photo", is the real house in June
+  2025, from his Google Photos, its number painted out.
+  **The sketchbook** (his idea, 2026-12-23: the finished photo shows how it was inspired by a sketch): six of his drawings beside
+  the rooms as built. Three line up well enough to slide: the sketch was moved and scaled as one piece, never stretched, so
+  what doesn't match is what changed. The drawings, fireplace and bath are from his Google Photos (search "pencil drawing of a room":
+  over 40), the cabin rooms from his cabin folder. One more pair is ready to add: the entry stairs with the picture window
+  (Google Photos, search "white staircase entryway house").
 
 ## The idea
 

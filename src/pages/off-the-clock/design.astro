@@ -1,7 +1,7 @@
 ---
 // Houses and things Vince designed. Forest Avenue: the architect's drawing, his ink on it, the house. The black house:
 // what he tried on a photo before he tried it on the house. Street numbers and towns stay off the site, and the black
-// house's street too.
+// house's street too. The sketchbook: his drawings of rooms, each beside the room as built (two houses, two cabins).
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
@@ -36,6 +36,19 @@ import yardAfter from '../../assets/design/black-house/yard-after.jpg';
 import kitchenBare from '../../assets/design/black-house/kitchen-bare.jpg';
 import kitchenTiled from '../../assets/design/black-house/kitchen-tiled.jpg';
 import hood from '../../assets/design/black-house/hood.jpg';
+import finished from '../../assets/design/black-house/finished.jpg';
+import fireplace from '../../assets/design/sketchbook/fireplace.jpg';
+import fireplaceSketch from '../../assets/design/sketchbook/fireplace-sketch.jpg';
+import bath from '../../assets/design/sketchbook/bath.jpg';
+import bathSketch from '../../assets/design/sketchbook/bath-sketch.jpg';
+import sink from '../../assets/design/sketchbook/sink.jpg';
+import sinkSketch from '../../assets/design/sketchbook/sink-sketch.jpg';
+import shelves from '../../assets/design/sketchbook/cabin-shelves.jpg';
+import shelvesSketch from '../../assets/design/sketchbook/cabin-shelves-sketch.jpg';
+import hearth from '../../assets/design/sketchbook/hearth.jpg';
+import hearthSketch from '../../assets/design/sketchbook/hearth-sketch.jpg';
+import vanity from '../../assets/design/sketchbook/vanity.jpg';
+import vanitySketch from '../../assets/design/sketchbook/vanity-sketch.jpg';
 
 type Shot = { src: ImageMetadata; alt: string };
 const plans: Shot[] = [
@@ -62,19 +75,50 @@ const tests: (Shot & { note: string })[] = [
 	{ src: testWhite, note: 'Test one: white trim', alt: 'A photo of the house retouched to black walls with white trim' },
 	{ src: testBlack, note: 'Test two: black everything', alt: 'The same photo with the trim, railing and window frames retouched dark too' },
 ];
+// Drawing and room, side by side; the ones that line up get a slider instead.
+const drawn: { id: string; title: string; words: string; pair: Shot[] }[] = [
+	{
+		id: 'wall',
+		title: '“Drywall, paneling or\u00a0tile?”',
+		words: 'I asked the page. Paneling\u00a0won.',
+		pair: [
+			{ src: shelvesSketch, alt: 'A pen sketch of a tall fridge, two shelves and a sink under a sloping beam, with the note “Drywall, paneling or tile?”' },
+			{ src: shelves, alt: 'The finished kitchen: a black fridge, wooden shelves of glasses on white paneling, and a sink under the sloping beam' },
+		],
+	},
+	{
+		id: 'stone',
+		title: 'Stone by\u00a0stone.',
+		words: 'A timber mantel, shelves on both sides and a hearth with its corners cut. I even drew the\u00a0rocks.',
+		pair: [
+			{ src: hearthSketch, alt: 'A pen sketch of a wood stove on a stone hearth, under a timber mantel with bookshelves either side' },
+			{ src: hearth, alt: 'The finished hearth: a wood stove burning in front of river stones, with a leather chair pulled up to it' },
+		],
+	},
+	{
+		id: 'herringbone',
+		title: 'Herringbone and\u00a0all.',
+		words: 'The heavy timber vanity, the window in the peak, the tile in the shower. It was all on one\u00a0page.',
+		pair: [
+			{ src: vanitySketch, alt: 'A green ink sketch of a bathroom under a pointed roof, with a timber vanity and a herringbone shower' },
+			{ src: vanity, alt: 'The finished bathroom: a timber vanity, round mirrors, windows in the peak and a herringbone tile shower' },
+		],
+	},
+];
 // A row of pictures at one height, each whole.
 const share = <T extends Shot>(list: T[]) => list.map((s) => ({ ...s, grow: s.src.width / s.src.height }));
 // The spot for his before photos, and the numbers on the details, show only on the dev server.
 const draft = import.meta.env.DEV;
 ---
 
-<Base title="Design" description="Two houses Vince Cook designed, from the drawing to the drawer pulls.">
+<Base title="Design" description="Houses and rooms Vince Cook designed, from the drawing to the drawer pulls.">
 	<header class="page-head wrap">
 		<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a></p>
 		<h1>You can’t live in a&nbsp;drawing.</h1>
 		<ul class="jump" role="list">
 			<li><a href="#forest">Forest Avenue</a></li>
 			<li><a href="#black">The black house</a></li>
+			<li><a href="#sketchbook">The sketchbook</a></li>
 		</ul>
 	</header>
 
@@ -263,6 +307,78 @@ const draft = import.meta.env.DEV;
 			focus="64% 50%"
 		/>
 	</section>
+
+	<section class="chapter wrap" aria-labelledby="real">
+		<div class="head">
+			<h2 class="display" id="real">And this one’s a&nbsp;photo.</h2>
+			<p>June 2025. No layers, just&nbsp;paint.</p>
+		</div>
+		<Image src={finished} alt="The finished house in black with white trim, a white balcony and pergola, planters in bloom and a stone path to a dark glazed door" widths={[640, 1080, 1600, 2400]} sizes="(min-width: 100rem) 93rem, 92vw" quality={84} />
+	</section>
+
+	<section class="next" aria-labelledby="sketchbook">
+		<div class="intro wrap">
+			<h2 class="display" id="sketchbook">The sketchbook</h2>
+			<p>I draw the room before I build it. Slide from the ink to the real&nbsp;thing.</p>
+		</div>
+		<Compare
+			before={fireplaceSketch}
+			after={fireplace}
+			alt="The finished living room: a dark gray fireplace wall with bookcases, stacked firewood and two globe lamps"
+			label="Slide between the sketch of the fireplace wall and the finished one"
+			narrow="4 / 3"
+			focus="50% 42%"
+		/>
+	</section>
+
+	<section class="chapter" aria-labelledby="blue">
+		<div class="wrap">
+			<div class="head">
+				<h2 class="display" id="blue">Drawn in blue, built in&nbsp;black.</h2>
+				<p>The tub under the arch, the tall tap, the shelves down the wall. It’s all&nbsp;there.</p>
+			</div>
+		</div>
+		<Compare
+			before={bathSketch}
+			after={bath}
+			alt="The finished bathroom, walls black, a white tub under an arched window with a ring of lamps above it"
+			label="Slide between the sketch of the bathroom and the finished one"
+			wide="3 / 2"
+			narrow="4 / 3"
+			focus="50% 60%"
+		/>
+	</section>
+
+	<section class="chapter" aria-labelledby="lamp">
+		<div class="wrap">
+			<div class="head">
+				<h2 class="display" id="lamp">Lamp for&nbsp;lamp.</h2>
+				<p>Two lamps over the window, shelves on both sides, a tall fridge at the&nbsp;end.</p>
+			</div>
+		</div>
+		<Compare
+			before={sinkSketch}
+			after={sink}
+			alt="The finished cabin kitchen: white tile, two black lamps over a wooden window, open shelves and a black fridge"
+			label="Slide between the sketch of the kitchen wall and the finished one"
+			narrow="4 / 3"
+			focus="50% 45%"
+		/>
+	</section>
+
+	{drawn.map((d) => (
+		<section class="chapter wrap" aria-labelledby={d.id}>
+			<div class="head">
+				<h2 class="display" id={d.id}>{d.title}</h2>
+				<p>{d.words}</p>
+			</div>
+			<div class="row">
+				{share(d.pair).map((s) => (
+					<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1800, 2200].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} /></div>
+				))}
+			</div>
+		</section>
+	))}
 
 	<Viewer />
 </Base>
