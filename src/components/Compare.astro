@@ -10,15 +10,34 @@ interface Props {
 	alt: string;
 	/** Read out for the slider. */
 	label: string;
+	/** Shape on a wide screen and on a phone, and which part of the pictures stays in view when they are trimmed. */
+	wide?: string;
+	narrow?: string;
+	focus?: string;
+	sizes?: string;
+	/** Where the line starts, in percent. */
+	start?: number;
+	loading?: 'eager' | 'lazy';
 }
-const { before, after, alt, label } = Astro.props;
-const sizes = '(max-width: 47.99rem) 215vw, 100vw';
+const {
+	before,
+	after,
+	alt,
+	label,
+	wide = '16 / 9',
+	narrow = '6 / 5',
+	focus = '61% 50%',
+	sizes = '(max-width: 47.99rem) 215vw, 100vw',
+	start = 50,
+	loading = 'lazy',
+} = Astro.props;
+const widths = (most: number) => [640, 960, 1440, 1920, 2880, 3840].filter((w) => w <= most);
 ---
 
-<div class="compare" style="--at:50%">
-	<Image src={after} {alt} widths={[960, 1440, 1920]} {sizes} quality={84} loading="eager" />
-	<Image class="before" src={before} alt="" widths={[960, 1440, 1920, 2880, 3840]} {sizes} quality={86} loading="eager" />
-	<input type="range" min="0" max="100" step="0.5" value="50" aria-label={label} />
+<div class="compare" style={`--at:${start}%;--wide:${wide};--narrow:${narrow};--focus:${focus}`}>
+	<Image src={after} {alt} widths={widths(after.width)} {sizes} quality={84} {loading} />
+	<Image class="before" src={before} alt="" widths={widths(before.width)} {sizes} quality={86} {loading} />
+	<input type="range" min="0" max="100" step="0.5" value={start} aria-label={label} />
 	<span class="line" aria-hidden="true"><span>↔</span></span>
 </div>
 
@@ -34,7 +53,7 @@ const sizes = '(max-width: 47.99rem) 215vw, 100vw';
 <style>
 	.compare {
 		position: relative;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: var(--wide);
 		overflow: hidden;
 		background: #fff;
 	}
@@ -45,7 +64,7 @@ const sizes = '(max-width: 47.99rem) 215vw, 100vw';
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		object-position: 61% 50%;
+		object-position: var(--focus);
 	}
 
 	/* A pixel over, so no hairline of the picture under it shows at the edge. */
@@ -103,7 +122,7 @@ const sizes = '(max-width: 47.99rem) 215vw, 100vw';
 	/* On a phone the pictures lose their empty sides, not the house. */
 	@media (max-width: 47.99rem) {
 		.compare {
-			aspect-ratio: 6 / 5;
+			aspect-ratio: var(--narrow);
 		}
 
 		.line span {

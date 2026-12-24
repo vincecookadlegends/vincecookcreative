@@ -44,13 +44,17 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   pictures are his phone snapshots, squared up, trimmed to the paper, and for three of them the lamp's yellow taken
   out. Better photos can replace them file for file. The table and pillows wait for Design; the giant feet are Unthink.
 
-- **Design** (`src/pages/off-the-clock/design.astro`, branch `design`): a draft, not public until Vince says so. One house,
-  Forest Avenue: `Compare.astro` drags the architect's front elevation into the finished house. The drawing was stretched to
+- **Design** (`src/pages/off-the-clock/design.astro`, branch `design`): a draft, not public until Vince says so. Two houses.
+  **Forest Avenue**: `Compare.astro` drags the architect's front elevation into the finished house. The drawing was stretched to
   the photo's perspective piece by piece, so the two line up. Then the plans with his handwriting (he confirmed it),
   the back, the rooms, and a mosaic of his own details (`src/data/forest.ts`). The house number is painted out of the front
   photo and cropped off the plans: keep it, and the town, off the site. Architect credited at his word: Drew Nelson,
   WDN Architecture. The before photos are his to find; their spot shows on the dev server only. The room photos are from the 2019
-  sale listing, photographer unknown. Next: the house on Church Road, which has a real before (1983) and after.
+  sale listing, photographer unknown.
+  **The black house**: his Photoshop tests, on the photos they were made from. The wide "black" pictures are his mockups, not
+  photos of the finished house. The yard slider is his layered file over the untouched phone photo it came from, and the kitchen
+  slider the same. The house number is painted out of all of them. Never name its street or town here or on the site: he may
+  still live there. Not known: how much of the yard was built, who took the 1983 print.
 
 ## The idea
 
