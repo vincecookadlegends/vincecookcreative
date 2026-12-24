@@ -61,7 +61,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   listing photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August 2020.
   It closes on his night shot in the snow.
   **The cabins** (his ask, 2026-12-23): the A-frame outside (July 2022 to June 2024) slides; two views of the room and the log
-  cabin's kitchen sit side by side. The pictures of the A-frame with a black ceiling are mockups: don't show them as finished.
+  cabin's kitchen sit side by side. The pictures of the A-frame with a black ceiling are mockups (he confirmed on 2026-12-23 that the ceiling is white): don't show them as finished.
   Links to lakehuyckresort.com.
   **The sketchbook** (his idea, 2026-12-23: the finished photo shows how it was inspired by a sketch): six of his drawings beside
   the rooms as built. Three line up well enough to slide: the sketch was moved and scaled as one piece, never stretched, so
