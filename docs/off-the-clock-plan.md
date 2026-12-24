@@ -38,6 +38,12 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   Africa; he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
   finds the rest.
 
+- **Art** (`src/pages/off-the-clock/art.astro`, branch `art`): a draft, not public until Vince says so. Ten pieces,
+  hung in rows, each whole with a label. Order, titles and years are in `src/data/art.ts`: only what he wrote on the
+  piece or tells us, never invented. The dev server shows numbers and the missing titles; the public site doesn't. The
+  pictures are his phone snapshots, squared up, trimmed to the paper, and for three of them the lamp's yellow taken
+  out. Better photos can replace them file for file. The table and pillows wait for Design; the giant feet are Unthink.
+
 ## The idea
 
 One new menu item, "Off the clock", holding the work nobody hired him for. One item rather than
