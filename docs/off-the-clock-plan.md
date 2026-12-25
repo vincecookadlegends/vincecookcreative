@@ -75,6 +75,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   **The cabins** (his ask, 2026-12-23): the A-frame outside (July 2022 to August 2024, the canoe hung between the windows) slides, the old photo
   leveled and laid onto the new one; two views of the room and the log
   cabin's kitchen sit side by side. The pictures of the A-frame with a black ceiling are mockups (he confirmed on 2026-12-23 that the ceiling is white): don't show them as finished.
+  The loft "after" is his own pick (2026-12-25): it faces the loft straight on, like the before. The dusk one it replaced was "not my favorite".
   On 2026-12-24 he asked for romantic afters over matched ones: lamps, fall light, better angles. The log kitchen's after
   shows the wood-paneled ceiling. Links to lakehuyckresort.com.
   **Numbers** (his ask, 2026-12-25): the houses are projects, so each opens with 01, 02, 03 beside its name under a rule heavier than the
