@@ -75,6 +75,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   cabin's kitchen sit side by side. The pictures of the A-frame with a black ceiling are mockups (he confirmed on 2026-12-23 that the ceiling is white): don't show them as finished.
   On 2026-12-24 he asked for romantic afters over matched ones: lamps, fall light, better angles. The log kitchen's after
   shows the wood-paneled ceiling. Links to lakehuyckresort.com.
+  **Numbers** (his ask, 2026-12-25): the houses are projects, so each opens with 01, 02, 03 beside its name under a rule heavier than the
+  rooms get, and the links at the top carry the same numbers. A new house takes the next one. The sketchbook isn't a project: same rule, no number.
   **The sketchbook** (his idea, 2026-12-23: the finished photo shows how it was inspired by a sketch): six of his drawings beside
   the rooms as built. Three line up well enough to slide: the sketch was moved and scaled as one piece (since 2026-12-24 the
   fireplace and kitchen sketches are also widened or narrowed by up to 15% to fit the new photos), so what doesn't match is what changed. The drawings, fireplace and bath are from his Google Photos (search "pencil drawing of a room":
