@@ -75,6 +75,46 @@ const camp: Shot[] = [
 	{ src: nets, alt: 'Three girls on the dock with nets, looking into the lily pads' },
 	{ src: dogs, alt: 'Two dogs with their paws up on the side of a boat, watching the sun go down' },
 ];
+// His logos and woodcuts (he confirmed on 2026-12-25 that he designed them).
+const art = import.meta.glob<{ default: ImageMetadata }>('../../assets/huyck/{badges,mugs,woodcuts}/*', { eager: true });
+const from = (dir: string, list: [string, string][]): Shot[] =>
+	list.map(([file, alt]) => ({ src: art[`../../assets/huyck/${dir}/${file}`].default, alt }));
+const badges = from('badges', [
+	['a-frame.png', 'Logo with the A-frame among pine trees'],
+	['log-cabin.png', 'Logo with the log cabin'],
+	['campfire.png', 'Logo with a campfire'],
+	['lantern.png', 'Logo with a camp lantern'],
+	['smore.png', 'Logo with a s’more'],
+	['pinecone.png', 'Logo with a pinecone'],
+	['paddles.png', 'Logo with two crossed paddles'],
+	['kayak.png', 'Logo with a kayak and paddle'],
+	['fish.png', 'Logo with a leaping fish'],
+	['old-cabin.png', 'Logo with a small cabin, smoke curling from its chimney'],
+	['arrowhead.png', 'Logo inside a black arrowhead'],
+	['arrows.png', 'Logo between four arrows'],
+]);
+const mugs = from('mugs', [
+	['a-frame.jpg', 'A speckled red camp mug with the A-frame logo, on a dock post by the lake'],
+	['arrows.jpg', 'The same mug with the arrows logo'],
+	['paddles.jpg', 'The same mug with the paddles logo'],
+	['log-cabin.jpg', 'The same mug with a cabin logo'],
+	['smore.jpg', 'The same mug with the s’more logo'],
+	['arrowhead.jpg', 'The same mug with the arrowhead logo'],
+]);
+const woodcuts = from('woodcuts', [
+	['lake.jpg', 'Woodcut of a dock between tall pines, with canoes on the lake'],
+	['deck.jpg', 'Woodcut of the sunset deck'],
+	['campfire.jpg', 'Woodcut of two chairs at a campfire'],
+	['fish.jpg', 'Woodcut of a bass leaping for a lure'],
+	['kayaks.jpg', 'Woodcut of a kayak and a paddleboard'],
+	['dog.jpg', 'Woodcut of a dog with its tongue out'],
+	['beach.jpg', 'Woodcut of a beach umbrella and a dock'],
+	['shower.jpg', 'Woodcut of the outdoor shower'],
+	['kitchen.jpg', 'Woodcut of a kitchen'],
+	['charger.jpg', 'Woodcut of an electric car charger'],
+	['tv.jpg', 'Woodcut of a television'],
+	['wifi.jpg', 'Woodcut of a laptop with a wifi signal'],
+]);
 const share = <T extends Shot>(list: T[]) => list.map((s) => ({ ...s, grow: s.src.width / s.src.height }));
 const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => w <= s.width);
 ---
@@ -182,6 +222,29 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		</div>
 	</section>
 
+	<section class="chapter wrap" aria-labelledby="badges">
+		<div class="head">
+			<h2 class="display" id="badges">Every camp needs&nbsp;badges.</h2>
+			<p>So I designed a dozen logos instead of one. Six of them went on mugs, and every guest takes one&nbsp;home.</p>
+		</div>
+		<ul class="grid six" role="list">
+			{badges.map((s) => <li><Image src={s.src} alt={s.alt} widths={[240, 400, 700]} sizes="(min-width: 48rem) 15vw, 30vw" quality={86} /></li>)}
+		</ul>
+		<ul class="grid three again" role="list">
+			{mugs.map((s) => <li><Image src={s.src} alt={s.alt} widths={[400, 800, 1200, 1600]} sizes="(min-width: 48rem) 31vw, 46vw" quality={84} /></li>)}
+		</ul>
+	</section>
+
+	<section class="chapter wrap" aria-labelledby="woodcuts">
+		<div class="head">
+			<h2 class="display" id="woodcuts">Cut from the same&nbsp;wood.</h2>
+			<p>Then a woodcut for everything there is to do at the lake. Even the wifi&nbsp;got&nbsp;one.</p>
+		</div>
+		<ul class="grid four" role="list">
+			{woodcuts.map((s) => <li><Image src={s.src} alt={s.alt} widths={[400, 800, 1200]} sizes="(min-width: 48rem) 23vw, 46vw" quality={86} /></li>)}
+		</ul>
+	</section>
+
 	<section class="chapter wrap last" aria-labelledby="lantern">
 		<div class="head">
 			<h2 class="display" id="lantern">“We’ll leave the lantern&nbsp;on.”</h2>
@@ -255,6 +318,32 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		gap: clamp(0.75rem, 1.4vw, 1.25rem);
 	}
 
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(0.75rem, 1.4vw, 1.25rem);
+		margin-bottom: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.grid:not(.again) {
+		margin-top: 0;
+	}
+
+	.grid img {
+		display: block;
+		width: 100%;
+	}
+
+	.six {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.four {
+		gap: clamp(1.5rem, 3vw, 2.75rem);
+	}
+
 	figure {
 		margin: 0;
 	}
@@ -298,6 +387,18 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		.intro > :last-child,
 		.head p {
 			grid-column: 9 / -1;
+		}
+
+		.six {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+
+		.three {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.four {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 
 		/* One height, whatever the shapes. */
