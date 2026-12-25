@@ -87,6 +87,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   second, the sketch to the finished one straight on. The bathroom sketch stands on its own beside the vanity and the shower:
   a second slider there repeated the first (his note, 2026-12-24). Never use one after photo twice on the page.
   "Now you can." sits right under the opening drawing, where it answers the headline (his note, 2026-12-24). The old photos were shifted to line up, nothing drawn in.
+  All six sketches were cleaned on 2026-12-25 (his ask: whiter paper, more contrast): shadows evened out, paper white, ink and pencil kept in
+  their own color, desk edges cleared, nothing redrawn. Do the same to any new one.
 
 ## The idea
 
