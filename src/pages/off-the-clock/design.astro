@@ -2,7 +2,7 @@
 // Houses and things Vince designed. Forest Avenue: the architect's drawing, his ink on it, the house. The black house:
 // cream, blue, then black, and the same spots before and after. The cabins: 2022 and
 // since. The sketchbook: his drawings of rooms, each with the room as built (two houses, two cabins). Every before is
-// his own phone photo, never the listing photographer's. Keep street numbers, towns and the black house's street out of
+// his own phone photo, except the old stairs, which he asked for and which keeps its VHT Studios mark. Keep street numbers, towns and the black house's street out of
 // the words.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -116,7 +116,7 @@ const pairs: (Shot & { note: string })[][] = [
 // The front door and the stairs had a wall between them, so no old photo shows both.
 const hall: (Shot & { note: string })[] = [
 	{ src: entryBefore, note: 'The front door, before', alt: 'A white six-panel front door beside a triple window' },
-	{ src: stairsBefore, note: 'The stairs, before', alt: 'Narrow carpeted stairs shut in by a wall, with a radiator cover at the foot' },
+	{ src: stairsBefore, note: 'The stairs, before', alt: 'Carpeted stairs shut in behind a wall, with a glass-paned door through to the front hall and a radiator cover at the foot' },
 ];
 const cabinRooms: (Shot & { note: string })[][] = [
 	[
@@ -468,7 +468,7 @@ const draft = import.meta.env.DEV;
 		<div class="row">
 			{share(hall).map((s) => (
 				<figure style={`--grow:${s.grow}`}>
-					<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 2000]} sizes="(min-width: 48rem) 48vw, 92vw" quality={84} />
+					<Image src={s.src} alt={s.alt} widths={[480, 700, 1200, 2000].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 48vw, 92vw" quality={86} />
 					<figcaption>{s.note}</figcaption>
 				</figure>
 			))}

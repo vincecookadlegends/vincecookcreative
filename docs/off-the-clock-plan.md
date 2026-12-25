@@ -65,7 +65,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   still live there. Not known: who took the 1983 print. "Blue to black." slides from the real house in
   May 2021 to June 2025, same spot. Then the rooms: kitchen, bedroom and bathroom slide; the living room and family room
   sit side by side because they were shot from different spots; the living room pair both face the fireplace. The front hall ("Come on in.", 2026-12-25, his wide photo) has the old door and the
-  old stairs as two photos over the new hall: a wall stood between them, so nothing lines up for a slider. He sent these as finished pairs, but their old halves were
+  old stairs as two photos over the new hall: a wall stood between them, so nothing lines up for a slider. The stairs photo
+  carries a VHT Studios mark and is there at his ask (2026-12-25): show it whole, mark and all, and settle its rights before launch. He sent these as finished pairs, but their old halves were
   listing-style photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August
   2020. Asked about the photos, he said on 2026-12-23: "All photos were taken by me, just to confirm". The marked one stays out.
   The bathroom pair changed on 2026-12-25 (his ask: the ceiling is painted dark now, no iron, show as much of the room as possible). The after is the
