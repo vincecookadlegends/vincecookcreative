@@ -68,6 +68,8 @@ import wallBefore from '../../assets/design/cabins/log-wall-before.jpg';
 import wallAfter from '../../assets/design/cabins/log-wall-after.jpg';
 import wideBefore from '../../assets/design/cabins/log-wide-before.jpg';
 import wideAfter from '../../assets/design/cabins/log-wide-after.jpg';
+import cookLogBefore from '../../assets/design/cabins/log-kitchen-before.jpg';
+import cookLogAfter from '../../assets/design/cabins/log-kitchen-after.jpg';
 import oakBefore from '../../assets/design/cabins/kitchen-before.jpg';
 import oakAfter from '../../assets/design/cabins/kitchen-after.jpg';
 import fireplace from '../../assets/design/sketchbook/fireplace.jpg';
@@ -570,23 +572,24 @@ const draft = import.meta.env.DEV;
 		<Compare
 			before={wallBefore}
 			after={wallAfter}
-			alt="The wall opened up with wide red doors to the porch and the lake, two dogs asleep outside, and a stone hearth with a wood stove in the corner"
+			alt="The log cabin’s living room under a wood ceiling, with wide doors open to the porch and the lake, two dogs asleep outside, and a fire in the wood stove"
 			label="Slide between the old brick wall and the open doors"
-			wide="16 / 9"
-			narrow="5 / 4"
-			focus="50% 50%"
+			start={22}
+			wide="3 / 2"
+			narrow="1 / 1"
+			focus="50% 45%"
 		/>
 	</section>
 
 	<section class="next" aria-labelledby="lookup">
 		<div class="wrap head">
 			<h2 class="display" id="lookup">Now look&nbsp;up.</h2>
-			<p>Same room from the table. Two more skylights had been boarded over. The antlers are&nbsp;new.</p>
+			<p>Same room, other wall. The skylights have sky again, and the ceiling is&nbsp;wood.</p>
 		</div>
 		<Compare
 			before={wideBefore}
 			after={wideAfter}
-			alt="The log cabin’s living room with both skylights open, antler chandeliers, a leather sofa and the doors open to the lake"
+			alt="The same room with a wood ceiling, an open skylight, dark walls hung with art, leather sofas, an antler chandelier and the doors open to the lake"
 			label="Slide between the old living room and the new one"
 			wide="3 / 2"
 			narrow="1 / 1"
@@ -594,21 +597,32 @@ const draft = import.meta.env.DEV;
 		/>
 	</section>
 
-	<section class="chapter wrap" aria-labelledby="oak">
-		<div class="head">
-			<h2 class="display" id="oak">So long, golden&nbsp;oak.</h2>
+	<section class="next" aria-labelledby="oak">
+		<div class="wrap head">
+			<h2 class="display" id="oak">Bye, golden&nbsp;oak.</h2>
 			<p>The log cabin’s kitchen. The valance went, and the ceiling went&nbsp;wood.</p>
 		</div>
-		{[oak].map((row) => (
-			<div class="row">
-				{share(row).map((s) => (
-					<figure style={`--grow:${s.grow}`}>
-						<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1800, 2048]} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
-						<figcaption>{s.note}</figcaption>
-					</figure>
-				))}
-			</div>
-		))}
+		<Compare
+			before={cookLogBefore}
+			after={cookLogAfter}
+			alt="The same kitchen with a wood ceiling and an open skylight, black cabinets, white tile, a butcher block counter, red lamps and a long gray table"
+			label="Slide between the old kitchen and the new one"
+			wide="3 / 2"
+			narrow="1 / 1"
+			focus="50% 40%"
+		/>
+		<div class="wrap">
+			{[oak].map((row) => (
+				<div class="row">
+					{share(row).map((s) => (
+						<figure style={`--grow:${s.grow}`}>
+							<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1800, 2048]} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
+							<figcaption>{s.note}</figcaption>
+						</figure>
+					))}
+				</div>
+			))}
+		</div>
 	</section>
 
 	<section class="next" aria-labelledby="sketchbook">
