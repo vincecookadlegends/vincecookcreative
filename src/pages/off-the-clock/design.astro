@@ -60,6 +60,14 @@ import lakeAfter from '../../assets/design/cabins/lake-after.jpg';
 import loftBefore from '../../assets/design/cabins/loft-before.jpg';
 import loftAfter from '../../assets/design/cabins/loft-after.jpg';
 import aFrameLamps from '../../assets/design/cabins/a-frame-lamps.jpg';
+import bedOneBefore from '../../assets/design/cabins/bed-one-before.jpg';
+import bedOneAfter from '../../assets/design/cabins/bed-one-after.jpg';
+import bedTwoBefore from '../../assets/design/cabins/bed-two-before.jpg';
+import bedTwoAfter from '../../assets/design/cabins/bed-two-after.jpg';
+import wallBefore from '../../assets/design/cabins/log-wall-before.jpg';
+import wallAfter from '../../assets/design/cabins/log-wall-after.jpg';
+import wideBefore from '../../assets/design/cabins/log-wide-before.jpg';
+import wideAfter from '../../assets/design/cabins/log-wide-after.jpg';
 import oakBefore from '../../assets/design/cabins/kitchen-before.jpg';
 import oakAfter from '../../assets/design/cabins/kitchen-after.jpg';
 import fireplace from '../../assets/design/sketchbook/fireplace.jpg';
@@ -126,6 +134,16 @@ const cabinRooms: (Shot & { note: string })[][] = [
 	[
 		{ src: loftBefore, note: 'July 2022', alt: 'The A-frame facing the loft, with a gray sectional, a flowered tablecloth and blue walls' },
 		{ src: loftAfter, note: 'And now', alt: 'The same view now, with leather sofas, bright pillows, lit lamps, an open skylight, two paddles on the loft rail and a black fridge' },
+	],
+];
+const cabinBeds: (Shot & { note: string })[][] = [
+	[
+		{ src: bedOneBefore, note: 'July 2022', alt: 'An A-frame bedroom with a star quilt, blue curtains, a stack of plastic shelves and red-brown floors' },
+		{ src: bedOneAfter, note: 'And now', alt: 'The same bed in white with a patterned wool blanket, warm lamps, a hide on gray plank floors and the same wood beams' },
+	],
+	[
+		{ src: bedTwoBefore, note: 'July 2022', alt: 'The second A-frame bedroom, with red curtains, red pillows, a star quilt and a tower fan' },
+		{ src: bedTwoAfter, note: 'And now', alt: 'The second bedroom with a striped wool blanket, log-slice nightstands, white curtains and the lamps on' },
 	],
 ];
 const oak: (Shot & { note: string })[] = [
@@ -525,6 +543,55 @@ const draft = import.meta.env.DEV;
 			</div>
 		))}
 		<Image class="again" src={aFrameLamps} alt="The whole A-frame at dusk, white boards glowing in the lamplight, with the skylight, an antler chandelier and fall leaves outside the glass" widths={[640, 1080, 1600, 2400, 3000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={84} />
+	</section>
+
+	<section class="chapter wrap" aria-labelledby="beds">
+		<div class="head">
+			<h2 class="display" id="beds">Sleep on&nbsp;it.</h2>
+			<p>Both A-frame bedrooms. The beams stayed. The curtains&nbsp;didn’t.</p>
+		</div>
+		{cabinBeds.map((row) => (
+			<div class="row">
+				{share(row).map((s) => (
+					<figure style={`--grow:${s.grow}`}>
+						<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1800, 2400].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
+						<figcaption>{s.note}</figcaption>
+					</figure>
+				))}
+			</div>
+		))}
+	</section>
+
+	<section class="next" aria-labelledby="wall">
+		<div class="wrap head">
+			<h2 class="display" id="wall">Hello,&nbsp;lake.</h2>
+			<p>The log cabin had one door, one TV and a wall in the&nbsp;way.</p>
+		</div>
+		<Compare
+			before={wallBefore}
+			after={wallAfter}
+			alt="The wall opened up with wide red doors to the porch and the lake, two dogs asleep outside, and a stone hearth with a wood stove in the corner"
+			label="Slide between the old brick wall and the open doors"
+			wide="16 / 9"
+			narrow="5 / 4"
+			focus="50% 50%"
+		/>
+	</section>
+
+	<section class="next" aria-labelledby="lookup">
+		<div class="wrap head">
+			<h2 class="display" id="lookup">Now look&nbsp;up.</h2>
+			<p>Same room from the table. Two more skylights had been boarded over. The antlers are&nbsp;new.</p>
+		</div>
+		<Compare
+			before={wideBefore}
+			after={wideAfter}
+			alt="The log cabin’s living room with both skylights open, antler chandeliers, a leather sofa and the doors open to the lake"
+			label="Slide between the old living room and the new one"
+			wide="3 / 2"
+			narrow="1 / 1"
+			focus="50% 25%"
+		/>
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="oak">
