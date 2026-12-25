@@ -30,7 +30,7 @@ import blackBath from '../../assets/design/forest/black-bath.jpg';
 import snow from '../../assets/design/forest/snow.jpg';
 import fire from '../../assets/design/forest/fire.jpg';
 import print1983 from '../../assets/design/black-house/1983.jpg';
-import halfway from '../../assets/design/black-house/halfway.jpg';
+import blueHouse from '../../assets/design/black-house/blue.jpg';
 import testWhite from '../../assets/design/black-house/test-white.jpg';
 import testBlack from '../../assets/design/black-house/test-black.jpg';
 import yardAfter from '../../assets/design/black-house/yard-after.jpg';
@@ -102,7 +102,7 @@ const baths: Shot[] = [
 ];
 const colors: (Shot & { note: string })[] = [
 	{ src: print1983, note: '1983', alt: 'An old print of the house in cream stucco with black shutters and a white balcony' },
-	{ src: halfway, note: 'May 2021, halfway up', alt: 'The front door and balcony in 2021, the walls black downstairs and still blue upstairs' },
+	{ src: blueHouse, note: 'Blue, before the black', alt: 'The house in bright blue stucco with dark shutters, a long white balcony and a thick hedge across the front' },
 ];
 const tests: (Shot & { note: string })[] = [
 	{ src: testWhite, note: 'Test one: white trim', alt: 'A photo of the house retouched to black walls with white trim' },
@@ -361,7 +361,7 @@ const draft = import.meta.env.DEV;
 		<div class="row">
 			{share(colors).map((s) => (
 				<figure style={`--grow:${s.grow}`}>
-					<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 2000]} sizes="(min-width: 48rem) 52vw, 92vw" quality={84} />
+					<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1994].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 58vw, 92vw" quality={84} />
 					<figcaption>{s.note}</figcaption>
 				</figure>
 			))}
