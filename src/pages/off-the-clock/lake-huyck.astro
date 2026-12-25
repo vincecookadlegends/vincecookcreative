@@ -14,6 +14,7 @@ import newSand from '../../assets/huyck/new-sand.jpg';
 import beachDawn from '../../assets/huyck/beach-dawn.jpg';
 import dockBefore from '../../assets/huyck/dock-before.jpg';
 import dockAfter from '../../assets/huyck/dock-after.jpg';
+import dockBench from '../../assets/huyck/dock-bench.jpg';
 import mist from '../../assets/huyck/mist.jpg';
 import deckBefore from '../../assets/huyck/deck-before.jpg';
 import deckAfter from '../../assets/huyck/deck-after.jpg';
@@ -29,27 +30,45 @@ import printAd from '../../assets/huyck/print-ad.jpg';
 import winter from '../../assets/huyck/winter.jpg';
 
 type Shot = { src: ImageMetadata; alt: string; note?: string };
-type Chapter = { id: string; title: string; words: string; row: Shot[]; again?: Shot };
+type Slider = { before: ImageMetadata; after: ImageMetadata; alt: string; label: string; wide: string; narrow: string; focus: string };
+type Chapter = { id: string; title: string; words: string; slider?: Slider; row: Shot[]; again?: Shot };
 
 const chapters: Chapter[] = [
 	{
+		id: 'dock',
+		title: 'Take a short walk on a long\u00a0dock.',
+		words: 'July 2022: gray, splintered and bare. A summer later it had stain, kayaks, paddleboards and somewhere to put your\u00a0coffee.',
+		slider: {
+			before: dockBefore,
+			after: dockAfter,
+			alt: 'The dock stained a deep brown, its benches sanded and stained to match, with kayaks and paddleboards tied up on both sides and a coffee mug on the nearest bench',
+			label: 'Slide between the old gray dock and the finished one',
+			wide: '3 / 2',
+			narrow: '5 / 4',
+			focus: '50% 70%',
+		},
+		row: [
+			{ src: dockBench, note: 'Good coffee. Bad bench.', alt: 'A white coffee mug on one of the old benches, its boards gray, cracked and flaking paint, over a still lake at sunrise' },
+			{ src: mist, note: 'No notes.', alt: 'Someone standing on the dock at sunrise, a silhouette in gold mist' },
+		],
+	},
+	{
 		id: 'sand',
 		title: 'Just add\u00a0sand.',
-		words: 'The next spring the shoreline got a new beach. You can still see the tire\u00a0tracks.',
+		words: 'It was a strip of dirt with four plastic chairs. The next spring it got a new beach. You can still see the tire\u00a0tracks.',
+		slider: {
+			before: beachBefore,
+			after: beachAfter,
+			alt: 'The lake from the hill, with a wide curved beach, a row of red chairs, a stained dock and someone standing at the end of it',
+			label: 'Slide between the old beach and the new one',
+			wide: '16 / 9',
+			narrow: '5 / 4',
+			focus: '92% 100%',
+		},
 		row: [
 			{ src: newSand, note: 'May 2023', alt: 'Fresh sand spread along the lake, striped with tire tracks, with kayaks and rowboats tied to the dock' },
 			{ src: beachDawn, note: 'June 2023', alt: 'The finished beach at dawn, with mist on the lake and benches along an L-shaped dock' },
 		],
-	},
-	{
-		id: 'dock',
-		title: 'Take a short walk on a long\u00a0dock.',
-		words: 'It got benches, kayaks, paddleboards and somewhere to put your\u00a0coffee.',
-		row: [
-			{ src: dockBefore, note: 'July 2022', alt: 'A bare plank dock running to a weedy shoreline, with the brown A-frame behind the trees' },
-			{ src: dockAfter, note: 'August 2023', alt: 'The dock lined with benches, kayaks and paddleboards, a coffee mug and flip-flops in front' },
-		],
-		again: { src: mist, alt: 'Someone standing on the dock at sunrise, a silhouette in gold mist' },
 	},
 	{
 		id: 'deck',
@@ -123,14 +142,13 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	title="Lake Huyck Resort"
 	description="An Eagle Scout, two worn-out cabins and a lake in Michigan. How Vince Cook built the camp he wanted to go back to."
 >
-	<header class="page-head wrap">
-		<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a> / Lake Huyck Resort</p>
-		<h1>You can’t go back to camp.</h1>
+	<header class="opening">
+		<div class="page-head wrap">
+			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a> / Lake Huyck Resort</p>
+			<h1><span>You can’t go back to&nbsp;camp.</span> <span>So we built&nbsp;one.</span></h1>
+		</div>
 	</header>
-
-	<div class="wrap">
-		<Image src={sunsetBeach} alt="A curve of red chairs on the beach, the sky and the lake on fire at sunset" widths={widths(sunsetBeach)} sizes="92vw" quality={84} loading="eager" />
-	</div>
+	<Image class="bleed" src={sunsetBeach} alt="A curve of red chairs on the beach, the sky and the lake on fire at sunset" widths={widths(sunsetBeach)} sizes="100vw" quality={84} loading="eager" />
 
 	<div class="intro wrap">
 		<h2 class="display">Once an Eagle Scout, always an Eagle&nbsp;Scout.</h2>
@@ -142,42 +160,26 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		</div>
 	</div>
 
-	<section class="answer" aria-label="The answer">
-		<p class="display wrap">So we built&nbsp;one.</p>
-	</section>
-
-	<section class="beach" aria-labelledby="beach">
-		<div class="wrap">
-			<div class="head">
-				<h2 class="display" id="beach">First, better&nbsp;chairs.</h2>
-				<p>July 2022: four leftover plastic ones. By September, a red one for&nbsp;everybody.</p>
-			</div>
-		</div>
-		<Compare
-			before={beachBefore}
-			after={beachAfter}
-			alt="A row of red Adirondack chairs on the beach, with the A-frame up the hill behind them"
-			label="Slide between the old beach chairs and the red ones"
-			narrow="5 / 4"
-			focus="50% 88%"
-		/>
-	</section>
-
 	{chapters.map((c) => (
-		<section class="chapter wrap" aria-labelledby={c.id}>
-			<div class="head">
-				<h2 class="display" id={c.id}>{c.title}</h2>
-				<p>{c.words}</p>
+		<section class="chapter" aria-labelledby={c.id}>
+			<div class="wrap">
+				<div class="head">
+					<h2 class="display" id={c.id}>{c.title}</h2>
+					<p>{c.words}</p>
+				</div>
 			</div>
-			<div class="row">
-				{share(c.row).map((s) => (
-					<figure style={`--grow:${s.grow}`}>
-						<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
-						<figcaption>{s.note}</figcaption>
-					</figure>
-				))}
+			{c.slider && <Compare {...c.slider} />}
+			<div class="wrap">
+				<div class:list={['row', c.slider && 'again']}>
+					{share(c.row).map((s) => (
+						<figure style={`--grow:${s.grow}`}>
+							<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
+							<figcaption>{s.note}</figcaption>
+						</figure>
+					))}
+				</div>
+				{c.again && <Image class="again" src={c.again.src} alt={c.again.alt} widths={widths(c.again.src)} sizes="92vw" quality={84} />}
 			</div>
-			{c.again && <Image class="again" src={c.again.src} alt={c.again.alt} widths={widths(c.again.src)} sizes="92vw" quality={84} />}
 		</section>
 	))}
 
@@ -259,8 +261,23 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
 	}
 
+	/* The can't and its answer, one thought on one yellow field (his note, 2026-12-25). */
+	.opening {
+		background: var(--yellow);
+		color: #000;
+	}
+
+	.opening .label {
+		color: #000;
+	}
+
 	.page-head h1 {
-		max-width: 16ch;
+		max-width: none;
+		line-height: 1.08;
+	}
+
+	.page-head h1 span {
+		display: block;
 	}
 
 	.label a {
@@ -298,8 +315,7 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		margin: 0;
 	}
 
-	.chapter,
-	.beach {
+	.chapter {
 		margin-top: clamp(4.5rem, 10vw, 9rem);
 	}
 
@@ -351,17 +367,6 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	figcaption {
 		margin-top: 0.7rem;
 		font-weight: 600;
-	}
-
-	.answer {
-		padding-block: clamp(3.5rem, 9vw, 8rem);
-		background: var(--yellow);
-		color: #000;
-	}
-
-	.answer p {
-		margin-block: 0;
-		font-size: clamp(2.9rem, 10.5vw, 10.5rem);
 	}
 
 	.last p {

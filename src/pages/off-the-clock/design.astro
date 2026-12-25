@@ -87,9 +87,9 @@ import hearthSketch from '../../assets/design/sketchbook/hearth-sketch.jpg';
 import hearthBuilt from '../../assets/design/sketchbook/hearth-built.jpg';
 import cabinBathBefore from '../../assets/design/sketchbook/cabin-bath-before.jpg';
 import cabinBathAfter from '../../assets/design/sketchbook/cabin-bath-after.jpg';
-import cabinBathSketch from '../../assets/design/sketchbook/cabin-bath-sketch.jpg';
+import cabinBathDrawn from '../../assets/design/sketchbook/cabin-bath-drawn.jpg';
+import cabinBathBuilt from '../../assets/design/sketchbook/cabin-bath-built.jpg';
 import cabinVanity from '../../assets/design/sketchbook/cabin-vanity.jpg';
-import cabinShower from '../../assets/design/sketchbook/cabin-shower.jpg';
 
 type Shot = { src: ImageMetadata; alt: string };
 const plans: Shot[] = [
@@ -164,12 +164,13 @@ const drawn: { id: string; title: string; words: string; pair: Shot[] }[] = [
 		],
 	},
 ];
-// Rooms with a photo from before the work: old room to new across the page, then the sketch. The sketch gets its own slider
-// only when a second photo lines up with it; otherwise it stands as a drawing beside photos the page hasn’t used yet.
+// Rooms with a photo from before the work: old room to new across the page, then the sketch to a second photo that lines up
+// with it, beside one the page hasn’t used yet.
 const rebuilt: {
 	id: string; title: string; words: string; focus: string; start: number;
 	room: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
-	sketch?: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
+	shape: [number, number];
+	sketch: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
 	beside: Shot[];
 }[] = [
 	{
@@ -184,6 +185,7 @@ const rebuilt: {
 			alt: 'The cabin’s living room with a wood stove burning in a river stone fireplace, bookshelves either side and the lake outside',
 			label: 'Slide between the old living room and the one with the fireplace',
 		},
+		shape: [4, 5],
 		sketch: {
 			before: hearthSketch,
 			after: hearthBuilt,
@@ -204,11 +206,14 @@ const rebuilt: {
 			alt: 'The cabin bathroom with a heavy timber vanity, two round mirrors and a glass shower in herringbone tile',
 			label: 'Slide between the old bathroom and the new one',
 		},
-		beside: [
-			{ src: cabinBathSketch, alt: 'The bathroom in blue pen on lined paper: a heavy vanity marked “Vanity”, a tall window and a herringbone shower' },
-			{ src: cabinVanity, alt: 'The finished vanity in lamplight, thick old timbers under a white basin and two round mirrors' },
-			{ src: cabinShower, alt: 'The shower straight on: gray and brown wood-look tile laid in a herringbone, behind glass' },
-		],
+		shape: [1, 1],
+		sketch: {
+			before: cabinBathDrawn,
+			after: cabinBathBuilt,
+			alt: 'The finished bathroom from the angle of the drawing: the timber vanity on the left, tall windows and the tiled shower wall on the right',
+			label: 'Slide between the sketch of the bathroom and the finished one',
+		},
+		beside: [{ src: cabinVanity, alt: 'The finished vanity in lamplight, thick old timbers under a white basin and two round mirrors' }],
 	},
 ];
 // A row of pictures at one height, each whole.
@@ -218,15 +223,18 @@ const draft = import.meta.env.DEV;
 ---
 
 <Base title="Design" description="Houses and rooms Vince Cook designed, from the drawing to the drawer pulls.">
-	<header class="page-head wrap">
-		<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a></p>
-		<h1>You can’t live in a&nbsp;drawing.</h1>
-		<ul class="jump" role="list">
-			<li><a href="#forest"><span class="no">01</span> Forest Avenue</a></li>
-			<li><a href="#black"><span class="no">02</span> The black house</a></li>
-			<li><a href="#cabins"><span class="no">03</span> The cabins</a></li>
-			<li><a href="#sketchbook">The sketchbook</a></li>
-		</ul>
+	<!-- The can't and its answer, then the drawing that turns into the house. -->
+	<header class="opening">
+		<div class="page-head wrap">
+			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a></p>
+			<h1><span>You can’t live in a&nbsp;drawing.</span> <span>Now you&nbsp;can.</span></h1>
+			<ul class="jump" role="list">
+				<li><a href="#forest"><span class="no">01</span> Forest Avenue</a></li>
+				<li><a href="#black"><span class="no">02</span> The black house</a></li>
+				<li><a href="#cabins"><span class="no">03</span> The cabins</a></li>
+				<li><a href="#sketchbook">The sketchbook</a></li>
+			</ul>
+		</div>
 	</header>
 
 	<Compare
@@ -236,11 +244,6 @@ const draft = import.meta.env.DEV;
 		label="Slide between the drawing and the finished house"
 		loading="eager"
 	/>
-
-	<!-- The answer to the headline, right under the drawing that turns into the house. -->
-	<section class="answer" aria-label="The answer">
-		<p class="display wrap">Now you&nbsp;can.</p>
-	</section>
 
 	<section class="first wrap" aria-labelledby="forest">
 		<div class="project">
@@ -701,7 +704,7 @@ const draft = import.meta.env.DEV;
 			<Compare {...r.room} wide="3 / 2" narrow="5 / 4" focus={r.focus} start={r.start} />
 			<div class="wrap">
 				<div class="row">
-					{r.sketch && <div style="--grow:0.8"><Compare {...r.sketch} wide="4 / 5" narrow="4 / 5" focus="50% 50%" sizes="(min-width: 48rem) 36vw, 92vw" /></div>}
+					<div style={`--grow:${r.shape[0] / r.shape[1]}`}><Compare {...r.sketch} wide={r.shape.join(' / ')} narrow={r.shape.join(' / ')} focus="50% 50%" sizes="(min-width: 48rem) 46vw, 92vw" /></div>
 					{share(r.beside).map((s) => (
 						<div style={`--grow:${s.grow}`}><Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1800, 2200].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} /></div>
 					))}
@@ -716,6 +719,25 @@ const draft = import.meta.env.DEV;
 <style>
 	.page-head {
 		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
+	}
+
+	/* The can't and its answer, one thought on one yellow field (his note, 2026-12-25). */
+	.opening {
+		background: var(--yellow);
+		color: #000;
+	}
+
+	.opening .label {
+		color: #000;
+	}
+
+	.page-head h1 {
+		max-width: none;
+		line-height: 1.08;
+	}
+
+	.page-head h1 span {
+		display: block;
 	}
 
 	.label a {
@@ -846,17 +868,6 @@ const draft = import.meta.env.DEV;
 
 	.jump a {
 		text-decoration-thickness: 2px;
-	}
-
-	.answer {
-		padding-block: clamp(3.5rem, 9vw, 8rem);
-		background: var(--yellow);
-		color: #000;
-	}
-
-	.answer p {
-		margin-block: 0;
-		font-size: clamp(3.4rem, 12vw, 12rem);
 	}
 
 	@media (max-width: 47.99rem) {

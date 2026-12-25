@@ -88,9 +88,10 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   fireplace and kitchen sketches are also widened or narrowed by up to 15% to fit the new photos), so what doesn't match is what changed. The drawings, fireplace and bath are from his Google Photos (search "pencil drawing of a room":
   over 40), the cabin rooms from his cabin folder on the Desktop. The stone fireplace and the herringbone bathroom (his ask,
   2026-12-23) open on a slider from the old room to the new one, from real photos of the same corner. The fireplace has a
-  second, the sketch to the finished one straight on. The bathroom sketch stands on its own beside the vanity and the shower:
-  a second slider there repeated the first (his note, 2026-12-24). Never use one after photo twice on the page.
-  "Now you can." sits right under the opening drawing, where it answers the headline (his note, 2026-12-24). The old photos were shifted to line up, nothing drawn in.
+  second, the sketch to the finished one straight on. The bathroom sketch slides too since 2026-12-25
+  (his ask), to a different finished photo than the slider above it (his note, 2026-12-24, was that it repeated), from his resort site, with the vanity
+  beside it; the shower straight on came out. Never use one after photo twice on the page.
+  "You can't live in a drawing. Now you can." opens the page as one thought on yellow (his note, 2026-12-25), and so does "You can't go back to camp. So we built one." The old photos were shifted to line up, nothing drawn in.
   All six sketches were cleaned on 2026-12-25 (his ask: whiter paper, more contrast): shadows evened out, paper white, ink and pencil kept in
   their own color, desk edges cleared, nothing redrawn. Do the same to any new one.
 
@@ -165,3 +166,7 @@ shoreline, docks, deck and yard before and after, then camp life, then the marke
 "Built it. Then shot it." leads into the print ad. The rooms stay on the Design page and the two link to each other.
 Left out: the retouched beach pictures ("beach add", "adjusted") and the old listing photos. He designed the logos and woodcut icons
 (confirmed 2026-12-25: "Yes, credit me"), so they follow the ad: the logos as badges, six on mugs, then the woodcuts.
+
+The yellow opening joins both lines (his note, 2026-12-25). The red chairs slider came out the same day ("not exciting": go straight to the
+transformations). The dock and the beach now open on sliders, July 2022 to summer 2023, his own photos from the same two spots; the old ones are from his Google Photos
+(search "dock 2022" and "Lake July 2022"), which also holds more of the gray dock, the old beach and the deck before.
