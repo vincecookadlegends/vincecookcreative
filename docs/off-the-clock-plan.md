@@ -6,17 +6,21 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 ## Built
 
 - **The film** (`src/components/Flip.astro`), his idea, second version (2026-12-23): a speed run. Every horizontal
-  picture shown whole and as he shot it, one after another, very fast. 155 frames in `public/flip/` (three digits, by date), two sizes; places
+  picture shown whole and as he shot it, one after another, very fast. 146 frames in `public/flip/` (three digits, by date), two sizes; places
   and years in `src/data/lying-down.json`. 170 ms a picture, and never under: more cuts than that can set off a
   seizure. It ends on the word POSSIBLE. The first version cut each picture so he never moved; he found the frames
   piling up odd, so don't go back to it. The video in `upload/flip/` (not in git) is still that first version.
-- **Mosaic**: 157 pictures in `src/assets/lying-down/`, same data file: he asked for all of them on 2026-12-24 ("Add them
+- **Mosaic**: 148 pictures in `src/assets/lying-down/`, same data file: he asked for all of them on 2026-12-24 ("Add them
   all and I'll cut later"). `wall` is the opening 37, picked and ordered by hand; `more` is the rest by date, behind the
-  "See all 157" button. In each list the big and tall tiles fill six columns and two columns with no holes: any cut means
-  checking the last rows at both widths. `at-the-movies` is a real photo (his word, 2026-12-24). Two places are guesses to confirm with him: `somewhere-white` (October 2017) and
-  `montevideo-crew`.
-- Himmafushi in the Maldives, with a woman beside him, is in. He has said yes to all the people in his own
-  photos, from 2026-12-23 on.
+  "See all 148" button. In each list the big and tall tiles fill six columns and two columns with no holes: any cut means
+  checking the last rows at both widths. `at-the-movies` is a real photo (his word, 2026-12-24), taken in Park City, Utah. He named the
+  "Ruby Theatre", maybe a dictation slip: no theater of that name turned up there, so the caption gives only the town until he confirms.
+  `montevideo-crew` is confirmed. Still a mystery: `somewhere-white` (October 2017; it looks like a salt flat).
+- **Flat or it's out** (his rule, 2026-12-24): only pictures where he is completely flat on his back, in the film and the
+  mosaic. Nothing where he sits up, props up his head, bends his knees or turns over: it breaks the sequence. Nine came out
+  that day, two of them because the person lying down looks like someone else. Hands up is fine, and so is lying on a slope.
+- He has said yes to all the people in his own photos, from 2026-12-23 on. "Ten countries" counts the pictures on the page:
+  adding or cutting one can change it.
 - **180°** (`src/components/Sky.astro`), his side-by-side idea: 88 skies from 47 places joined into one, run by the time
   of day each was taken (7:03 am to 8:56 pm, 2021 to 2026), with "Turn it over" to stand the upside-down half on its
   feet and a slider to cross the day. He sent 527 pictures by AirDrop on 2026-12-23 (they are in his Downloads). His
