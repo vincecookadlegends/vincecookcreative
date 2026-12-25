@@ -55,7 +55,8 @@ import livingAfter from '../../assets/design/black-house/living-after.jpg';
 import familyBefore from '../../assets/design/black-house/family-before.jpg';
 import familyAfter from '../../assets/design/black-house/family-after.jpg';
 import entryBefore from '../../assets/design/black-house/entry-before.jpg';
-import entryAfter from '../../assets/design/black-house/entry-after.jpg';
+import stairsBefore from '../../assets/design/black-house/stairs-before.jpg';
+import hallAfter from '../../assets/design/black-house/hall-after.jpg';
 import snowNight from '../../assets/design/black-house/snow-night.jpg';
 import aFrameBefore from '../../assets/design/cabins/a-frame-before.jpg';
 import aFrameAfter from '../../assets/design/cabins/a-frame-after.jpg';
@@ -124,10 +125,11 @@ const pairs: (Shot & { note: string })[][] = [
 		{ src: familyBefore, note: 'The family room, before', alt: 'An empty gray room with curtains, a wall down the left side and a pile of new floorboards' },
 		{ src: familyAfter, note: 'And after', alt: 'The family room with the wall gone, open to a long dining table, with a white fireplace and pale wood floors' },
 	],
-	[
-		{ src: entryBefore, note: 'The front hall, before', alt: 'A white six-panel front door beside a triple window' },
-		{ src: entryAfter, note: 'And after', alt: 'A black glazed front door under a ceiling of old boards, with a carved bench by one big window' },
-	],
+];
+// The front door and the stairs had a wall between them, so no old photo shows both.
+const hall: (Shot & { note: string })[] = [
+	{ src: entryBefore, note: 'The front door, before', alt: 'A white six-panel front door beside a triple window' },
+	{ src: stairsBefore, note: 'The stairs, before', alt: 'Narrow carpeted stairs shut in by a wall, with a radiator cover at the foot' },
 ];
 const cabinRooms: (Shot & { note: string })[][] = [
 	[
@@ -503,7 +505,7 @@ const draft = import.meta.env.DEV;
 	<section class="chapter wrap" aria-labelledby="same">
 		<div class="head">
 			<h2 class="display" id="same">Yes, the same&nbsp;rooms.</h2>
-			<p>The living room, the family room and the front hall. A few walls didn’t make&nbsp;it.</p>
+			<p>The living room and the family room. A few walls didn’t make&nbsp;it.</p>
 		</div>
 		{pairs.map((row) => (
 			<div class="row">
@@ -515,6 +517,25 @@ const draft = import.meta.env.DEV;
 				))}
 			</div>
 		))}
+	</section>
+
+	<section class="chapter wrap" aria-labelledby="hall">
+		<div class="head">
+			<h2 class="display" id="hall">Come on&nbsp;in.</h2>
+			<p>A wall stood between the front door and the stairs. Now it’s one room, with old boards overhead and herringbone&nbsp;underfoot.</p>
+		</div>
+		<div class="row">
+			{share(hall).map((s) => (
+				<figure style={`--grow:${s.grow}`}>
+					<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 2000]} sizes="(min-width: 48rem) 48vw, 92vw" quality={84} />
+					<figcaption>{s.note}</figcaption>
+				</figure>
+			))}
+		</div>
+		<figure class="again">
+			<Image src={hallAfter} alt="The front hall in one room: white stairs with dark treads, a black glazed front door, a carved bench by one big window, a ceiling of old boards and a herringbone floor" widths={[640, 1080, 1600, 2000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
+			<figcaption>And after</figcaption>
+		</figure>
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="night">
@@ -784,6 +805,10 @@ const draft = import.meta.env.DEV;
 
 	figure {
 		margin: 0;
+	}
+
+	figure.again {
+		margin-top: clamp(1.5rem, 2.6vw, 2.25rem);
 	}
 
 	figcaption {

@@ -63,8 +63,9 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   photos of the finished house. The yard mockup is a still beside the real garden; the tile slider is
   his layered file over the photo it came from. Never name its street or town here or on the site: he may
   still live there. Not known: who took the 1983 print. "And these are photos" slides from the real house in
-  May 2021 to June 2025, same spot. Then the rooms: kitchen, bedroom and bathroom slide; the living room, family room and front
-  hall sit side by side because they were shot from different spots. He sent these as finished pairs, but their old halves were
+  May 2021 to June 2025, same spot. Then the rooms: kitchen, bedroom and bathroom slide; the living room and family room
+  sit side by side because they were shot from different spots. The front hall ("Come on in.", 2026-12-25, his wide photo) has the old door and the
+  old stairs as two photos over the new hall: a wall stood between them, so nothing lines up for a slider. He sent these as finished pairs, but their old halves were
   listing-style photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August
   2020. Asked about the photos, he said on 2026-12-23: "All photos were taken by me, just to confirm". The marked one stays out.
   The bathroom pair changed on 2026-12-25 (his ask: the ceiling is painted dark now, no iron, show as much of the room as possible). The after is the
@@ -84,8 +85,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   2026-12-23) open on a slider from the old room to the new one, from real photos of the same corner. The fireplace has a
   second, the sketch to the finished one straight on. The bathroom sketch stands on its own beside the vanity and the shower:
   a second slider there repeated the first (his note, 2026-12-24). Never use one after photo twice on the page.
-  "Now you can." sits right under the opening drawing, where it answers the headline (his note, 2026-12-24). The old photos were shifted to line up, nothing drawn in. One more pair is ready to add: the entry stairs with the picture window
-  (Google Photos, search "white staircase entryway house").
+  "Now you can." sits right under the opening drawing, where it answers the headline (his note, 2026-12-24). The old photos were shifted to line up, nothing drawn in.
 
 ## The idea
 
