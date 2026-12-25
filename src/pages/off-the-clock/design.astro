@@ -34,9 +34,6 @@ import halfway from '../../assets/design/black-house/halfway.jpg';
 import testWhite from '../../assets/design/black-house/test-white.jpg';
 import testBlack from '../../assets/design/black-house/test-black.jpg';
 import yardAfter from '../../assets/design/black-house/yard-after.jpg';
-import kitchenBare from '../../assets/design/black-house/kitchen-bare.jpg';
-import kitchenTiled from '../../assets/design/black-house/kitchen-tiled.jpg';
-import hood from '../../assets/design/black-house/hood.jpg';
 import foundBefore from '../../assets/design/forest/found-before.jpg';
 import foundAfter from '../../assets/design/forest/found-after.jpg';
 import gable from '../../assets/design/forest/gable.jpg';
@@ -437,31 +434,6 @@ const draft = import.meta.env.DEV;
 			focus="42% 50%"
 			start={50}
 		/>
-	</section>
-
-	<section class="chapter wrap" aria-labelledby="tile">
-		<div class="head">
-			<h2 class="display" id="tile">Same with the&nbsp;tile.</h2>
-			<p>Should it turn the corner? I tried that wall on screen&nbsp;first.</p>
-		</div>
-		<div class="row">
-			<div style={`--grow:${4 / 3}`}>
-				<Compare
-					before={kitchenBare}
-					after={kitchenTiled}
-					alt="The kitchen with white tile carried around the corner to the doorway"
-					label="Slide between the bare wall and the tiled one"
-					wide="4 / 3"
-					narrow="4 / 3"
-					focus="50% 50%"
-					sizes="(min-width: 48rem) 60vw, 92vw"
-					start={74}
-				/>
-			</div>
-			<div style={`--grow:${3 / 4}`}>
-				<Image src={hood} alt="A new range hood in raw wood between gray cabinets, over the old white stove" widths={[480, 800, 1200]} sizes="(min-width: 48rem) 34vw, 92vw" quality={84} />
-			</div>
-		</div>
 	</section>
 
 	<section class="chapter" aria-labelledby="bed">

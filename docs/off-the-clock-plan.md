@@ -60,8 +60,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   front as he found it (a slider into the finished front), the new gable going up, and the ground floor at the studs. The room photos are from the 2019
   sale listing, photographer unknown.
   **The black house**: his Photoshop tests, on the photos they were made from. The wide "black" pictures are his mockups, not
-  photos of the finished house. The yard mockup is a still beside the real garden; the tile slider is
-  his layered file over the photo it came from. Never name its street or town here or on the site: he may
+  photos of the finished house. The yard mockup is a still beside the real garden.
+  The section on the tile and the range hood came out on 2026-12-25 (his ask). Never name its street or town here or on the site: he may
   still live there. Not known: who took the 1983 print. "And these are photos" slides from the real house in
   May 2021 to June 2025, same spot. Then the rooms: kitchen, bedroom and bathroom slide; the living room and family room
   sit side by side because they were shot from different spots. The front hall ("Come on in.", 2026-12-25, his wide photo) has the old door and the
