@@ -59,12 +59,12 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   WDN Architecture. He sent the before photos on 2026-12-23: the
   front as he found it (a slider into the finished front), the new gable going up, and the ground floor at the studs. The room photos are from the 2019
   sale listing, photographer unknown.
-  **The black house**: his Photoshop tests, on the photos they were made from. The wide "black" pictures are his mockups, not
-  photos of the finished house. The yard mockup is a still beside the real garden.
-  The section on the tile and the range hood came out on 2026-12-25, and the wide blue house replaced the half-painted door (both his ask). Never name its street or town here or on the site: he may
-  still live there. Not known: who took the 1983 print. "And these are photos" slides from the real house in
+  **The black house**: cream in 1983, then blue, then "How about black?" with his two evening shots (his words and his ask, 2026-12-25:
+  "more immediate", "just show the black house", "keep it simpler"). His Photoshop tests, the yard mockup, the tile and range hood section and
+  the half-painted door all came out that day: not flattering, not part of the story. Don't bring them back. The snow shot shows whole. Never name its street or town here or on the site: he may
+  still live there. Not known: who took the 1983 print. "Blue to black." slides from the real house in
   May 2021 to June 2025, same spot. Then the rooms: kitchen, bedroom and bathroom slide; the living room and family room
-  sit side by side because they were shot from different spots. The front hall ("Come on in.", 2026-12-25, his wide photo) has the old door and the
+  sit side by side because they were shot from different spots; the living room pair both face the fireplace. The front hall ("Come on in.", 2026-12-25, his wide photo) has the old door and the
   old stairs as two photos over the new hall: a wall stood between them, so nothing lines up for a slider. He sent these as finished pairs, but their old halves were
   listing-style photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August
   2020. Asked about the photos, he said on 2026-12-23: "All photos were taken by me, just to confirm". The marked one stays out.

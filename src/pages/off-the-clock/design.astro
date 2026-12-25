@@ -1,6 +1,6 @@
 ---
 // Houses and things Vince designed. Forest Avenue: the architect's drawing, his ink on it, the house. The black house:
-// what he tried on a photo before he tried it on the house, then the same spots before and after. The cabins: 2022 and
+// cream, blue, then black, and the same spots before and after. The cabins: 2022 and
 // since. The sketchbook: his drawings of rooms, each with the room as built (two houses, two cabins). Every before is
 // his own phone photo, never the listing photographer's. Keep street numbers, towns and the black house's street out of
 // the words.
@@ -31,14 +31,10 @@ import snow from '../../assets/design/forest/snow.jpg';
 import fire from '../../assets/design/forest/fire.jpg';
 import print1983 from '../../assets/design/black-house/1983.jpg';
 import blueHouse from '../../assets/design/black-house/blue.jpg';
-import testWhite from '../../assets/design/black-house/test-white.jpg';
-import testBlack from '../../assets/design/black-house/test-black.jpg';
-import yardAfter from '../../assets/design/black-house/yard-after.jpg';
 import foundBefore from '../../assets/design/forest/found-before.jpg';
 import foundAfter from '../../assets/design/forest/found-after.jpg';
 import gable from '../../assets/design/forest/gable.jpg';
 import studs from '../../assets/design/forest/studs.jpg';
-import pergola from '../../assets/design/black-house/pergola.jpg';
 import houseBefore from '../../assets/design/black-house/house-before.jpg';
 import houseAfter from '../../assets/design/black-house/house-after.jpg';
 import cookBefore from '../../assets/design/black-house/kitchen-before.jpg';
@@ -54,6 +50,8 @@ import familyAfter from '../../assets/design/black-house/family-after.jpg';
 import entryBefore from '../../assets/design/black-house/entry-before.jpg';
 import stairsBefore from '../../assets/design/black-house/stairs-before.jpg';
 import hallAfter from '../../assets/design/black-house/hall-after.jpg';
+import eveningFront from '../../assets/design/black-house/evening-front.jpg';
+import eveningSide from '../../assets/design/black-house/evening-side.jpg';
 import snowNight from '../../assets/design/black-house/snow-night.jpg';
 import aFrameBefore from '../../assets/design/cabins/a-frame-before.jpg';
 import aFrameAfter from '../../assets/design/cabins/a-frame-after.jpg';
@@ -102,21 +100,13 @@ const baths: Shot[] = [
 ];
 const colors: (Shot & { note: string })[] = [
 	{ src: print1983, note: '1983', alt: 'An old print of the house in cream stucco with black shutters and a white balcony' },
-	{ src: blueHouse, note: 'Blue, before the black', alt: 'The house in bright blue stucco with dark shutters, a long white balcony and a thick hedge across the front' },
-];
-const tests: (Shot & { note: string })[] = [
-	{ src: testWhite, note: 'Test one: white trim', alt: 'A photo of the house retouched to black walls with white trim' },
-	{ src: testBlack, note: 'Test two: black everything', alt: 'The same photo with the trim, railing and window frames retouched dark too' },
-];
-const going: (Shot & { note: string })[] = [
-	{ src: yardAfter, note: 'On screen', alt: 'Vince’s design over a photo of the house: a dark glazed door, a planted island, a curving black gravel drive and outdoor sofas' },
-	{ src: pergola, note: 'In the yard', alt: 'The black house from the garden, with a white pergola on square columns, a seating area and beds in bloom' },
+	{ src: blueHouse, note: 'Then blue', alt: 'The house in bright blue stucco with dark shutters, a long white balcony and a thick hedge across the front' },
 ];
 // Rooms shot from different spots, so they sit side by side instead of under a slider.
 const pairs: (Shot & { note: string })[][] = [
 	[
-		{ src: livingBefore, note: 'The living room, before', alt: 'An empty living room with beige walls, wall sconces and a plain white fireplace' },
-		{ src: livingAfter, note: 'And after', alt: 'The living room with dark built-in bookcases around the fireplace, stacked firewood, a red rug and a white sofa' },
+		{ src: livingBefore, note: 'The living room, before', alt: 'An empty living room with beige walls and a small white fireplace between two windows' },
+		{ src: livingAfter, note: 'And after', alt: 'The same fireplace, now in a wall of dark bookcases and stacked firewood, seen past a white sofa from under a ceiling of old boards' },
 	],
 	[
 		{ src: familyBefore, note: 'The family room, before', alt: 'An empty gray room with curtains, a wall down the left side and a pile of new floorboards' },
@@ -356,7 +346,7 @@ const draft = import.meta.env.DEV;
 		<div class="project">
 			<span class="no display">02</span>
 			<h2 class="display" id="black">The black house</h2>
-			<p>It was cream. Then it was blue. I tried everything on a photo first, because Photoshop is cheaper than&nbsp;paint.</p>
+			<p>Not cream. Not&nbsp;blue.</p>
 		</div>
 		<div class="row">
 			{share(colors).map((s) => (
@@ -370,39 +360,18 @@ const draft = import.meta.env.DEV;
 
 	<section class="chapter wrap" aria-labelledby="how-black">
 		<div class="head">
-			<h2 class="display" id="how-black">How black is&nbsp;black?</h2>
-			<p>I painted it twice on screen before anyone opened a can. White trim&nbsp;won.</p>
+			<h2 class="display" id="how-black">How about&nbsp;black?</h2>
+			<p>Black walls, white trim and a front door to&nbsp;match.</p>
 		</div>
-		<div class="row">
-			{share(tests).map((s) => (
-				<figure style={`--grow:${s.grow}`}>
-					<Image src={s.src} alt={s.alt} widths={[480, 800, 1072]} sizes="(min-width: 48rem) 46vw, 92vw" quality={86} />
-					<figcaption>{s.note}</figcaption>
-				</figure>
-			))}
-		</div>
-	</section>
-
-	<section class="chapter wrap" aria-labelledby="going">
-		<div class="head">
-			<h2 class="display" id="going">Then I kept&nbsp;going.</h2>
-			<p>A new door, a garden, somewhere to sit. That’s <span class="whole">forty-two</span> layers on one phone photo, and then the real&nbsp;thing.</p>
-		</div>
-		<div class="row">
-			{share(going).map((s) => (
-				<figure style={`--grow:${s.grow}`}>
-					<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 2048]} sizes="(min-width: 48rem) 48vw, 92vw" quality={84} />
-					<figcaption>{s.note}</figcaption>
-				</figure>
-			))}
-		</div>
+		<Image src={eveningFront} alt="The black house at dusk from the front path, its white trim, balcony and pergola lit gold and the glazed black door glowing" widths={[640, 1080, 1600, 2000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
+		<Image class="again" src={eveningSide} alt="The black house at dusk from the side, string lights along the balcony and a flag on the pergola" widths={[640, 1080, 1600, 2000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
 	</section>
 
 	<section class="chapter" aria-labelledby="real">
 		<div class="wrap">
 			<div class="head">
-				<h2 class="display" id="real">And these are&nbsp;photos.</h2>
-				<p>Same spot, May 2021 and June 2025. No&nbsp;layers this&nbsp;time.</p>
+				<h2 class="display" id="real">Blue to&nbsp;black.</h2>
+				<p>Same spot, May 2021 and June&nbsp;2025.</p>
 			</div>
 		</div>
 		<Compare
@@ -515,7 +484,7 @@ const draft = import.meta.env.DEV;
 			<h2 class="display" id="night">Then it&nbsp;snowed.</h2>
 			<p>Black house, white night. I left the lights&nbsp;on.</p>
 		</div>
-		<Image src={snowNight} alt="The black house at night in deep snow, its white trim, balcony and pergola lit gold" widths={[640, 1080, 1600, 1932]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
+		<Image src={snowNight} alt="The black house at night in deep snow, its white trim, balcony and pergola lit gold" widths={[640, 1080, 1600, 2000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
 	</section>
 
 	<section class="next" aria-labelledby="cabins">
@@ -762,10 +731,6 @@ const draft = import.meta.env.DEV;
 	/* The next house. */
 	.next {
 		margin-top: clamp(4.5rem, 10vw, 9rem);
-	}
-
-	.whole {
-		white-space: nowrap;
 	}
 
 	/* The sketchbook: the same rule, no number, so it doesn’t read as part of the cabins. */
