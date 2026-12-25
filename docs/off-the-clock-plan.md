@@ -154,3 +154,12 @@ The home page gets one band under the work wall, a strip of the lying-down pictu
    are phone snapshots, so the best pieces want a new photo in flat daylight. Needs titles, years, media and sizes.
 
 None of this holds up moving the domain.
+
+## Lake Huyck (his ask, 2026-12-25)
+
+His resort as a story of its own at `/off-the-clock/lake-huyck/`: in his words, "how I created a dream lake cabin resort (from my childhood
+memories of being an Eagle Scout, traveling to national parks, and wanting to recreate that experience for families and guests)". The
+shoreline, docks, deck and yard before and after, then camp life, then the marketing. "All those photographs are mine", he said, so
+"Built it. Then shot it." leads into the print ad. The rooms stay on the Design page and the two link to each other.
+Left out: the retouched beach pictures ("beach add", "adjusted") and the old listing photos. The logo and woodcut icons aren't credited to him
+until he says so.

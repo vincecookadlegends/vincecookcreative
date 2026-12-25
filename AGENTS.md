@@ -62,7 +62,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   2026-12-23. Cut to the same canvas and feet as before, so
   `src/data/opener.json` and the chair's shadow still fit.
 - Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/off-the-clock` (his own work: the lying-down film and mosaic),
-  `/off-the-clock/photography`, `/about`, `/404`, plus redirects from every old Squarespace URL. The plan for the rest
+  `/off-the-clock/photography`, `/off-the-clock/art`, `/off-the-clock/design`, `/off-the-clock/lake-huyck` (his resort, as a story), `/about`, `/404`, plus redirects from every old Squarespace URL. The plan for the rest
   of Off the clock is in `docs/off-the-clock-plan.md`.
 - Case studies are an Astro content collection with a `format` of `campaign` or `piece`; films are
   Vimeo embeds that load only on play.
