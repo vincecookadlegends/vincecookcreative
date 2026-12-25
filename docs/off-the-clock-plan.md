@@ -15,7 +15,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   "See all 148" button. In each list the big and tall tiles fill six columns and two columns with no holes: any cut means
   checking the last rows at both widths. `at-the-movies` is a real photo (his word, 2026-12-24), taken in Park City, Utah. He named the
   "Ruby Theatre", maybe a dictation slip: no theater of that name turned up there, so the caption gives only the town until he confirms.
-  `montevideo-crew` is confirmed. Still a mystery: `somewhere-white` (October 2017; it looks like a salt flat).
+  `montevideo-crew` is confirmed. `somewhere-white` (October 2017) is captioned "Uruguay": on 2026-12-25 he said he thinks it is.
 - **Flat or it's out** (his rule, 2026-12-24): only pictures where he is completely flat on his back, in the film and the
   mosaic. Nothing where he sits up, props up his head, bends his knees or turns over: it breaks the sequence. Nine came out
   that day, two of them because the person lying down looks like someone else. Hands up is fine, and so is lying on a slope.
@@ -67,6 +67,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   hall sit side by side because they were shot from different spots. He sent these as finished pairs, but their old halves were
   listing-style photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August
   2020. Asked about the photos, he said on 2026-12-23: "All photos were taken by me, just to confirm". The marked one stays out.
+  The bathroom pair changed on 2026-12-25 (his ask: the ceiling is painted dark now, no iron, show as much of the room as possible). The after is the
+  picture he sent, his own photo retouched in ChatGPT; the before is his 2020 phone photo, brightened, which fits it better than the marked one.
   It closes on his night shot in the snow.
   **The cabins** (his ask, 2026-12-23): the A-frame outside (July 2022 to August 2024, the canoe hung between the windows) slides, the old photo
   leveled and laid onto the new one; two views of the room and the log
