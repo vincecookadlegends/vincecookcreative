@@ -35,7 +35,10 @@ export const trips: Trip[] = [
 		id: 'italy',
 		name: 'Italy',
 		when: '2005',
-		story: [],
+		story: [
+			'In\u00a0Italy, even the colors seemed to have a\u00a0past.',
+			'I\u00a0wanted these photographs to hold some of that richness, to leave you a\u00a0little unsure what year it was and almost certain you could smell and taste each\u00a0shot.',
+		],
 		pictures: [
 			{ name: 'garden', alt: 'A formal garden of clipped hedges and cypresses in low golden light', big: true },
 			{ name: 'promenade', alt: 'A lakeside walk with iron railings, a town under steep hills across the water', big: true },
@@ -144,7 +147,8 @@ export const trips: Trip[] = [
 			'Somewhere along the way, photographing the people, the weathered walls, the light on the streets, I\u00a0fell in love with Spain. I’ve been back again and again, and each time there’s something I\u00a0swear I’ve never seen\u00a0before.',
 		],
 		pictures: [
-			{ name: 'gorge', alt: 'A stone bridge high between the cliffs of a gorge', big: true },
+			{ name: 'terrace', alt: 'An empty table on a restaurant’s vine-covered terrace, above a village and green hills', big: true },
+			{ name: 'flowerpot', alt: 'A pot of flowers on a stone balustrade' },
 			{ name: 'cloister-fountain', alt: 'A mossy stone fountain under a Gothic arch' },
 			{ name: 'fountain-orange', alt: 'A great fountain lit orange at night' },
 			{ name: 'stained-glass', alt: 'A stained glass skylight set in a carved ceiling' },
@@ -168,8 +172,6 @@ export const trips: Trip[] = [
 			{ name: 'steep-street', alt: 'A man with a cane climbing a steep village street' },
 			{ name: 'lemon', alt: 'A green lemon on the branch' },
 			{ name: 'steps', alt: 'Rough stone steps climbing through a wood' },
-			{ name: 'terrace', alt: 'A table on a vine-covered terrace above a village and green hills', big: true },
-			{ name: 'flowerpot', alt: 'A pot of flowers on a stone balustrade' },
 			{ name: 'cliff', alt: 'Golden rocks high above a dark blue sea' },
 			{ name: 'pine', alt: 'A windswept tree on a rocky point in evening light' },
 			{ name: 'headland', alt: 'Dry grass and a road leading to a headland' },
@@ -204,6 +206,7 @@ export const trips: Trip[] = [
 			{ name: 'park-bench', alt: 'A woman in a black sweater and rolled-up jeans on a green bench, a tall bright hedge behind her' },
 			{ name: 'hedge-tunnel', alt: 'A dark doorway cut in a tall hedge' },
 			{ name: 'water-garden', alt: 'A narrow garden pool between walls of hedge' },
+			{ name: 'gorge', alt: 'A stone bridge high between the cliffs of a gorge', big: true },
 			{ name: 'plain', alt: 'Fields and olive groves far below a cliff' },
 			{ name: 'bullring', alt: 'An empty bullring, the sand half in shadow' },
 			{ name: 'ronda', alt: 'A house at the edge of a cliff, a white town on the plain below' },

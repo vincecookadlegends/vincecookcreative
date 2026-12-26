@@ -34,7 +34,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   cleared all of them.
 - **Mexico, Italy, First days, Provence, Spain** (2008, 2005, 2005, 2004, 2003, by the cameras' own dates; Google's
   2007 is the upload date) are mosaics of everything in his albums of those names plus "some of my favorites", at his
-  ask: put them all in and see. Spain's story is his own text, word for word (2026-12-26). Only doubles of the same shot are out. Each trip's `story` and its pictures, in the
+  ask: put them all in and see. Italy's and Spain's stories are his own text, word for word (2026-12-26).
+  Spain opens with the terrace: it is the Mallorca restaurant in his story. Only doubles of the same shot are out. Each trip's `story` and its pictures, in the
   order taken, are in `src/data/trips.ts`: one line a picture. Delete a line and the mosaic closes up by itself
   (`src/lib/mosaic.ts`); `big: true` makes one large, two or three big ones in a row share a line, `caption` takes his words for it. The dev server numbers the
   pictures, so he can drop repeats by number, and shows a spot where a story is missing; the public site shows neither.
