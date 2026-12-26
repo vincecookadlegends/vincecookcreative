@@ -155,6 +155,24 @@ figcaption {
 	text-wrap: balance;
 }
 
+/* The small row of links under a page's headline: straight to a chapter or a project. */
+.jump {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.2rem 1.4rem;
+	margin: clamp(1rem, 2.2vw, 1.75rem) 0 0;
+	padding: 0;
+	list-style: none;
+	font-weight: 600;
+}
+
+.jump a {
+	display: inline-block;
+	padding-block: 0.5rem;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.3em;
+}
+
 /* The yellow band that opens a page (his note, 2026-12-26: every page but the case studies (Ad Legends turns it black)). */
 .opening {
 	background: var(--yellow);
