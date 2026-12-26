@@ -50,6 +50,7 @@ export const trips: Trip[] = [
 			{ name: 'butcher', alt: 'A butcher in a tall white hat, hands on his hips, hams hanging above him' },
 			{ name: 'wine', alt: 'Five bottles of wine on a counter, the winemaker behind them' },
 			{ name: 'lane', alt: 'A shaded lane leading to bright yellow vines' },
+			{ name: 'waves', alt: 'Surf breaking against dark rocks', big: true },
 			{ name: 'salute', alt: 'The domes of Santa Maria della Salute across the water in Venice' },
 			{ name: 'mooring-poles', alt: 'Gondolas and mooring poles in front of a domed church' },
 			{ name: 'basilica', alt: 'The arches and spires of St Mark’s Basilica' },
@@ -74,7 +75,6 @@ export const trips: Trip[] = [
 			{ name: 'stone-bridge', alt: 'A stone bridge over fast water, a dome behind' },
 			{ name: 'lamp', alt: 'A street lamp glowing on an orange wall at night' },
 			{ name: 'siena', alt: 'The tower on the main square in Siena, framed by a dark archway' },
-			{ name: 'waves', alt: 'Surf breaking against dark rocks' },
 		],
 	},
 	{
