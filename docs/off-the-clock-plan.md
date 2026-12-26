@@ -70,7 +70,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   WDN Architecture. He sent the before photos on 2026-12-23: the
   front as he found it (a slider into the finished front), the new gable going up, and the ground floor at the studs. The room photos are from the 2019
   sale listing, photographer unknown.
-  **Church Road** (the black house; his name for it, 2026-12-26): his intro (150 years of additions, one idea to tie it together, which "How about black?" answers), his line, "Every home is a canvas. I just reveal what's underneath.", over the blue house, then
+  **Church Road** (the black house; his name for it, 2026-12-26): his intro (150 years of additions, one idea to tie it together, which "How about black?" answers), his line, "Every home is a canvas. I just reveal what's underneath.", in the same paragraph (his note), over the blue house, then
   "How about black?" with one evening shot. The beige 1983 print and the side view at dusk came out the same day. (Earlier ask, 2026-12-25:
   "more immediate", "just show the black house", "keep it simpler"). His Photoshop tests, the yard mockup, the tile and range hood section and
   the half-painted door all came out that day: not flattering, not part of the story. Don't bring them back. The snow shot shows whole. Keep its number and town out of the words: he may

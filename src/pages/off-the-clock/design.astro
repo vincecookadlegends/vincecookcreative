@@ -346,10 +346,9 @@ const draft = import.meta.env.DEV;
 		<div class="project">
 			<span class="no display">02</span>
 			<h2 class="display" id="black">Church Road</h2>
-			<div class="words">
-				<p>A historic home, built over 150&nbsp;years of&nbsp;additions. All it needed was one idea to&nbsp;tie it&nbsp;together.</p>
+			<div>
+				<p>A historic home, built over 150&nbsp;years of&nbsp;additions. All it needed was one idea to&nbsp;tie it&nbsp;together. Every home is a&nbsp;canvas. I&nbsp;just reveal what’s&nbsp;underneath.</p>
 				<p class="credit">Design: Vince&nbsp;Cook</p>
-				<p class="line"><span>Every home is a&nbsp;canvas.</span> <span>I&nbsp;just reveal what’s&nbsp;underneath.</span></p>
 			</div>
 		</div>
 		<figure>
@@ -813,23 +812,6 @@ const draft = import.meta.env.DEV;
 		margin: 0;
 	}
 
-	.project .words p:first-child {
-		max-width: 34rem;
-		text-wrap: pretty;
-	}
-
-	.project .line {
-		margin-top: clamp(1.5rem, 2.6vw, 2.25rem);
-		font-size: clamp(1.02rem, 5.1vw, 1.4rem);
-		font-weight: 500;
-		line-height: 1.3;
-	}
-
-	/* A sentence to a line. */
-	.project .line span {
-		display: block;
-	}
-
 	.project .credit {
 		margin-top: 1.25rem;
 		font-weight: 600;
@@ -915,14 +897,6 @@ const draft = import.meta.env.DEV;
 		.project > :last-child {
 			grid-column: 3 / 9;
 			margin-top: 1rem;
-		}
-
-		.project .words {
-			grid-column: 3 / -1;
-		}
-
-		.project .line {
-			font-size: clamp(1.4rem, 2.5vw, 2.1rem);
 		}
 
 		.intro,
