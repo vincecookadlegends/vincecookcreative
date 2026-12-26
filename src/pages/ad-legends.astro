@@ -210,9 +210,10 @@ const foilVar = `--foil: url(${frame.src})`;
 		grid-column: 3 / span 2;
 	}
 
+	/* Thin, so the gold doesn't compete with the faces (his note, 2026-12-26). */
 	.frame {
 		position: relative;
-		padding: 4%;
+		padding: 1.8%;
 		background: #b98a3c var(--foil) center / cover;
 	}
 
@@ -224,12 +225,12 @@ const foilVar = `--foil: url(${frame.src})`;
 		object-fit: cover;
 	}
 
-	/* The thin gold rule inside the frame. */
+	/* The hairline inside the frame, close to the edge and faint, clear of the faces. */
 	.frame::after {
 		content: '';
 		position: absolute;
-		inset: 7.5% 10%;
-		border: 1px solid rgb(214 178 104 / 0.42);
+		inset: 4% 5.4%;
+		border: 1px solid rgb(214 178 104 / 0.3);
 		pointer-events: none;
 	}
 
