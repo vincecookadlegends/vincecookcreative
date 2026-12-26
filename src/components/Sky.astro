@@ -43,6 +43,7 @@ const shots = data.map((s) => ({ ...s, src: files[`../assets/photography/sky/${s
 			<button type="button" class="back" aria-label="Scroll left">←</button>
 			<button type="button" class="on" aria-label="Scroll right">→</button>
 		</div>
+		<p class="how">From the horizon behind me, over my head, to the one in&nbsp;front.</p>
 	</div>
 </div>
 
@@ -223,6 +224,13 @@ const shots = data.map((s) => ({ ...s, src: files[`../assets/photography/sky/${s
 		font-weight: 600;
 	}
 
+	/* How each one is taken, under its place. */
+	.foot .how {
+		grid-column: 5 / 9;
+		margin-top: 0.3rem;
+		text-wrap: balance;
+	}
+
 	.keys {
 		grid-column: 9 / -1;
 		display: flex;
@@ -272,6 +280,11 @@ const shots = data.map((s) => ({ ...s, src: files[`../assets/photography/sky/${s
 			grid-column: 1 / -1;
 			grid-row: 2;
 			min-height: 1.6em;
+		}
+
+		.foot .how {
+			grid-column: 1 / -1;
+			grid-row: 3;
 		}
 	}
 </style>
