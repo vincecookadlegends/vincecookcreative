@@ -103,6 +103,7 @@ export const trips: Trip[] = [
 			{ name: 'church-tower', alt: 'A striped stone church tower against a deep blue sky' },
 			{ name: 'lookout', alt: 'A stone lookout over a city and its bay' },
 			{ name: 'boats', alt: 'Small painted boats pulled up beside a stone arch over the harbor' },
+			{ name: 'cafe-portrait', alt: 'A woman in a black turtleneck and long earrings in a wood-paneled café, chin on her hands, looking away', big: true },
 			{ name: 'frosted-vine', alt: 'Frost on red and yellow vine leaves' },
 			{ name: 'leaf-two', alt: 'A frosted leaf hanging point down' },
 			{ name: 'leaf', alt: 'A fallen leaf edged with frost' },
