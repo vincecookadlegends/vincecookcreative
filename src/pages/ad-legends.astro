@@ -7,27 +7,19 @@ import crestLegends from '../assets/ad-legends/crest-ad-legends.png';
 import crestAcademy from '../assets/ad-legends/crest-academy.png';
 import foil from '../assets/ad-legends/foil.jpg';
 import filmPoster from '../assets/ad-legends/film-poster.jpg';
-import leeClow from '../assets/ad-legends/lee-clow.jpg';
-import johnHegarty from '../assets/ad-legends/john-hegarty.jpg';
-import jimmySmith from '../assets/ad-legends/jimmy-smith.jpg';
-import donnaWeinheim from '../assets/ad-legends/donna-weinheim.jpg';
-import chuckPorter from '../assets/ad-legends/chuck-porter.jpg';
-import tomBurrell from '../assets/ad-legends/tom-burrell.jpg';
-import paulLavoie from '../assets/ad-legends/paul-lavoie.jpg';
-import timMcClure from '../assets/ad-legends/tim-mcclure.jpg';
 
 const academy = 'https://www.adlegends.ai/academy';
 
 // The Academy faculty and their master classes, as adlegends.ai/academy lists them (read 2026-12-21).
 const faculty = [
-	{ name: 'Lee Clow', firm: 'TBWA\\Media Arts Lab', lesson: 'Think Different', photo: leeClow },
-	{ name: 'Sir John Hegarty', firm: 'BBH, The Garage Soho', lesson: 'An Expression of You', photo: johnHegarty },
-	{ name: 'Jimmy Smith', firm: 'Amusement Park Entertainment', lesson: 'Beyond the Brief', photo: jimmySmith },
-	{ name: 'Donna Weinheim', firm: 'Cliff Freeman', lesson: 'Think Outside Every Box', photo: donnaWeinheim },
-	{ name: 'Chuck Porter', firm: 'Crispin Porter + Bogusky', lesson: 'Is It Interesting?', photo: chuckPorter },
-	{ name: 'Tom Burrell', firm: 'Burrell Communications', lesson: 'Squeeze the Juice', photo: tomBurrell },
-	{ name: 'Paul Lavoie', firm: 'TAXI', lesson: 'Constructive Doubt', photo: paulLavoie },
-	{ name: 'Tim McClure', firm: 'GSD&M', lesson: 'Don’t Mess With Ordinary', photo: timMcClure },
+	{ name: 'Lee Clow', lesson: 'Think Different' },
+	{ name: 'Sir John Hegarty', lesson: 'An Expression of You' },
+	{ name: 'Jimmy Smith', lesson: 'Beyond the Brief' },
+	{ name: 'Donna Weinheim', lesson: 'Think Outside Every Box' },
+	{ name: 'Chuck Porter', lesson: 'Is It Interesting?' },
+	{ name: 'Tom Burrell', lesson: 'Squeeze the Juice' },
+	{ name: 'Paul Lavoie', lesson: 'Constructive Doubt' },
+	{ name: 'Tim McClure', lesson: 'Don’t Mess With Ordinary' },
 ];
 
 // The Legends, in the order Ad Legends shows them (his screenshot, 2026-12-26). Eighteen fills nine, six and three across;
@@ -39,33 +31,32 @@ const names = [
 	'Ned Crowley', 'Ross Chowles', 'Steffan Postaer', 'Dave Metcalf', 'Vince Cook', 'Lee Clow',
 ];
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/ad-legends/legends/*.jpg', { eager: true });
-const legends = names.map((name) => ({
-	name,
-	src: files[`../assets/ad-legends/legends/${name.toLowerCase().replace(' ', '-')}.jpg`].default,
-}));
+const portrait = (name: string) =>
+	files[`../assets/ad-legends/legends/${name.replace('Sir ', '').toLowerCase().replace(' ', '-')}.jpg`].default;
 const frame = await getImage({ src: foil, width: 400, format: 'webp' });
+const foilVar = `--foil: url(${frame.src})`;
 ---
 
 <Base title="Ad Legends" description="Why Vince Cook co-founded Ad Legends, what he built there, and Ad Legends Academy.">
-	<header class="opening dark">
+	<header class="opening dark" style={foilVar}>
 		<div class="page-head wrap">
 			<p class="label">Ad Legends</p>
 			<h1><span>You can’t get them all in one&nbsp;room.</span> <span>We built the&nbsp;room.</span></h1>
 		</div>
-		<ul class="room wrap" role="list" aria-label="The Legends" style={`--foil: url(${frame.src})`}>
+		<ul class="room wrap" role="list" aria-label="The Legends">
 			{
-				legends.map((l) => (
+				names.map((name) => (
 					<li>
 						<div class="frame">
 							<Image
-								src={l.src}
+								src={portrait(name)}
 								alt=""
 								widths={[120, 200, 320, 480]}
 								sizes="(min-width: 64rem) 9.5vw, (min-width: 40rem) 14vw, 28vw"
 								loading="eager"
 							/>
 						</div>
-						<span>{l.name}</span>
+						<span>{name}</span>
 					</li>
 				))
 			}
@@ -122,15 +113,18 @@ const frame = await getImage({ src: foil, width: 400, format: 'webp' });
 			/>
 		</div>
 
-		<h3 class="sub">The faculty, and the&nbsp;master classes they&nbsp;teach</h3>
-		<ul class="faculty">
+		<h3 class="sub">The faculty<span class="wide">, and the&nbsp;master classes they&nbsp;teach</span></h3>
+		<ul class="faculty" role="list" style={foilVar}>
 			{
 				faculty.map((f) => (
 					<li>
 						<a href={academy}>
-							<Image src={f.photo} alt="" widths={[300, 600]} sizes="(min-width: 64rem) 16rem, 45vw" />
-							<span class="name">{f.name}</span>
-							<span class="firm">{f.firm}</span>
+							<div class="frame">
+								<Image src={portrait(f.name)} alt="" widths={[120, 240, 360]} sizes="(min-width: 48rem) 10.5vw, 21vw" />
+							</div>
+							<span class="name">
+								{f.name.slice(0, f.name.lastIndexOf(' '))} <span>{f.name.slice(f.name.lastIndexOf(' ') + 1)}</span>
+							</span>
 							<span class="lesson">{f.lesson}</span>
 						</a>
 					</li>
@@ -187,7 +181,7 @@ const frame = await getImage({ src: foil, width: 400, format: 'webp' });
 		background: #b98a3c var(--foil) center / cover;
 	}
 
-	.room img {
+	.frame img {
 		display: block;
 		width: 100%;
 		height: auto;
@@ -282,67 +276,83 @@ const frame = await getImage({ src: foil, width: 400, format: 'webp' });
 		color: var(--quiet);
 	}
 
+	/* The faculty: one small gallery, framed like the Legends above (his note, 2026-12-26). Eight fills one row, or two of four. */
 	.faculty {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1rem 0.6rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	.faculty li {
+		margin: 0;
+	}
+
 	.faculty a {
-		display: flex;
-		flex-direction: column;
+		display: block;
 		color: inherit;
+		text-align: center;
 		text-decoration: none;
 	}
 
-	.faculty img {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 3 / 4;
-		object-fit: cover;
-		margin-bottom: 0.8rem;
-		background: #0d0905;
-		transition: transform 0.5s ease;
-	}
-
-	.faculty a:hover img {
-		transform: scale(1.02);
-	}
-
 	.name {
-		font-weight: 600;
-		font-size: 1.05rem;
-		line-height: 1.2;
-	}
-
-	.firm {
-		color: var(--quiet);
-		font-size: 0.85rem;
-		line-height: 1.3;
-	}
-
-	.lesson {
+		display: block;
 		margin-top: 0.45rem;
-		font-size: 0.95rem;
-		line-height: 1.3;
+		font-size: 0.7rem;
+		font-weight: 600;
+		line-height: 1.2;
+		text-wrap: balance;
 	}
 
-	.lesson::before {
-		content: 'Master class: ';
-		color: var(--quiet);
+	.name span {
+		display: block;
+	}
+
+	.faculty a:hover .name {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	/* On a small screen the titles would be too small to read: names only, each on two lines. */
+	.lesson,
+	.wide {
+		display: none;
+	}
+
+	@media (min-width: 48rem) {
+		.faculty {
+			grid-template-columns: repeat(8, minmax(0, 1fr));
+			gap: 1rem;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.name {
+			font-size: 0.75rem;
+		}
+
+		.name span {
+			display: inline;
+		}
+
+		.wide {
+			display: inline;
+		}
+
+		.lesson {
+			display: block;
+			margin-top: 0.2rem;
+			color: var(--quiet);
+			font-size: 0.72rem;
+			line-height: 1.3;
+			text-wrap: balance;
+		}
 	}
 
 	.see {
 		margin-top: 2rem;
 		font-size: 1.1rem;
-	}
-
-	@media (max-width: 56rem) {
-		.faculty {
-			grid-template-columns: repeat(2, 1fr);
-		}
 	}
 </style>

@@ -60,7 +60,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - Yellow is rationed: the home opener, and on a case page the one band that answers the can't, the band that opens every other page but Ad Legends (`.opening` in `global.css`; his call, 2026-12-26), plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
   Ad Legends opens on black instead (his note, 2026-12-26): its eighteen Legends in bronze, in gold foil frames, which go
-  muddy on the yellow. Its two crests are small foil-edged badges in the first two columns.
+  muddy on the yellow. Its two crests are small foil-edged badges in the first two columns, and
+  the Academy faculty is one small gallery in the same frames.
 - The seated photo in the opener (`src/assets/vince-cutout.png`) is the current one, supplied by Vince on
   2026-12-23. Cut to the same canvas and feet as before, so
   `src/data/opener.json` and the chair's shadow still fit.
