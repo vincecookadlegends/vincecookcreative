@@ -64,6 +64,8 @@ import bedOneBefore from '../../assets/design/cabins/bed-one-before.jpg';
 import bedOneAfter from '../../assets/design/cabins/bed-one-after.jpg';
 import bedTwoBefore from '../../assets/design/cabins/bed-two-before.jpg';
 import bedTwoAfter from '../../assets/design/cabins/bed-two-after.jpg';
+import cabinBathBefore from '../../assets/design/cabins/bath-before.jpg';
+import cabinBathAfter from '../../assets/design/cabins/bath-after.jpg';
 import wallBefore from '../../assets/design/cabins/log-wall-before.jpg';
 import wallAfter from '../../assets/design/cabins/log-wall-after.jpg';
 import wideBefore from '../../assets/design/cabins/log-wide-before.jpg';
@@ -81,12 +83,8 @@ import sinkSketch from '../../assets/design/sketchbook/sink-sketch.jpg';
 import shelves from '../../assets/design/sketchbook/cabin-shelves.jpg';
 import shelvesSketch from '../../assets/design/sketchbook/cabin-shelves-sketch.jpg';
 import hearth from '../../assets/design/sketchbook/hearth.jpg';
-import hearthBefore from '../../assets/design/sketchbook/hearth-before.jpg';
-import hearthAfter from '../../assets/design/sketchbook/hearth-after.jpg';
 import hearthSketch from '../../assets/design/sketchbook/hearth-sketch.jpg';
 import hearthBuilt from '../../assets/design/sketchbook/hearth-built.jpg';
-import cabinBathBefore from '../../assets/design/sketchbook/cabin-bath-before.jpg';
-import cabinBathAfter from '../../assets/design/sketchbook/cabin-bath-after.jpg';
 import cabinBathDrawn from '../../assets/design/sketchbook/cabin-bath-drawn.jpg';
 import cabinBathBuilt from '../../assets/design/sketchbook/cabin-bath-built.jpg';
 import cabinVanity from '../../assets/design/sketchbook/cabin-vanity.jpg';
@@ -166,11 +164,10 @@ const drawn: { id: string; title: string; words: string; pair: Shot[] }[] = [
 		],
 	},
 ];
-// Rooms with a photo from before the work: old room to new across the page, then the sketch to a second photo that lines up
-// with it, beside one the page hasn’t used yet.
-const rebuilt: {
-	id: string; title: string; words: string; focus: string; start: number;
-	room: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
+// Narrower drawings that line up with the room: the sketch slides to it, beside a second photo. No old rooms down here: those sit
+// with their house (his call, 2026-12-26).
+const built: {
+	id: string; title: string; words: string;
 	shape: [number, number];
 	sketch: { before: ImageMetadata; after: ImageMetadata; alt: string; label: string };
 	beside: Shot[];
@@ -179,14 +176,6 @@ const rebuilt: {
 		id: 'stone',
 		title: 'Stone by\u00a0stone.',
 		words: 'This wall had a sofa and no fireplace. So I drew one: a timber mantel, shelves on both sides and, yes, every\u00a0rock.',
-		focus: '58% 50%',
-		start: 36,
-		room: {
-			before: hearthBefore,
-			after: hearthAfter,
-			alt: 'The cabin’s living room with a wood stove burning in a river stone fireplace, bookshelves either side and the lake outside',
-			label: 'Slide between the old living room and the one with the fireplace',
-		},
 		shape: [4, 5],
 		sketch: {
 			before: hearthSketch,
@@ -199,15 +188,7 @@ const rebuilt: {
 	{
 		id: 'herringbone',
 		title: 'Herringbone and\u00a0all.',
-		words: 'Out went the beige tub. The timber vanity and the herringbone shower were already on the\u00a0page.',
-		focus: '60% 50%',
-		start: 50,
-		room: {
-			before: cabinBathBefore,
-			after: cabinBathAfter,
-			alt: 'The cabin bathroom with a heavy timber vanity, two round mirrors and a glass shower in herringbone tile',
-			label: 'Slide between the old bathroom and the new one',
-		},
+		words: 'The timber vanity and the herringbone shower were on the page before they were in the\u00a0room.',
 		shape: [1, 1],
 		sketch: {
 			before: cabinBathDrawn,
@@ -589,6 +570,23 @@ const draft = import.meta.env.DEV;
 		</div>
 	</section>
 
+	<section class="chapter" aria-labelledby="timber">
+		<div class="wrap head">
+			<h2 class="display" id="timber">Tub out, timber&nbsp;in.</h2>
+			<p>Same mirrors, same windows. The shower is herringbone tile&nbsp;now.</p>
+		</div>
+		<Compare
+			before={cabinBathBefore}
+			after={cabinBathAfter}
+			alt="The cabin bathroom with a heavy timber vanity, two round mirrors and a glass shower in herringbone tile"
+			label="Slide between the old bathroom and the new one"
+			wide="3 / 2"
+			narrow="5 / 4"
+			focus="60% 50%"
+			start={50}
+		/>
+	</section>
+
 	<section class="next" aria-labelledby="hello">
 		<div class="wrap head">
 			<h2 class="display" id="hello">Hello,&nbsp;lake.</h2>
@@ -715,7 +713,7 @@ const draft = import.meta.env.DEV;
 		</section>
 	))}
 
-	{rebuilt.map((r) => (
+	{built.map((r) => (
 		<section class="chapter" aria-labelledby={r.id}>
 			<div class="wrap">
 				<div class="head">
@@ -723,7 +721,6 @@ const draft = import.meta.env.DEV;
 					<p>{r.words}</p>
 				</div>
 			</div>
-			<Compare {...r.room} wide="3 / 2" narrow="5 / 4" focus={r.focus} start={r.start} />
 			<div class="wrap">
 				<div class="row">
 					<div style={`--grow:${r.shape[0] / r.shape[1]}`}><Compare {...r.sketch} wide={r.shape.join(' / ')} narrow={r.shape.join(' / ')} focus="50% 50%" sizes="(min-width: 48rem) 46vw, 92vw" /></div>

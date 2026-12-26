@@ -92,10 +92,10 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   **The sketchbook** (his idea, 2026-12-23: the finished photo shows how it was inspired by a sketch): six of his drawings beside
   the rooms as built. Three line up well enough to slide: the sketch was moved and scaled as one piece (since 2026-12-24 the
   fireplace and kitchen sketches are also widened or narrowed by up to 15% to fit the new photos), so what doesn't match is what changed. The drawings, fireplace and bath are from his Google Photos (search "pencil drawing of a room":
-  over 40), the cabin rooms from his cabin folder on the Desktop. The stone fireplace and the herringbone bathroom (his ask,
-  2026-12-23) open on a slider from the old room to the new one, from real photos of the same corner. The fireplace has a
-  second, the sketch to the finished one straight on. The bathroom sketch slides too since 2026-12-25
-  (his ask), to a different finished photo than the slider above it (his note, 2026-12-24, was that it repeated), from his resort site, with the vanity
+  over 40), the cabin rooms from his cabin folder on the Desktop. The sketchbook shows drawings only (his call, 2026-12-26):
+  no old-room sliders in it. The old bathroom's moved up to The cabins ("Tub out, timber in."), and the fireplace's came out, since
+  "Hello, lake." already shows that corner. The fireplace sketch slides to the finished one straight on. The bathroom sketch slides too since 2026-12-25
+  (his ask), to a different finished photo than the old-room slider (his note, 2026-12-24, was that it repeated), from his resort site, with the vanity
   beside it; the shower straight on came out. Never use one after photo twice on the page.
   "You can't live in a drawing. Now you can." opens the page as one thought on yellow (his note, 2026-12-25), and so does "You can't go back to camp. So we built one." The old photos were shifted to line up, nothing drawn in.
   All six sketches were cleaned on 2026-12-25 (his ask: whiter paper, more contrast): shadows evened out, paper white, ink and pencil kept in
