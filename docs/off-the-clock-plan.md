@@ -24,6 +24,9 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   that day, two of them because the person lying down looks like someone else. Hands up is fine, and so is lying on a slope.
 - He has said yes to all the people in his own photos, from 2026-12-23 on. "Ten countries" counts the pictures on the page:
   adding or cutting one can change it.
+- **The opening** (2026-12-26, his idea): the can't on a yellow band, with his young self-portrait in a mirror
+  (`src/assets/photography/self.jpg`) running top to bottom in the right corner. The photograph stays whole: he asked for no
+  cutout. "You can't stop time. Hold still." is Claude's draft.
 - **180°** (`src/components/Sky.astro`), his side-by-side idea: 88 skies from 47 places joined into one, run by the time
   of day each was taken (7:03 am to 8:56 pm, 2019 to 2026), with "Turn it over" to stand the upside-down half on its
   feet and a slider to cross the day. The words are his own (2026-12-26). He sent 527 pictures by AirDrop on 2026-12-23 (they are in his Downloads). His
