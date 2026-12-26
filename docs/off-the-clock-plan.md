@@ -96,7 +96,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   the resort website, with the wood ceiling and retouched color, "the best of the best." So all three log cabin sliders (two of the living room, one of the
   kitchen) now end on wood-ceiling shots his resort site uses. The kitchen one is only 1440 wide: swap in the original if it turns up.
   **Numbers** (his ask, 2026-12-25): the houses are projects, so each opens with 01, 02, 03 beside its name under a rule heavier than the
-  rooms get, and the links at the top carry the same numbers. A new house takes the next one. The sketchbook isn't a project: same rule, no number.
+  rooms get, and the links at the top carry the same numbers. A new house takes the next one. The sketchbook is 04 (his call, 2026-12-26); it stays last.
   **The sketchbook** (his idea, 2026-12-23: the finished photo shows how it was inspired by a sketch): six of his drawings beside
   the rooms as built. Three line up well enough to slide: the sketch was moved and scaled as one piece (since 2026-12-24 the
   fireplace and kitchen sketches are also widened or narrowed by up to 15% to fit the new photos), so what doesn't match is what changed. The drawings, fireplace and bath are from his Google Photos (search "pencil drawing of a room":

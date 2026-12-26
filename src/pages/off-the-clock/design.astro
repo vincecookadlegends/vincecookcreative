@@ -209,7 +209,7 @@ const draft = import.meta.env.DEV;
 				<li><a href="#forest"><span class="no">01</span> Forest Avenue</a></li>
 				<li><a href="#black"><span class="no">02</span> Church Road</a></li>
 				<li><a href="#cabins"><span class="no">03</span> The cabins</a></li>
-				<li><a href="#sketchbook">The sketchbook</a></li>
+				<li><a href="#sketchbook"><span class="no">04</span> The sketchbook</a></li>
 			</ul>
 		</div>
 	</header>
@@ -641,10 +641,13 @@ const draft = import.meta.env.DEV;
 	</section>
 
 	<section class="next" aria-labelledby="sketchbook">
-		<div class="wrap"><div class="intro">
-			<h2 class="display" id="sketchbook">The sketchbook</h2>
-			<p>I draw the room before I build it. Slide from the ink to the real&nbsp;thing.</p>
-		</div></div>
+		<div class="wrap">
+			<div class="project">
+				<span class="no display">04</span>
+				<h2 class="display" id="sketchbook">The sketchbook</h2>
+				<p>I draw the room before I build it. Slide from the ink to the real&nbsp;thing.</p>
+			</div>
+		</div>
 		<Compare
 			before={fireplaceSketch}
 			after={fireplace}
@@ -757,7 +760,7 @@ const draft = import.meta.env.DEV;
 		gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
 	}
 
-	/* A project: its number, its name on a line of its own, a rule heavier than the rooms get. The sketchbook isn't one. */
+	/* A project: its number, its name on a line of its own, a rule heavier than the rooms get. */
 	.project {
 		display: grid;
 		gap: 0.6rem clamp(1rem, 2vw, 1.75rem);
@@ -788,8 +791,19 @@ const draft = import.meta.env.DEV;
 	}
 
 	.jump .no {
-		margin-right: 0.15rem;
 		font-weight: 800;
+	}
+
+	/* Two and two on a phone, lined up. */
+	@media (max-width: 47.99rem) {
+		.jump {
+			display: grid;
+			grid-template-columns: auto auto;
+			justify-content: start;
+			column-gap: 1.2rem;
+			font-size: clamp(0.8rem, 4.1vw, 1rem);
+			white-space: nowrap;
+		}
 	}
 
 	.project p,
@@ -853,13 +867,6 @@ const draft = import.meta.env.DEV;
 	/* The next house. */
 	.next {
 		margin-top: clamp(4.5rem, 10vw, 9rem);
-	}
-
-	/* The sketchbook: the same rule, no number, so it doesn’t read as part of the cabins. */
-	.next .intro {
-		padding-top: clamp(1.25rem, 2.4vw, 2.25rem);
-		margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
-		border-top: 14px solid var(--ink);
 	}
 
 	figure {
