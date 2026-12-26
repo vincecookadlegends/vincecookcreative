@@ -1,10 +1,11 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Film from '../components/Film.astro';
 import crestLegends from '../assets/ad-legends/crest-ad-legends.png';
 import crestAcademy from '../assets/ad-legends/crest-academy.png';
+import foil from '../assets/ad-legends/foil.jpg';
 import filmPoster from '../assets/ad-legends/film-poster.jpg';
 import leeClow from '../assets/ad-legends/lee-clow.jpg';
 import johnHegarty from '../assets/ad-legends/john-hegarty.jpg';
@@ -30,7 +31,8 @@ const faculty = [
 ];
 
 // The Legends, in the order Ad Legends shows them (his screenshot, 2026-12-26). Eighteen fills nine, six and three across;
-// a different number leaves a hole. Every portrait is black and white on pure black, 600 × 800, so they join into one picture.
+// a different number leaves a hole. The portraits are Ad Legends' own bronze ones, 600 × 800, evened to one tone; each hangs
+// in a gold foil frame with a thin gold rule inside it, as on adlegends.ai (his note, 2026-12-26).
 const names = [
 	'Rick Boyko', 'Chuck Porter', 'Jimmy Smith', 'Paul Lavoie', 'Cheryl Berman', 'Tom Burrell',
 	'Donna Weinheim', 'Lewis Williams', 'Jon Bond', 'Lisa Bennett', 'Eugene Cheong', 'Miguel Bemfica',
@@ -41,25 +43,28 @@ const legends = names.map((name) => ({
 	name,
 	src: files[`../assets/ad-legends/legends/${name.toLowerCase().replace(' ', '-')}.jpg`].default,
 }));
+const frame = await getImage({ src: foil, width: 400, format: 'webp' });
 ---
 
 <Base title="Ad Legends" description="Why Vince Cook co-founded Ad Legends, what he built there, and Ad Legends Academy.">
-	<header class="opening">
+	<header class="opening dark">
 		<div class="page-head wrap">
 			<p class="label">Ad Legends</p>
 			<h1><span>You can’t get them all in one&nbsp;room.</span> <span>We built the&nbsp;room.</span></h1>
 		</div>
-		<ul class="room" role="list" aria-label="The Legends">
+		<ul class="room wrap" role="list" aria-label="The Legends" style={`--foil: url(${frame.src})`}>
 			{
 				legends.map((l) => (
 					<li>
-						<Image
-							src={l.src}
-							alt=""
-							widths={[200, 320, 480, 600]}
-							sizes="(min-width: 64rem) 11.2vw, (min-width: 40rem) 16.7vw, 33.4vw"
-							loading="eager"
-						/>
+						<div class="frame">
+							<Image
+								src={l.src}
+								alt=""
+								widths={[120, 200, 320, 480]}
+								sizes="(min-width: 64rem) 9.5vw, (min-width: 40rem) 14vw, 28vw"
+								loading="eager"
+							/>
+						</div>
 						<span>{l.name}</span>
 					</li>
 				))
@@ -68,6 +73,7 @@ const legends = names.map((name) => ({
 	</header>
 
 	<div class="part intro wrap">
+	<Image class="crest" src={crestLegends} alt="The Ad Legends crest" widths={[130, 260, 420]} sizes="(min-width: 48rem) 8.125rem, 5.5rem" />
 	<div class="prose">
 		<p class="big">Everyone has AI now. Almost no one has the big&nbsp;idea.</p>
 		<p>
@@ -89,12 +95,12 @@ const legends = names.map((name) => ({
 		</p>
 		<p><a href="https://adlegends.ai/">See Ad Legends</a></p>
 	</div>
-	<Image class="crest" src={crestLegends} alt="The Ad Legends crest" widths={[240, 474]} sizes="(min-width: 48rem) 19rem, 11rem" />
 	</div>
 
 	<section class="section wrap" aria-labelledby="academy">
 		<h2 id="academy">Ad Legends Academy</h2>
 		<div class="part">
+		<Image class="crest" src={crestAcademy} alt="The Ad Legends Academy crest" widths={[130, 260, 420]} sizes="(min-width: 48rem) 8.125rem, 5.5rem" />
 		<div class="prose academy">
 			<p class="big">Answers are cheap now. Knowing which question is worth asking isn’t.</p>
 			<p>
@@ -104,7 +110,6 @@ const legends = names.map((name) => ({
 				Advertising Club of New York. We’re working with universities on pilots for spring 2027.
 			</p>
 		</div>
-		<Image class="crest" src={crestAcademy} alt="The Ad Legends Academy crest" widths={[240, 592]} sizes="(min-width: 48rem) 19rem, 11rem" />
 		</div>
 
 		<div class="film">
@@ -152,39 +157,57 @@ const legends = names.map((name) => ({
 		display: block;
 	}
 
-	/* Edge to edge with no gaps, so the black behind each of them reads as one room. */
+	/* The Legends on black: bronze and gold go muddy on the yellow (tried 2026-12-26). */
+	.dark {
+		background: #000;
+		color: #fff;
+	}
+
+	.dark .label {
+		color: #b9b4aa;
+	}
+
+	/* Framed portraits, hung in rows. */
 	.room {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		margin: 0;
-		padding: 0;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.1rem 0.7rem;
+		margin-block: 0;
+		padding-bottom: clamp(2rem, 4vw, 3.25rem);
 		list-style: none;
-		background: #000;
-		overflow: hidden;
 	}
 
 	.room li {
-		position: relative;
 		margin: 0;
+	}
+
+	.frame {
+		position: relative;
+		padding: 4%;
+		background: #b98a3c var(--foil) center / cover;
 	}
 
 	.room img {
 		display: block;
-		/* A hair wider, so no line of light shows between two of them. */
-		width: calc(100% + 1px);
-		max-width: none;
-		aspect-ratio: 1;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 4;
 		object-fit: cover;
-		object-position: 50% 15%;
+	}
+
+	/* The thin gold rule inside the frame. */
+	.frame::after {
+		content: '';
+		position: absolute;
+		inset: 7.5% 10%;
+		border: 1px solid rgb(214 178 104 / 0.42);
+		pointer-events: none;
 	}
 
 	.room span {
-		position: absolute;
-		inset: auto 0 0;
-		padding: 2.5rem 0.15rem 0.55rem;
-		background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
-		color: #fff;
-		font-size: 0.75rem;
+		display: block;
+		margin-top: 0.5rem;
+		font-size: clamp(0.66rem, 3.1vw, 0.75rem);
 		font-weight: 500;
 		line-height: 1.2;
 		text-align: center;
@@ -193,47 +216,41 @@ const legends = names.map((name) => ({
 
 	@media (min-width: 40rem) {
 		.room {
-			grid-template-columns: repeat(6, 1fr);
-		}
-
-		.room img {
-			aspect-ratio: 3 / 4;
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			gap: 1.4rem 1rem;
 		}
 	}
 
 	@media (min-width: 64rem) {
 		.room {
-			grid-template-columns: repeat(9, 1fr);
+			grid-template-columns: repeat(9, minmax(0, 1fr));
 		}
 	}
 
-	/* A part of the story: its words, and its crest in the last four columns. */
+	/* A part of the story: its crest as a badge in the first two columns, its words from the third. */
 	.part {
 		display: grid;
-		gap: 1.5rem clamp(1rem, 2vw, 1.75rem);
+		gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
 	}
 
 	.crest {
-		width: 11rem;
+		width: 5.5rem;
 		height: auto;
-		order: -1;
 	}
 
 	@media (min-width: 48rem) {
 		.part {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
-			align-items: center;
+			align-items: start;
 		}
 
 		.part .prose {
-			grid-column: 1 / 9;
+			grid-column: 3 / 11;
 		}
 
 		.crest {
-			grid-column: 9 / -1;
-			justify-self: end;
-			width: min(100%, 19rem);
-			order: 0;
+			grid-column: 1 / 3;
+			width: min(100%, 8.125rem);
 		}
 	}
 
