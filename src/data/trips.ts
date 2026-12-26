@@ -43,7 +43,7 @@ export const trips: Trip[] = [
 			{ name: 'lake', alt: 'A village on a lake, seen from a boat in hazy light' },
 			{ name: 'lakeside-tree', alt: 'A gnarled tree over a lake, a few leaves left on it' },
 			{ name: 'lake-flowers', alt: 'Yellow and purple flowers on the shore of a blue lake' },
-			{ name: 'garden-wall', alt: 'A sepia portrait of a woman in black on a bench by a vine-covered garden wall, a hillside town behind her', big: true },
+			{ name: 'garden-wall', alt: 'A sepia portrait of a woman in black on a bench by a vine-covered garden wall, a hillside town behind her' },
 			{ name: 'cafe-chairs', alt: 'Bentwood chairs in an empty café, sun flooding the floor' },
 			{ name: 'ginkgo', alt: 'A yellow tree throwing long shadows down a lawn' },
 			{ name: 'painted-arch', alt: 'A painted arch over a stone column, lit by the sun' },
