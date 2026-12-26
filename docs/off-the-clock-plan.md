@@ -25,8 +25,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 - He has said yes to all the people in his own photos, from 2026-12-23 on. "Ten countries" counts the pictures on the page:
   adding or cutting one can change it.
 - **The opening** (2026-12-26, his idea): the can't on a yellow band, with Vince reflected in a glass of beer
-  (`src/assets/photography/glass.png`), cut out in color and running off the band's top and foot. The empty parts of the
-  glass are already tinted with the band's yellow, so remake the file if the yellow changes. It replaced his young
+  (`src/assets/photography/glass.png`), cut out, in black and white like him on the home page's chair (his note), running off the
+  band's top and foot. It replaced his young
   self-portrait in a mirror, which is in git history (`src/assets/photography/self.jpg`). "You can't stop time. Hold
   still." is Claude's draft.
 - **180°** (`src/components/Sky.astro`), his side-by-side idea: 88 skies from 47 places joined into one, run by the time
