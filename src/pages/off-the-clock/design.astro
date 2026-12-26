@@ -1,9 +1,9 @@
 ---
-// Houses and things Vince designed. Forest Avenue: the architect's drawing, his ink on it, the house. The black house:
-// cream, blue, then black, and the same spots before and after. The cabins: 2022 and
+// Houses and things Vince designed. Forest Avenue: the architect's drawing, his ink on it, the house. Church Road, the black
+// house: blue, then black, and the same spots before and after. The cabins: 2022 and
 // since. The sketchbook: his drawings of rooms, each with the room as built (two houses, two cabins). Every before is
-// his own phone photo, except the old stairs, which he asked for and which keeps its VHT Studios mark. Keep street numbers, towns and the black house's street out of
-// the words.
+// his own phone photo, except the old stairs, which he asked for and which keeps its VHT Studios mark. Keep street numbers and towns out of
+// the words (he named Church Road himself, 2026-12-26).
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
@@ -29,7 +29,6 @@ import blueBath from '../../assets/design/forest/blue-bath.jpg';
 import blackBath from '../../assets/design/forest/black-bath.jpg';
 import snow from '../../assets/design/forest/snow.jpg';
 import fire from '../../assets/design/forest/fire.jpg';
-import print1983 from '../../assets/design/black-house/1983.jpg';
 import blueHouse from '../../assets/design/black-house/blue.jpg';
 import foundBefore from '../../assets/design/forest/found-before.jpg';
 import foundAfter from '../../assets/design/forest/found-after.jpg';
@@ -51,7 +50,6 @@ import entryBefore from '../../assets/design/black-house/entry-before.jpg';
 import stairsBefore from '../../assets/design/black-house/stairs-before.jpg';
 import hallAfter from '../../assets/design/black-house/hall-after.jpg';
 import eveningFront from '../../assets/design/black-house/evening-front.jpg';
-import eveningSide from '../../assets/design/black-house/evening-side.jpg';
 import snowNight from '../../assets/design/black-house/snow-night.jpg';
 import aFrameBefore from '../../assets/design/cabins/a-frame-before.jpg';
 import aFrameAfter from '../../assets/design/cabins/a-frame-after.jpg';
@@ -105,10 +103,6 @@ const rooms: Shot[] = [
 const baths: Shot[] = [
 	{ src: blueBath, alt: 'A bathroom with a shower in bright blue patterned tile and a double wooden vanity' },
 	{ src: blackBath, alt: 'A shower in black and white patterned tile with brass fittings' },
-];
-const colors: (Shot & { note: string })[] = [
-	{ src: print1983, note: '1983', alt: 'An old print of the house in cream stucco with black shutters and a white balcony' },
-	{ src: blueHouse, note: 'Then blue', alt: 'The house in bright blue stucco with dark shutters, a long white balcony and a thick hedge across the front' },
 ];
 // A room shot from two different spots, so the pictures sit side by side instead of under a slider.
 const pairs: (Shot & { note: string })[][] = [
@@ -213,7 +207,7 @@ const draft = import.meta.env.DEV;
 			<h1><span>You can’t live in a&nbsp;drawing.</span> <span>Now you&nbsp;can.</span></h1>
 			<ul class="jump" role="list">
 				<li><a href="#forest"><span class="no">01</span> Forest Avenue</a></li>
-				<li><a href="#black"><span class="no">02</span> The black house</a></li>
+				<li><a href="#black"><span class="no">02</span> Church Road</a></li>
 				<li><a href="#cabins"><span class="no">03</span> The cabins</a></li>
 				<li><a href="#sketchbook">The sketchbook</a></li>
 			</ul>
@@ -351,17 +345,13 @@ const draft = import.meta.env.DEV;
 	<section class="next wrap" aria-labelledby="black">
 		<div class="project">
 			<span class="no display">02</span>
-			<h2 class="display" id="black">The black house</h2>
-			<p>Not cream. Not&nbsp;blue.</p>
+			<h2 class="display" id="black">Church Road</h2>
+			<p class="line"><span>Every home is a&nbsp;canvas.</span> <span>I&nbsp;just reveal what’s&nbsp;underneath.</span></p>
 		</div>
-		<div class="row">
-			{share(colors).map((s) => (
-				<figure style={`--grow:${s.grow}`}>
-					<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1994].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 58vw, 92vw" quality={84} />
-					<figcaption>{s.note}</figcaption>
-				</figure>
-			))}
-		</div>
+		<figure>
+			<Image src={blueHouse} alt="The house in bright blue stucco with dark shutters, a long white balcony and a thick hedge across the front" widths={[640, 1080, 1600, 1994]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
+			<figcaption>When it was blue</figcaption>
+		</figure>
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="how-black">
@@ -370,7 +360,6 @@ const draft = import.meta.env.DEV;
 			<p>Black walls, white trim and a front door to&nbsp;match.</p>
 		</div>
 		<Image src={eveningFront} alt="The black house at dusk from the front path, its white trim, balcony and pergola lit gold and the glazed black door glowing" widths={[640, 1080, 1600, 2000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
-		<Image class="again" src={eveningSide} alt="The black house at dusk from the side, string lights along the balcony and a flag on the pergola" widths={[640, 1080, 1600, 2000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
 	</section>
 
 	<section class="chapter" aria-labelledby="real">
@@ -806,6 +795,17 @@ const draft = import.meta.env.DEV;
 		margin: 0;
 	}
 
+	.project .line {
+		font-size: clamp(1.02rem, 5.1vw, 1.4rem);
+		font-weight: 500;
+		line-height: 1.3;
+	}
+
+	/* A sentence to a line. */
+	.project .line span {
+		display: block;
+	}
+
 	.project .credit {
 		margin-top: 1.25rem;
 		font-weight: 600;
@@ -898,6 +898,11 @@ const draft = import.meta.env.DEV;
 		.project > :last-child {
 			grid-column: 3 / 9;
 			margin-top: 1rem;
+		}
+
+		.project .line {
+			grid-column: 3 / -1;
+			font-size: clamp(1.4rem, 2.5vw, 2.1rem);
 		}
 
 		.intro,
