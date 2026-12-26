@@ -138,15 +138,20 @@ const cabinRooms: (Shot & { note: string })[][] = [
 		{ src: loftAfter, note: 'And now', alt: 'The same view now, with leather sofas, bright pillows, lit lamps, an open skylight, two paddles on the loft rail and a black fridge' },
 	],
 ];
-const cabinBeds: (Shot & { note: string })[][] = [
-	[
-		{ src: bedOneBefore, note: 'July 2022', alt: 'An A-frame bedroom with a star quilt, blue curtains, a stack of plastic shelves and red-brown floors' },
-		{ src: bedOneAfter, note: 'And now', alt: 'The same bed in white with a patterned wool blanket, warm lamps, a hide on gray plank floors and the same wood beams' },
-	],
-	[
-		{ src: bedTwoBefore, note: 'July 2022', alt: 'The second A-frame bedroom, with red curtains, red pillows, a star quilt and a tower fan' },
-		{ src: bedTwoAfter, note: 'And now', alt: 'The second bedroom with a striped wool blanket, log-slice nightstands, white curtains and the lamps on' },
-	],
+// Each pair is cropped to match, so the beams and boards run straight through the line.
+const cabinBeds = [
+	{
+		before: bedOneBefore,
+		after: bedOneAfter,
+		alt: 'The same A-frame bedroom now, with a wood headboard, a striped wool blanket, warm lamps, sheer curtains and gray plank floors under the same wood beams',
+		label: 'Slide between the first bedroom in July 2022 and now',
+	},
+	{
+		before: bedTwoBefore,
+		after: bedTwoAfter,
+		alt: 'The second bedroom now, with a wood headboard, a patterned wool blanket on white, a log-slice nightstand and a hide on the floor',
+		label: 'Slide between the second bedroom in July 2022 and now',
+	},
 ];
 const oak: (Shot & { note: string })[] = [
 	{ src: oakBefore, note: 'July 2022', alt: 'The log cabin’s old kitchen, with oak cabinets, a scalloped valance and laminate counters' },
@@ -550,21 +555,21 @@ const draft = import.meta.env.DEV;
 		<Image class="again" src={aFrameLamps} alt="The whole A-frame at dusk, white boards glowing in the lamplight, with the skylight, an antler chandelier and fall leaves outside the glass" widths={[640, 1080, 1600, 2400, 3000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={84} />
 	</section>
 
-	<section class="chapter wrap" aria-labelledby="beds">
-		<div class="head">
+	<section class="chapter" aria-labelledby="beds">
+		<div class="wrap head">
 			<h2 class="display" id="beds">Sleep on&nbsp;it.</h2>
 			<p>Both A-frame bedrooms. The beams stayed. The curtains&nbsp;didn’t.</p>
 		</div>
-		{cabinBeds.map((row) => (
-			<div class="row">
-				{share(row).map((s) => (
-					<figure style={`--grow:${s.grow}`}>
-						<Image src={s.src} alt={s.alt} widths={[480, 800, 1200, 1800, 2400].filter((w) => w <= s.src.width)} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
-						<figcaption>{s.note}</figcaption>
-					</figure>
-				))}
-			</div>
-		))}
+		<div class="row">
+			{cabinBeds.map((bed) => {
+				const { width, height } = bed.after;
+				return (
+					<div style={`--grow:${width / height}`}>
+						<Compare {...bed} wide={`${width} / ${height}`} narrow={`${width} / ${height}`} focus="50% 50%" sizes="(min-width: 48rem) 58vw, 100vw" />
+					</div>
+				);
+			})}
+		</div>
 	</section>
 
 	<section class="next" aria-labelledby="hello">

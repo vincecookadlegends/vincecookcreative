@@ -81,7 +81,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   The loft "after" is his own pick (2026-12-25): it faces the loft straight on, like the before. The dusk one it replaced was "not my favorite".
   On 2026-12-24 he asked for romantic afters over matched ones: lamps, fall light, better angles. The log kitchen's after
   shows the wood-paneled ceiling. Links to lakehuyckresort.com.
-  Added 2026-12-25 at his ask: both A-frame bedrooms side by side, and sliders of the log cabin. Same day he sent sharper befores (July 2022) and asked that any new photos come from
+  Added 2026-12-25 at his ask: both A-frame bedrooms side by side (sliders since the same evening, ending on the March 2024 photos with the headboards, his ask), and sliders of the log cabin. Same day he sent sharper befores (July 2022) and asked that any new photos come from
   the resort website, with the wood ceiling and retouched color, "the best of the best." So all three log cabin sliders (two of the living room, one of the
   kitchen) now end on wood-ceiling shots his resort site uses. The kitchen one is only 1440 wide: swap in the original if it turns up.
   **Numbers** (his ask, 2026-12-25): the houses are projects, so each opens with 01, 02, 03 beside its name under a rule heavier than the
@@ -177,3 +177,5 @@ The coffee mug on the old bench ("Good coffee. Bad bench.") came out the same da
 tracks, "May 2023" ("unnecessary"). Each of those two chapters is now its slider and one full-width picture.
 "Leave no stone unturned." (the log cabin's yard and the fire pit) came out too: "not an impressive transformation". Its two cabin photos were
 taken from opposite sides, and no early photo shows the fire pit's spot. A before and after needs the same angle and a big change.
+The deck's pair ("Save me a seat.") was cut for the same reason ("Same here"), then came back as a slider: a September 2022 photo from Google Photos
+(search "deck 2022") shows it half stained from the same spot as the sunset one. The sunset photo is only 1440 wide.

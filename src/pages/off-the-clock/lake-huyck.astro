@@ -25,8 +25,8 @@ import printAd from '../../assets/huyck/print-ad.jpg';
 import winter from '../../assets/huyck/winter.jpg';
 
 type Shot = { src: ImageMetadata; alt: string; note?: string };
-type Slider = { before: ImageMetadata; after: ImageMetadata; alt: string; label: string; wide: string; narrow: string; focus: string };
-type Chapter = { id: string; title: string; words: string; slider?: Slider; row?: Shot[]; again?: Shot };
+type Slider = { before: ImageMetadata; after: ImageMetadata; alt: string; label: string; wide: string; narrow: string; focus: string; start?: number };
+type Chapter = { id: string; title: string; words: string; slider: Slider; again?: Shot };
 
 const chapters: Chapter[] = [
 	{
@@ -62,11 +62,17 @@ const chapters: Chapter[] = [
 	{
 		id: 'deck',
 		title: 'Save me a\u00a0seat.',
-		words: 'The deck was half new boards, half old ones. Now it’s where everybody goes when the sky turns\u00a0pink.',
-		row: [
-			{ src: deckBefore, note: 'July 2022', alt: 'The A-frame’s deck with bare yellow boards, one bright new post and nowhere to sit' },
-			{ src: deckAfter, note: 'And now', alt: 'The deck stained dark under a purple and orange sunset, with red chairs facing the lake' },
-		],
+		words: 'September 2022: half stained, the paint tray still out. Now it’s where everybody goes when the sky turns\u00a0pink.',
+		slider: {
+			before: deckBefore,
+			after: deckAfter,
+			alt: 'The same deck stained dark under a purple and orange sunset, with red chairs, a long table and the beach below',
+			label: 'Slide between the half-stained deck and the finished one',
+			wide: '3 / 2',
+			narrow: '9 / 8',
+			focus: '50% 70%',
+			start: 58,
+		},
 	},
 ];
 const camp: Shot[] = [
@@ -147,20 +153,12 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 					<p>{c.words}</p>
 				</div>
 			</div>
-			{c.slider && <Compare {...c.slider} />}
-			<div class="wrap">
-				{c.row && (
-					<div class="row">
-						{share(c.row).map((s) => (
-							<figure style={`--grow:${s.grow}`}>
-								<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
-								<figcaption>{s.note}</figcaption>
-							</figure>
-						))}
-					</div>
-				)}
-				{c.again && <Image class="again" src={c.again.src} alt={c.again.alt} widths={widths(c.again.src)} sizes="92vw" quality={84} />}
-			</div>
+			<Compare {...c.slider} />
+			{c.again && (
+				<div class="wrap">
+					<Image class="again" src={c.again.src} alt={c.again.alt} widths={widths(c.again.src)} sizes="92vw" quality={84} />
+				</div>
+			)}
 		</section>
 	))}
 
