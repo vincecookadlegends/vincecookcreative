@@ -81,7 +81,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   The loft "after" is his own pick (2026-12-25): it faces the loft straight on, like the before. The dusk one it replaced was "not my favorite".
   On 2026-12-24 he asked for romantic afters over matched ones: lamps, fall light, better angles. The log kitchen's after
   shows the wood-paneled ceiling. Links to lakehuyckresort.com.
-  Added 2026-12-25 at his ask: both A-frame bedrooms side by side (sliders since the same evening, ending on the March 2024 photos with the headboards, his ask), and sliders of the log cabin. Same day he sent sharper befores (July 2022) and asked that any new photos come from
+  Added 2026-12-25 at his ask: both A-frame bedrooms side by side (sliders since the same evening, ending on the headboard photos from the resort site, his ask; the files here are the same two shots at full size), and sliders of the log cabin. Same day he sent sharper befores (July 2022) and asked that any new photos come from
   the resort website, with the wood ceiling and retouched color, "the best of the best." So all three log cabin sliders (two of the living room, one of the
   kitchen) now end on wood-ceiling shots his resort site uses. The kitchen one is only 1440 wide: swap in the original if it turns up.
   **Numbers** (his ask, 2026-12-25): the houses are projects, so each opens with 01, 02, 03 beside its name under a rule heavier than the
