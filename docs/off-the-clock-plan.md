@@ -45,7 +45,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   with the lying-down page. His story of the Procter & Gamble project sits above it, and below it a spot for his diary
   pages, which he will photograph. The words are his own (2026-12-26), and he confirmed the San; the
   story ends on the children, right above their pictures. Not on the page until he confirms it: where it was (Ondangwa and Okongo are guesses). Never show the name written in the notebook picture: she was a schoolgirl.
-- **Namibia**: 20 pictures, children's faces cleared by Vince 2026-12-23. The lions and the elephant may be from South
+- **Namibia**: 30 pictures (ten added at his ask, 2026-12-26, from the full-size album in `upload/photography/namibia`), laid out
+  in the order of his story; children's faces cleared by Vince 2026-12-23. The lions and the elephant may be from South
   Africa; he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
   finds the rest.
 
