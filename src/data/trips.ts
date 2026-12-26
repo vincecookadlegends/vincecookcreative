@@ -1,4 +1,4 @@
-import type { Picture } from '../lib/mosaic';
+import type { Node, Picture } from '../lib/mosaic';
 
 export type Trip = {
 	id: string;
@@ -8,6 +8,8 @@ export type Trip = {
 	story: string[];
 	/** In the order he took them, after the one that opens. To drop one, delete its line; the mosaic closes up. */
 	pictures: Picture[];
+	/** A desktop layout set by hand, for a set too small to lay itself out well. */
+	wide?: Node;
 };
 
 export const trips: Trip[] = [
@@ -83,10 +85,12 @@ export const trips: Trip[] = [
 		when: '2005',
 		story: [],
 		pictures: [
+			{ name: 'together', alt: 'A sepia portrait of a mother with her eyes closed, cheek to cheek with her sleeping newborn', big: true },
 			{ name: 'wide-awake', alt: 'A newborn wrapped in a towel, looking up' },
 			{ name: 'asleep', alt: 'A newborn’s sleeping face, close up' },
 			{ name: 'feet', alt: 'A newborn’s feet in a grown-up’s hands' },
 		],
+		wide: { row: ['together', { col: ['wide-awake', { row: ['asleep', 'feet'] }] }] },
 	},
 	{
 		id: 'provence',
