@@ -25,8 +25,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 - He has said yes to all the people in his own photos, from 2026-12-23 on. "Ten countries" counts the pictures on the page:
   adding or cutting one can change it.
 - **180°** (`src/components/Sky.astro`), his side-by-side idea: 88 skies from 47 places joined into one, run by the time
-  of day each was taken (7:03 am to 8:56 pm, 2021 to 2026), with "Turn it over" to stand the upside-down half on its
-  feet and a slider to cross the day. He sent 527 pictures by AirDrop on 2026-12-23 (they are in his Downloads). His
+  of day each was taken (7:03 am to 8:56 pm, 2019 to 2026), with "Turn it over" to stand the upside-down half on its
+  feet and a slider to cross the day. The words are his own (2026-12-26). He sent 527 pictures by AirDrop on 2026-12-23 (they are in his Downloads). His
   rule: all one size, the wider ones over the thinner ones, and leave out what slipped in by accident. So every picture
   in `src/assets/photography/sky/` is 978 × 2200, trimmed so both horizons sit near 17% and 80% of the height; a new one
   must be prepared the same way. The thin early ones (Ronda, Barcelona, Mallorca, the Azores, Door County) are too narrow
