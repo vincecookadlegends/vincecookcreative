@@ -130,16 +130,21 @@ const draft = import.meta.env.DEV;
 			</div>
 			<div class="story">
 				<p class="lead">
-					I went to Namibia for Procter & Gamble and spent two months in the desert, living with&nbsp;the&nbsp;people there
-					and shooting a documentary.
+					Deep in the heart of Namibia, on&nbsp;a&nbsp;project for Procter&nbsp;&&nbsp;Gamble, I&nbsp;found myself in&nbsp;a&nbsp;completely different&nbsp;world.
 				</p>
 				<p>
-					Girls there often left school when their periods started. The project built schools, brought in water, and
-					gave them the education and the protection they needed to stay.
+					It took three days to reach the San: a&nbsp;terrifying bush plane, then five hours on a&nbsp;freeway made
+					of&nbsp;sand. Then two months of tents, 110° heat, armed guards and a&nbsp;documentary crew. It compelled me to pick
+					up my&nbsp;camera.
 				</p>
 				<p>
-					It was also a marketing effort: it raised awareness and money for people the world had pushed to the
-					edge. These photos are the story of&nbsp;my&nbsp;journey.
+					We were there for the girls. Many had no protection when their periods came, so they dropped out of school.
+					Too often, what followed was deep poverty, an early pregnancy or&nbsp;abuse. We went to change that: build schools,
+					bring in water, provide protection, raise awareness and&nbsp;money.
+				</p>
+				<p class="lead">
+					What I found was more profound. Beautiful people, living a&nbsp;world away from ours. And&nbsp;so many of the children
+					seemed so much happier than the children back&nbsp;home.
 				</p>
 			</div>
 		</div>
@@ -314,6 +319,12 @@ const draft = import.meta.env.DEV;
 		text-wrap: balance;
 	}
 
+	/* A closing line in the same size, a step further from the columns. */
+	.story p + p + .lead {
+		grid-column: 3 / 12;
+		margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
+	}
+
 	.diary {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -358,6 +369,7 @@ const draft = import.meta.env.DEV;
 		.story p,
 		.story p + p + p,
 		.story .lead,
+		.story p + p + .lead,
 		.diary img,
 		.diary div {
 			grid-column: 1 / -1;
