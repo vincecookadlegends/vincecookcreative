@@ -139,7 +139,10 @@ export const trips: Trip[] = [
 		id: 'spain',
 		name: 'Spain',
 		when: '2003',
-		story: [],
+		story: [
+			'I saw a restaurant on the island of\u00a0Mallorca in National Geographic and wanted to be on the other side of\u00a0that photograph, sitting at one of\u00a0those tables. That\u00a0fall, I\u00a0went.',
+			'Somewhere along the way, photographing the people, the weathered walls, the light on the streets, I\u00a0fell in love with Spain. I’ve been back again and again, and each time there’s something I\u00a0swear I’ve never seen\u00a0before.',
+		],
 		pictures: [
 			{ name: 'gorge', alt: 'A stone bridge high between the cliffs of a gorge', big: true },
 			{ name: 'cloister-fountain', alt: 'A mossy stone fountain under a Gothic arch' },
