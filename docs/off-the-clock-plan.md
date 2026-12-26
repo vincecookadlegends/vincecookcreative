@@ -43,9 +43,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 - **Namibia** is a mosaic (his note: less scrolling), every picture whole; the layout is a tree in
   `photography.astro`, one for desktop and one for phones, and sizes itself. Pictures open in `Viewer.astro`, shared
   with the lying-down page. His story of the Procter & Gamble project sits above it, and below it a spot for his diary
-  pages, which he will photograph. Rewritten from his own words on 2026-12-26; it ends on the children, right above
-  their pictures, so the hard facts about the girls never sit against a face. He dictated "the Sand Tribe", which the page has as the San: check
-  with him. Not on the page until he confirms it: where it was (Ondangwa and Okongo are guesses). Never show the name written in the notebook picture: she was a schoolgirl.
+  pages, which he will photograph. The words are his own (2026-12-26), and he confirmed the San; the
+  story ends on the children, right above their pictures. Not on the page until he confirms it: where it was (Ondangwa and Okongo are guesses). Never show the name written in the notebook picture: she was a schoolgirl.
 - **Namibia**: 20 pictures, children's faces cleared by Vince 2026-12-23. The lions and the elephant may be from South
   Africa; he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
   finds the rest.

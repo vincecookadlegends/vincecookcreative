@@ -129,22 +129,32 @@ const draft = import.meta.env.DEV;
 				<p>2007</p>
 			</div>
 			<div class="story">
+				<p class="lead">It took us three days to reach the San tribe deep inside&nbsp;Africa.</p>
+				<div>
+					<p>
+						The part I remember most came after the bush plane, which scared the hell out of me. We drove another five
+						hours on what I can only describe as a&nbsp;freeway made of&nbsp;sand.
+					</p>
+					<p>
+						I produced the story with a&nbsp;documentary crew on a&nbsp;project for P&G. For some of the girls we’d come to
+						meet, getting a&nbsp;period could mean the end of school. Without protection from something we take for granted,
+						many dropped out. Leaving school could leave a&nbsp;girl more vulnerable to poverty, early pregnancy, abuse,
+						even&nbsp;death.
+					</p>
+				</div>
+				<div>
+					<p>
+						We’d come to help build schools, bring in water and get supplies to the girls. The film would help tell the
+						story of what was happening and raise&nbsp;awareness.
+					</p>
+					<p>
+						And we lived there the whole time, sleeping in tents, with armed guards in camp and temperatures that reached
+						110&nbsp;degrees. Somewhere in those two months, I&nbsp;picked up my own&nbsp;camera.
+					</p>
+				</div>
 				<p class="lead">
-					Deep in the heart of Namibia, on&nbsp;a&nbsp;project for Procter&nbsp;&&nbsp;Gamble, I&nbsp;found myself in&nbsp;a&nbsp;completely different&nbsp;world.
-				</p>
-				<p>
-					It took three days to reach the San: a&nbsp;terrifying bush plane, then five hours on a&nbsp;freeway made
-					of&nbsp;sand. Then two months of tents, 110° heat, armed guards and a&nbsp;documentary crew. It compelled me to pick
-					up my&nbsp;camera.
-				</p>
-				<p>
-					We were there for the girls. Many had no protection when their periods came, so they dropped out of school.
-					Too often, what followed was deep poverty, an early pregnancy or&nbsp;abuse. We went to change that: build schools,
-					bring in water, provide protection, raise awareness and&nbsp;money.
-				</p>
-				<p class="lead">
-					What I found was more profound. Beautiful people, living a&nbsp;world away from ours. And&nbsp;so many of the children
-					seemed so much happier than the children back&nbsp;home.
+					What stays with me is how often the children struck me as happier than the kids I&nbsp;knew back home. Two months
+					gave me a&nbsp;glimpse of their lives. It also gave me a&nbsp;different way of looking at my&nbsp;own.
 				</p>
 			</div>
 		</div>
@@ -319,9 +329,20 @@ const draft = import.meta.env.DEV;
 		text-wrap: balance;
 	}
 
-	/* A closing line in the same size, a step further from the columns. */
-	.story p + p + .lead {
-		grid-column: 3 / 12;
+	/* A longer story runs in two columns between an opening and a closing line in the same large type. */
+	.story div {
+		grid-column: 3 / span 4;
+	}
+
+	.story div + div {
+		grid-column: 7 / span 4;
+	}
+
+	.story div p + p {
+		margin-top: 1rem;
+	}
+
+	.story div + .lead {
 		margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
 	}
 
@@ -369,7 +390,8 @@ const draft = import.meta.env.DEV;
 		.story p,
 		.story p + p + p,
 		.story .lead,
-		.story p + p + .lead,
+		.story div,
+		.story div + div,
 		.diary img,
 		.diary div {
 			grid-column: 1 / -1;
