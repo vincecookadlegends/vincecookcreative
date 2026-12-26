@@ -39,7 +39,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   (`src/lib/mosaic.ts`); `big: true` makes one large, two or three big ones in a row share a line, `caption` takes his words for it. The dev server numbers the
   pictures, so he can drop repeats by number, and shows a spot where a story is missing; the public site shows neither.
   One picture of a baby undressed was left out on purpose: keep it off the public site. The mother and newborn portrait that opens First days
-  is there at his ask (2026-12-26); nothing private shows in it.
+  is there at his ask (2026-12-26), in his own crop, which ends at her upper arm, and not large; nothing private shows in it.
 - **Namibia** is a mosaic (his note: less scrolling), every picture whole; the layout is a tree in
   `photography.astro`, one for desktop and one for phones, and sizes itself. Pictures open in `Viewer.astro`, shared
   with the lying-down page. His story of the Procter & Gamble project sits above it, and below it a spot for his diary

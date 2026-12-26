@@ -82,12 +82,12 @@ export const trips: Trip[] = [
 		when: '2005',
 		story: [],
 		pictures: [
-			{ name: 'together', alt: 'A sepia portrait of a mother with her eyes closed, cheek to cheek with her sleeping newborn', big: true },
+			{ name: 'together', alt: 'A sepia portrait of a mother with her eyes closed, cheek to cheek with her sleeping newborn' },
 			{ name: 'wide-awake', alt: 'A newborn wrapped in a towel, looking up' },
 			{ name: 'asleep', alt: 'A newborn’s sleeping face, close up' },
 			{ name: 'feet', alt: 'A newborn’s feet in a grown-up’s hands' },
 		],
-		wide: { row: ['together', { col: ['wide-awake', { row: ['asleep', 'feet'] }] }] },
+		wide: { row: ['together', 'wide-awake', { col: ['asleep', 'feet'] }] },
 	},
 	{
 		id: 'provence',
@@ -104,7 +104,7 @@ export const trips: Trip[] = [
 			{ name: 'church-tower', alt: 'A striped stone church tower against a deep blue sky' },
 			{ name: 'lookout', alt: 'A stone lookout over a city and its bay' },
 			{ name: 'boats', alt: 'Small painted boats pulled up beside a stone arch over the harbor' },
-			{ name: 'cafe-portrait', alt: 'A woman in a black turtleneck and long earrings in a wood-paneled café, chin on her hands, looking away', big: true },
+			{ name: 'cafe-portrait', alt: 'A woman in a black turtleneck and long earrings in a wood-paneled café, chin on her hands, looking away' },
 			{ name: 'frosted-vine', alt: 'Frost on red and yellow vine leaves' },
 			{ name: 'leaf-two', alt: 'A frosted leaf hanging point down' },
 			{ name: 'leaf', alt: 'A fallen leaf edged with frost' },
