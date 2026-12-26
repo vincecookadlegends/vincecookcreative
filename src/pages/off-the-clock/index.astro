@@ -133,6 +133,17 @@ const more = await load(data.more as Shot[]);
 		max-width: 16ch;
 	}
 
+	/* On a wide screen the headline takes one line, so Vince, low in the film's frame, shows as the page opens. */
+	@media (min-width: 64rem) {
+		.page-head {
+			padding-block: clamp(1.5rem, 4svh, 3rem) 1.75rem;
+		}
+
+		.page-head h1 {
+			max-width: none;
+		}
+	}
+
 	/* Twelve columns: the line starts on the first, the words on the ninth, sharing a last baseline. */
 	.intro {
 		display: grid;

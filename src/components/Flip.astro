@@ -1,11 +1,12 @@
 ---
-// The speed run: every horizontal picture of Vince lying down, each shown whole and as he shot it, one after another
-// and very fast. Frames are in public/flip (001.webp, and 001-s.webp for phones); places and years are in
-// src/data/lying-down.json. Never set PACE under 170: more than six cuts a second can set off a seizure.
+// One man, many places: wide pictures of Vince lying down, cropped so he is the same size in the same spot of the same
+// frame in every one, and only the world changes. Frames are in public/flip (001.webp, and 001-s.webp for phones);
+// places and years are in src/data/lying-down.json. Every frame fills the 3:2 screen, so no edge of another shows behind
+// it. Never set PACE under 170: more than six cuts a second can set off a seizure.
 import data from '../data/lying-down.json';
 import { link } from '../lib/link';
 
-const PACE = 170;
+const PACE = 240;
 const frames = data.film as [string, number][];
 const [place, year] = frames[0];
 ---
@@ -14,11 +15,11 @@ const [place, year] = frames[0];
 	<button type="button" class="screen" aria-label="Pause the film">
 		<img
 			src={link('/flip/001.webp')}
-			srcset={`${link('/flip/001-s.webp')} 640w, ${link('/flip/001.webp')} 1080w`}
-			sizes="(min-width: 48rem) 65vw, 100vw"
-			width="1080"
-			height="810"
-			alt={`${frames.length} pictures of Vince Cook flat on his back, one after another, very fast, from Istanbul in 2015 to Miami Beach in 2026.`}
+			srcset={`${link('/flip/001-s.webp')} 810w, ${link('/flip/001.webp')} 1296w`}
+			sizes="(min-width: 48rem) 75vw, 100vw"
+			width="1296"
+			height="864"
+			alt={`${frames.length} pictures of Vince Cook flat on his back, always in the same spot while the world changes around him, from Istanbul in 2015 to a movie theater in Park City, Utah.`}
 		/>
 	</button>
 	<figcaption aria-hidden="true">
@@ -121,21 +122,19 @@ const [place, year] = frames[0];
 		position: relative;
 		display: block;
 		width: 100%;
-		aspect-ratio: 4 / 3;
+		aspect-ratio: 3 / 2;
 		padding: 0;
 		border: 0;
 		background: none;
 		cursor: pointer;
 	}
 
-	/* Whole, never cropped: the few that are a touch wider stand on the same bottom edge. */
 	.screen :global(img) {
 		position: absolute;
 		inset: 0;
 		width: 100%;
 		height: 100%;
-		object-fit: contain;
-		object-position: 50% 100%;
+		object-fit: cover;
 		visibility: hidden;
 	}
 
@@ -185,7 +184,7 @@ const [place, year] = frames[0];
 	@media (min-width: 48rem) {
 		.flip {
 			display: grid;
-			grid-template-columns: minmax(0, calc(82svh * 4 / 3)) minmax(13rem, 1fr);
+			grid-template-columns: minmax(0, calc(78svh * 3 / 2)) minmax(13rem, 1fr);
 			gap: clamp(1rem, 2vw, 1.75rem);
 			align-items: start;
 		}

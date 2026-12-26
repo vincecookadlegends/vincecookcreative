@@ -5,11 +5,14 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 
 ## Built
 
-- **The film** (`src/components/Flip.astro`), his idea, second version (2026-12-23): a speed run. Every horizontal
-  picture shown whole and as he shot it, one after another, very fast. 146 frames in `public/flip/` (three digits, by date), two sizes; places
-  and years in `src/data/lying-down.json`. 170 ms a picture, and never under: more cuts than that can set off a
-  seizure. It ends on the word POSSIBLE. The first version cut each picture so he never moved; he found the frames
-  piling up odd, so don't go back to it. The video in `upload/flip/` (not in git) is still that first version.
+- **The film** (`src/components/Flip.astro`), his idea, third version (2026-12-25): one man, many places. He asked for only "the ones that
+  look like this in a line", pointing at the movie theater, the Oculus and a Paris street: wide, him small and flat on the middle line.
+  48 frames in `public/flip/` (three digits, by date, theater last because it holds), two sizes; places and years in
+  `src/data/lying-down.json`. Each is cropped to 3:2 so he is about 21% of the width, centered, 76% of the way down. A photo joins only if it can do that
+  while filling the frame: never tight, medium or upright, never stretched, never one he is hard to find in. The Oculus sits lower (no
+  more floor in the photo) and stays because it is one of his three. 240 ms a picture, so people can follow it; never under 170, which can set off a
+  seizure. The first version also held him still, but its pictures were different sizes and their edges showed in a pile, which he found odd.
+  The second was a speed run of all 146, whole: "increasing size, widening, shortening". Sheets of what is in and out are in `upload/flip/` (not in git).
 - **Mosaic**: 148 pictures in `src/assets/lying-down/`, same data file: he asked for all of them on 2026-12-24 ("Add them
   all and I'll cut later"). `wall` is the opening 37, picked and ordered by hand; `more` is the rest by date, behind the
   "See all 148" button. In each list the big and tall tiles fill six columns and two columns with no holes: any cut means
