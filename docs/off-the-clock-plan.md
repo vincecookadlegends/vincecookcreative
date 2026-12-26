@@ -75,7 +75,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   "more immediate", "just show the black house", "keep it simpler"). His Photoshop tests, the yard mockup, the tile and range hood section and
   the half-painted door all came out that day: not flattering, not part of the story. Don't bring them back. The snow shot shows whole. Keep its number and town out of the words: he may
   still live there. "Blue to black." slides from the real house in
-  May 2021 to June 2025, same spot. Then the rooms: kitchen, bedroom and bathroom slide; the living room
+  May 2021 to a summer evening since, same spot (his pick, 2026-12-26: his own photo, retouched by him in ChatGPT; the blue one is eased to meet it, uprights kept straight). Then the rooms: kitchen, bedroom and bathroom slide; the living room
   sits side by side because it was shot from different spots, both facing the fireplace. The family room became a slider on 2026-12-26 (his swap: the
   photo with the floorboards made way for one toward the bay, laid onto the new one). That before carries a VHT Studios mark too, already cut in
   half in the screenshot he sent: keep it in view, and settle its rights with the stairs photo before launch. The front hall ("Come on in.", 2026-12-25, his wide photo) has the old door and the
