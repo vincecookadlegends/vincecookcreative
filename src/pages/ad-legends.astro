@@ -12,27 +12,45 @@ const academy = 'https://www.adlegends.ai/academy';
 
 // The Academy faculty and their master classes, as adlegends.ai/academy lists them (read 2026-12-21).
 const faculty = [
-	{ name: 'Lee Clow', lesson: 'Think Different' },
-	{ name: 'Sir John Hegarty', lesson: 'An Expression of You' },
-	{ name: 'Jimmy Smith', lesson: 'Beyond the Brief' },
-	{ name: 'Donna Weinheim', lesson: 'Think Outside Every Box' },
-	{ name: 'Chuck Porter', lesson: 'Is It Interesting?' },
-	{ name: 'Tom Burrell', lesson: 'Squeeze the Juice' },
-	{ name: 'Paul Lavoie', lesson: 'Constructive Doubt' },
-	{ name: 'Tim McClure', lesson: 'Don’t Mess With Ordinary' },
+	{ name: 'Lee Clow', firm: 'TBWA\\Media Arts Lab', lesson: 'Think Different' },
+	{ name: 'Sir John Hegarty', firm: 'BBH, The Garage Soho', lesson: 'An Expression of You' },
+	{ name: 'Jimmy Smith', firm: 'Amusement Park Entertainment', lesson: 'Beyond the Brief' },
+	{ name: 'Donna Weinheim', firm: 'Cliff Freeman', lesson: 'Think Outside Every Box' },
+	{ name: 'Chuck Porter', firm: 'Crispin Porter +\u00a0Bogusky', lesson: 'Is It Interesting?' },
+	{ name: 'Tom Burrell', firm: 'Burrell Communications', lesson: 'Squeeze the Juice' },
+	{ name: 'Paul Lavoie', firm: 'TAXI', lesson: 'Constructive Doubt' },
+	{ name: 'Tim McClure', firm: 'GSD&M', lesson: 'Don’t Mess With Ordinary' },
 ];
 
-// The Legends, in the order Ad Legends shows them (his screenshot, 2026-12-26). Eighteen fills nine, six and three across;
-// a different number leaves a hole. The portraits are Ad Legends' own bronze ones, 600 × 800, evened to one tone; each hangs
-// in a gold foil frame with a thin gold rule inside it, as on adlegends.ai (his note, 2026-12-26).
-const names = [
-	'Rick Boyko', 'Chuck Porter', 'Jimmy Smith', 'Paul Lavoie', 'Cheryl Berman', 'Tom Burrell',
-	'Donna Weinheim', 'Lewis Williams', 'Jon Bond', 'Lisa Bennett', 'Eugene Cheong', 'Miguel Bemfica',
-	'Ned Crowley', 'Ross Chowles', 'Steffan Postaer', 'Dave Metcalf', 'Vince Cook', 'Lee Clow',
+// The Legends, in the order Ad Legends shows them (his screenshot, 2026-12-26), with the agency and title adlegends.ai lists for
+// each (read the same day). Eighteen fills nine and six across; four across on a phone (his note), with the last two centered.
+// The portraits are Ad Legends' own bronze ones, 600 × 800, evened to one tone; each hangs in a gold foil frame with a thin gold
+// rule inside it, as on adlegends.ai.
+const legends = [
+	{ name: 'Rick Boyko', firm: 'Ogilvy North America', role: 'Co-President, Chief Creative Officer' },
+	{ name: 'Chuck Porter', firm: 'Crispin Porter +\u00a0Bogusky', role: 'Former Chairman' },
+	{ name: 'Jimmy Smith', firm: 'Amusement Park Entertainment', role: 'Chairman, CEO, Chief Creative Officer' },
+	{ name: 'Paul Lavoie', firm: 'TAXI', role: 'Co-Founder, Chairman, Chief Creative Officer' },
+	{ name: 'Cheryl Berman', firm: 'Leo Burnett', role: 'Chairman, Chief Creative Officer' },
+	{ name: 'Tom Burrell', firm: 'Burrell Communications', role: 'Founder, Chairman, CEO' },
+	{ name: 'Donna Weinheim', firm: 'Cliff Freeman', role: 'Creative Director' },
+	{ name: 'Lewis Williams', firm: 'Leo Burnett', role: 'SVP Creative Director' },
+	{ name: 'Jon Bond', firm: 'Kirshenbaum Bond +\u00a0Partners', role: 'Co-Founder, CEO' },
+	{ name: 'Lisa Bennett', firm: 'DDB West', role: 'Chief Creative Officer, Managing Partner' },
+	{ name: 'Eugene Cheong', firm: 'Ogilvy Asia Pacific', role: 'Chief Creative Officer' },
+	{ name: 'Miguel Bemfica', firm: 'McCann', role: 'Global Creative Director' },
+	{ name: 'Ned Crowley', firm: 'mcgarrybowen', role: 'Chief Creative Officer' },
+	{ name: 'Ross Chowles', firm: 'The Jupiter Drawing Room', role: 'Co-Founder, Executive Creative Director' },
+	{ name: 'Steffan Postaer', firm: 'Leo Burnett', role: 'Executive Creative Director' },
+	{ name: 'Dave Metcalf', firm: 'Ogilvy', role: 'Executive Creative Director' },
+	{ name: 'Vince Cook', firm: 'BBDO', role: 'Executive Creative Director' },
+	{ name: 'Lee Clow', firm: 'TBWA\\Media Arts Lab', role: 'Chairman Emeritus' },
 ];
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/ad-legends/legends/*.jpg', { eager: true });
 const portrait = (name: string) =>
 	files[`../assets/ad-legends/legends/${name.replace('Sir ', '').toLowerCase().replace(' ', '-')}.jpg`].default;
+const first = (name: string) => name.slice(0, name.lastIndexOf(' '));
+const last = (name: string) => name.slice(name.lastIndexOf(' ') + 1);
 const frame = await getImage({ src: foil, width: 400, format: 'webp' });
 const foilVar = `--foil: url(${frame.src})`;
 ---
@@ -45,18 +63,22 @@ const foilVar = `--foil: url(${frame.src})`;
 		</div>
 		<ul class="room wrap" role="list" aria-label="The Legends">
 			{
-				names.map((name) => (
+				legends.map((l) => (
 					<li>
 						<div class="frame">
 							<Image
-								src={portrait(name)}
+								src={portrait(l.name)}
 								alt=""
 								widths={[120, 200, 320, 480]}
-								sizes="(min-width: 64rem) 9.5vw, (min-width: 40rem) 14vw, 28vw"
+								sizes="(min-width: 64rem) 9.5vw, (min-width: 40rem) 14vw, 21vw"
 								loading="eager"
 							/>
 						</div>
-						<span>{name}</span>
+						<span class="name">
+							{first(l.name)} <span>{last(l.name)}</span>
+						</span>
+						<span class="firm">{l.firm}</span>
+						<span class="role">{l.role}</span>
 					</li>
 				))
 			}
@@ -113,7 +135,7 @@ const foilVar = `--foil: url(${frame.src})`;
 			/>
 		</div>
 
-		<h3 class="sub">The faculty<span class="wide">, and the&nbsp;master classes they&nbsp;teach</span></h3>
+		<h3 class="sub">The faculty, and the&nbsp;master classes they&nbsp;teach</h3>
 		<ul class="faculty" role="list" style={foilVar}>
 			{
 				faculty.map((f) => (
@@ -123,9 +145,10 @@ const foilVar = `--foil: url(${frame.src})`;
 								<Image src={portrait(f.name)} alt="" widths={[120, 240, 360]} sizes="(min-width: 48rem) 10.5vw, 21vw" />
 							</div>
 							<span class="name">
-								{f.name.slice(0, f.name.lastIndexOf(' '))} <span>{f.name.slice(f.name.lastIndexOf(' ') + 1)}</span>
+								{first(f.name)} <span>{last(f.name)}</span>
 							</span>
-							<span class="lesson">{f.lesson}</span>
+							<span class="firm">{f.firm}</span>
+							<span class="role">{f.lesson}</span>
 						</a>
 					</li>
 				))
@@ -164,15 +187,21 @@ const foilVar = `--foil: url(${frame.src})`;
 	/* Framed portraits, hung in rows. */
 	.room {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.1rem 0.7rem;
+		grid-template-columns: repeat(8, minmax(0, 1fr));
+		gap: 1.3rem 0.6rem;
 		margin-block: 0;
 		padding-bottom: clamp(2rem, 4vw, 3.25rem);
 		list-style: none;
 	}
 
 	.room li {
+		grid-column: span 2;
 		margin: 0;
+		text-align: center;
+	}
+
+	.room li:nth-child(17) {
+		grid-column: 3 / span 2;
 	}
 
 	.frame {
@@ -198,26 +227,82 @@ const foilVar = `--foil: url(${frame.src})`;
 		pointer-events: none;
 	}
 
-	.room span {
+	/* Under each frame: the name on two lines, the agency, then the title or the master class. */
+	.name,
+	.firm,
+	.role {
 		display: block;
-		margin-top: 0.5rem;
-		font-size: clamp(0.66rem, 3.1vw, 0.75rem);
-		font-weight: 500;
+		font-size: 0.6rem;
+		line-height: 1.3;
+		text-wrap: balance;
+	}
+
+	.firm,
+	.role {
+		letter-spacing: -0.02em;
+	}
+
+	.name {
+		margin-top: 0.45rem;
+		font-size: 0.72rem;
+		font-weight: 600;
 		line-height: 1.2;
-		text-align: center;
-		white-space: nowrap;
+	}
+
+	.name span {
+		display: block;
+	}
+
+	/* A hair smaller and wider than the frame, so "Communications" fits on a phone. */
+	.firm {
+		margin: 0.25rem -0.15rem 0;
+		font-size: 0.56rem;
+		font-weight: 600;
+	}
+
+	.role {
+		margin-top: 0.1rem;
+		color: var(--quiet);
+	}
+
+	.dark .firm {
+		color: #d9b56a;
+	}
+
+	.dark .role {
+		color: #b9b4aa;
 	}
 
 	@media (min-width: 40rem) {
 		.room {
 			grid-template-columns: repeat(6, minmax(0, 1fr));
-			gap: 1.4rem 1rem;
+			gap: 1.5rem 1rem;
+		}
+
+		.room li,
+		.room li:nth-child(17) {
+			grid-column: auto;
+		}
+
+		.name {
+			font-size: 0.8rem;
+		}
+
+		.firm,
+		.role {
+			font-size: 0.68rem;
 		}
 	}
 
 	@media (min-width: 64rem) {
 		.room {
 			grid-template-columns: repeat(9, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 80rem) {
+		.name span {
+			display: inline;
 		}
 	}
 
@@ -297,57 +382,15 @@ const foilVar = `--foil: url(${frame.src})`;
 		text-decoration: none;
 	}
 
-	.name {
-		display: block;
-		margin-top: 0.45rem;
-		font-size: 0.7rem;
-		font-weight: 600;
-		line-height: 1.2;
-		text-wrap: balance;
-	}
-
-	.name span {
-		display: block;
-	}
-
 	.faculty a:hover .name {
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
-	}
-
-	/* On a small screen the titles would be too small to read: names only, each on two lines. */
-	.lesson,
-	.wide {
-		display: none;
 	}
 
 	@media (min-width: 48rem) {
 		.faculty {
 			grid-template-columns: repeat(8, minmax(0, 1fr));
 			gap: 1rem;
-		}
-	}
-
-	@media (min-width: 64rem) {
-		.name {
-			font-size: 0.75rem;
-		}
-
-		.name span {
-			display: inline;
-		}
-
-		.wide {
-			display: inline;
-		}
-
-		.lesson {
-			display: block;
-			margin-top: 0.2rem;
-			color: var(--quiet);
-			font-size: 0.72rem;
-			line-height: 1.3;
-			text-wrap: balance;
 		}
 	}
 
