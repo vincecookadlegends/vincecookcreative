@@ -10,7 +10,6 @@ import { link } from '../../lib/link';
 import sunsetBeach from '../../assets/huyck/sunset-beach.jpg';
 import beachBefore from '../../assets/huyck/beach-before.jpg';
 import beachAfter from '../../assets/huyck/beach-after.jpg';
-import newSand from '../../assets/huyck/new-sand.jpg';
 import beachDawn from '../../assets/huyck/beach-dawn.jpg';
 import dockBefore from '../../assets/huyck/dock-before.jpg';
 import dockAfter from '../../assets/huyck/dock-after.jpg';
@@ -51,7 +50,7 @@ const chapters: Chapter[] = [
 	{
 		id: 'sand',
 		title: 'Just add\u00a0sand.',
-		words: 'It was a strip of dirt with four plastic chairs. The next spring it got a new beach. You can still see the tire\u00a0tracks.',
+		words: 'It was a strip of dirt with four plastic chairs. By the next summer it was a\u00a0beach.',
 		slider: {
 			before: beachBefore,
 			after: beachAfter,
@@ -61,10 +60,7 @@ const chapters: Chapter[] = [
 			narrow: '5 / 4',
 			focus: '92% 100%',
 		},
-		row: [
-			{ src: newSand, note: 'May 2023', alt: 'Fresh sand spread along the lake, striped with tire tracks, with kayaks and rowboats tied to the dock' },
-			{ src: beachDawn, note: 'June 2023', alt: 'The finished beach at dawn, with mist on the lake and benches along an L-shaped dock' },
-		],
+		again: { src: beachDawn, alt: 'The finished beach at dawn, with mist on the lake and benches along an L-shaped dock' },
 	},
 	{
 		id: 'deck',
@@ -167,7 +163,7 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 			{c.slider && <Compare {...c.slider} />}
 			<div class="wrap">
 				{c.row && (
-					<div class:list={['row', c.slider && 'again']}>
+					<div class="row">
 						{share(c.row).map((s) => (
 							<figure style={`--grow:${s.grow}`}>
 								<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
