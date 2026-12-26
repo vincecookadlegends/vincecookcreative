@@ -59,7 +59,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - A `wall` block is a mosaic of square portraits around one line (AT&T). It only packs if the cells add up to 72; see `src/content.config.ts`.
 - Yellow is rationed: the home opener, and on a case page the one band that answers the can't, the band that opens every other page (`.opening` in `global.css`; his call, 2026-12-26), plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
-  Ad Legends opens on yellow too (his note, 2026-12-26, after a try in black): its eighteen Legends in bronze, with no gold
+  Ad Legends opens on yellow too (his note, 2026-12-26, after a try in black): its eighteen Legends in bronze (his call: it ties to the Ad Legends site), with no gold
   frames. Its two crests are small foil-edged badges in the first two columns, and
   the Academy faculty is one small gallery done the same way. Both are four across on a phone, with agency and title (or class)
   under each name, small (his note, 2026-12-26).
