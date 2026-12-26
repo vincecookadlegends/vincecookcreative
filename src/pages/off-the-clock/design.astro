@@ -112,16 +112,13 @@ const colors: (Shot & { note: string })[] = [
 	{ src: print1983, note: '1983', alt: 'An old print of the house in cream stucco with black shutters and a white balcony' },
 	{ src: blueHouse, note: 'Then blue', alt: 'The house in bright blue stucco with dark shutters, a long white balcony and a thick hedge across the front' },
 ];
-// Rooms shot from different spots, so they sit side by side instead of under a slider.
+// A room shot from two different spots, so the pictures sit side by side instead of under a slider.
 const pairs: (Shot & { note: string })[][] = [
 	[
 		{ src: livingBefore, note: 'The living room, before', alt: 'An empty living room with beige walls and a small white fireplace between two windows' },
 		{ src: livingAfter, note: 'And after', alt: 'The same fireplace, now in a wall of dark bookcases and stacked firewood, seen past a white sofa from under a ceiling of old boards' },
 	],
-	[
-		{ src: familyBefore, note: 'The family room, before', alt: 'An empty gray room with curtains, a wall down the left side and a pile of new floorboards' },
-		{ src: familyAfter, note: 'And after', alt: 'The family room with the wall gone, open to a long dining table, with a white fireplace and pale wood floors' },
-	],
+
 ];
 // The front door and the stairs had a wall between them, so no old photo shows both.
 const hall: (Shot & { note: string })[] = [
@@ -433,6 +430,26 @@ const draft = import.meta.env.DEV;
 		/>
 	</section>
 
+	<!-- The before carries its photographer's mark: the whole shape on a wide screen, trimmed from the right on a phone, so the mark stays. -->
+	<section class="chapter" aria-labelledby="wall-out">
+		<div class="wrap">
+			<div class="head">
+				<h2 class="display" id="wall-out">One wall didn’t make&nbsp;it.</h2>
+				<p>Behind the sofa there’s a&nbsp;dining table now, and a&nbsp;fireplace under the&nbsp;TV.</p>
+			</div>
+		</div>
+		<Compare
+			before={familyBefore}
+			after={familyAfter}
+			alt="The family room with the wall gone, open to a long dining table under a chandelier, with a white fireplace, bookshelves and pale wood floors"
+			label="Slide between the old family room and the new one"
+			wide="1986 / 1026"
+			narrow="8 / 5"
+			focus="0% 50%"
+			start={50}
+		/>
+	</section>
+
 	<section class="chapter" aria-labelledby="bed">
 		<div class="wrap">
 			<div class="head">
@@ -473,8 +490,8 @@ const draft = import.meta.env.DEV;
 
 	<section class="chapter wrap" aria-labelledby="same">
 		<div class="head">
-			<h2 class="display" id="same">Yes, the same&nbsp;rooms.</h2>
-			<p>The living room and the family room. A few walls didn’t make&nbsp;it.</p>
+			<h2 class="display" id="same">Yes, the same&nbsp;room.</h2>
+			<p>The living room. The fireplace stayed, and the books moved in around&nbsp;it.</p>
 		</div>
 		{pairs.map((row) => (
 			<div class="row">
