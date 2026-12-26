@@ -15,6 +15,8 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
   Build internal links with `link()` from `src/lib/link.ts`, never a bare `/path`.
   The Squarespace site stays live until the new site is ready; then the domain moves over.
 - Films stay on Vimeo and are embedded.
+- Styles and scripts are built into each page (`astro.config.mjs`), never separate files: a browser holding an older
+  copy of a page would ask for a file the next publish had deleted, and show the page bare (it did, 2026-12-26).
 
 ## What the current site has (read Dec 2026)
 

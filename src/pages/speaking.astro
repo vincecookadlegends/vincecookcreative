@@ -74,7 +74,7 @@ const teaching = [
 	<header class="opening">
 		<div class="page-head wrap">
 			<p class="label">Speaking</p>
-			<h1>I’ve been told “you&nbsp;can’t” more&nbsp;times than&nbsp;I&nbsp;can&nbsp;count.</h1>
+			<h1><span>I’ve been told “you&nbsp;can’t”</span> <span>more times than&nbsp;I&nbsp;can&nbsp;count.</span></h1>
 			<div class="prose">
 				<p>
 					On stage I show people why it’s the best brief they’ll ever get, and what to do with it now that
@@ -180,6 +180,16 @@ const teaching = [
 </Base>
 
 <style>
+	/* Two lines (his note, 2026-12-26). */
+	.page-head h1 {
+		max-width: none;
+		line-height: 1.08;
+	}
+
+	.page-head h1 span {
+		display: block;
+	}
+
 	.opening .prose {
 		margin-top: clamp(1.5rem, 3vw, 2.5rem);
 	}

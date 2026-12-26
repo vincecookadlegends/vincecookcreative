@@ -26,6 +26,10 @@ export default defineConfig({
 	site,
 	base,
 	trailingSlash: 'ignore',
+	// Styles and scripts live inside each page. As files their names change with every publish and the old ones are
+	// deleted, while browsers keep a page for ten minutes: a visitor in between got it bare (Vince did, 2026-12-26).
+	build: { inlineStylesheets: 'always' },
+	vite: { build: { assetsInlineLimit: (file) => (/\.(astro|js|ts)\b/.test(file) ? true : undefined) } },
 	redirects: {
 		...legacy,
 		'/awards': to('/about/'),
