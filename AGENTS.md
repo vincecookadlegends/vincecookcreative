@@ -57,11 +57,11 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - A `reel` block is films two by two on a colored band, each picture carrying its `vimeo` id (Abbott's Melonheads).
 - Every film on the site must be Public on Vimeo with embedding set to "Anywhere" (all were, 2026-12-23). A new film returns 401 to curl but still plays: check it in a browser.
 - A `wall` block is a mosaic of square portraits around one line (AT&T). It only packs if the cells add up to 72; see `src/content.config.ts`.
-- Yellow is rationed: the home opener, and on a case page the one band that answers the can't, the band that opens every other page but Ad Legends (`.opening` in `global.css`; his call, 2026-12-26), plus play buttons,
+- Yellow is rationed: the home opener, and on a case page the one band that answers the can't, the band that opens every other page (`.opening` in `global.css`; his call, 2026-12-26), plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
-  Ad Legends opens on black instead (his note, 2026-12-26): its eighteen Legends in bronze, in gold foil frames, which go
-  muddy on the yellow. Its two crests are small foil-edged badges in the first two columns, and
-  the Academy faculty is one small gallery in the same frames. Both are four across on a phone, with agency and title (or class)
+  Ad Legends opens on yellow too (his note, 2026-12-26, after a try in black): its eighteen Legends in bronze, with no gold
+  frames. Its two crests are small foil-edged badges in the first two columns, and
+  the Academy faculty is one small gallery done the same way. Both are four across on a phone, with agency and title (or class)
   under each name, small (his note, 2026-12-26).
 - Headlines on those opening bands run as big as the home page's (his note, 2026-12-26). Each line is a `<span>`; `--em` on the `h1` is the
   width of its longest line in ems (`--em-wide` from 48rem), and the type grows until that line fills the column. Change the words, measure again.

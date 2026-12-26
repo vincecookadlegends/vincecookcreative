@@ -192,7 +192,7 @@ figcaption {
 	text-underline-offset: 0.3em;
 }
 
-/* The yellow band that opens a page (his note, 2026-12-26: every page but the case studies (Ad Legends turns it black)). */
+/* The yellow band that opens a page (his note, 2026-12-26: every page but the case studies). */
 .opening {
 	overflow-x: clip;
 	background: var(--yellow);
