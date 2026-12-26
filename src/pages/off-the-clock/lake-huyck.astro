@@ -1,7 +1,8 @@
 ---
 // Lake Huyck Resort, his own cabins, as a story (his ask, 2026-12-25): an Eagle Scout who wanted to go back to camp, the
 // outdoors before and after (the rooms are on the Design page), then the pictures and the ad. All the photos are his. The words
-// in quotation marks are from the welcome letter in the cabins and the resort’s mission statement.
+// in quotation marks are from the welcome letter in the cabins. It all speaks as "I", never "we" (his note, 2026-12-26), the lantern line from the
+// resort’s mission statement too.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
@@ -171,7 +172,7 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	<header class="opening">
 		<div class="page-head wrap">
 			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a> / Lake Huyck Resort</p>
-			<h1 style="--em: 4.7; --em-wide: 7.55; --cap: 11cqi">You can’t <br class="phone" />go <br class="wide" />back <br class="phone" />to&nbsp;camp. <br />So we <br class="phone" />built&nbsp;one.</h1>
+			<h1 style="--em: 7.05; --cap: 11cqi"><span>You can’t&nbsp;go</span> <span>back&nbsp;to&nbsp;camp.</span> <span>So I&nbsp;built&nbsp;one.</span></h1>
 		</div>
 	</header>
 	<div class="best">
@@ -182,8 +183,8 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		<h2 class="display">Once an Eagle Scout, always an Eagle&nbsp;Scout.</h2>
 		<div>
 			<p>
-				I grew up on campfires, merit badges and trips to the national parks. I wanted families to have that
-				too. In the summer of 2022 we found two cabins on a private glacial lake in Michigan, in pretty rough&nbsp;shape.
+				I grew up on campfires, merit badges and trips to the national parks. I&nbsp;wanted families to have that
+				too. In the summer of 2022 I&nbsp;found two cabins on a private glacial lake in Michigan, in pretty rough&nbsp;shape.
 			</p>
 		</div>
 	</div>
@@ -207,7 +208,7 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 
 	<section class="chapter wrap" aria-labelledby="rooms">
 		<div class="head">
-			<h2 class="display" id="rooms">Then we went&nbsp;inside.</h2>
+			<h2 class="display" id="rooms">Then I&nbsp;went&nbsp;inside.</h2>
 			<p>Skylights, herringbone, a wall that had to go. <a href={link('/off-the-clock/design/#cabins')}>See the rooms, before and&nbsp;after</a>.</p>
 		</div>
 		<Image src={inside} alt="The log cabin’s living room under a wood-paneled ceiling, with open skylights, an antler chandelier, leather sofas and a fire in the stove" widths={widths(inside)} sizes="92vw" quality={84} />
@@ -271,7 +272,7 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 
 	<section class="chapter wrap last" aria-labelledby="lantern">
 		<div class="head">
-			<h2 class="display" id="lantern">“We’ll leave the lantern&nbsp;on.”</h2>
+			<h2 class="display" id="lantern">I’ll leave the lantern&nbsp;on.</h2>
 			<p><a href="https://lakehuyckresort.com">Stay at Lake Huyck&nbsp;Resort</a></p>
 		</div>
 	</section>
@@ -280,20 +281,6 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 </Base>
 
 <style>
-	.wide {
-		display: none;
-	}
-
-	@media (min-width: 48rem) {
-		.phone {
-			display: none;
-		}
-
-		.wide {
-			display: inline;
-		}
-	}
-
 	.page-head {
 		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
 	}
