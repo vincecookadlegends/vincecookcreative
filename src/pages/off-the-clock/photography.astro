@@ -122,7 +122,7 @@ const draft = import.meta.env.DEV;
 ---
 
 <Base title="Photography" description="Photographs by Vince Cook: 180° skies, Namibia, Mexico, Italy, Provence, Spain, and the U.S. Army.">
-	<!-- The can't on yellow, with a young Vince photographing himself in a mirror: the whole print, never cut out (his note, 2026-12-26). -->
+	<!-- The can't on yellow, with a young Vince photographing himself in a mirror: cropped to him, the yellow showing through, never cut out (his notes, 2026-12-26). -->
 	<header class="opening">
 		<div class="page-head words">
 			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a> / Photography</p>
@@ -291,9 +291,10 @@ const draft = import.meta.env.DEV;
 </Base>
 
 <style>
-	/* One thought on one yellow field, like Design and Lake Huyck. The photograph sets the band's height: whole, top to
-	   bottom, in the corner. */
+	/* One thought on one yellow field, like Design and Lake Huyck. The photograph sets the band's height, top to bottom in
+	   the corner, and the yellow comes up through its whites. */
 	.opening {
+		isolation: isolate;
 		background: var(--yellow);
 		color: #000;
 	}
@@ -319,6 +320,11 @@ const draft = import.meta.env.DEV;
 		display: block;
 		width: 72vw;
 		margin-left: auto;
+		aspect-ratio: 213 / 253;
+		object-fit: cover;
+		object-position: bottom;
+		filter: grayscale(1);
+		mix-blend-mode: multiply;
 	}
 
 	@media (min-width: 48rem) {
