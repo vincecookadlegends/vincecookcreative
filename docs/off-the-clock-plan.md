@@ -173,3 +173,4 @@ Left out: the retouched beach pictures ("beach add", "adjusted") and the old lis
 The yellow opening joins both lines (his note, 2026-12-25). The red chairs slider came out the same day ("not exciting": go straight to the
 transformations). The dock and the beach now open on sliders, July 2022 to summer 2023, his own photos from the same two spots; the old ones are from his Google Photos
 (search "dock 2022" and "Lake July 2022"), which also holds more of the gray dock, the old beach and the deck before.
+The coffee mug on the old bench ("Good coffee. Bad bench.") came out the same day, at his ask: photo, captions and the idea.

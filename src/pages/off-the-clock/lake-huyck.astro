@@ -14,7 +14,6 @@ import newSand from '../../assets/huyck/new-sand.jpg';
 import beachDawn from '../../assets/huyck/beach-dawn.jpg';
 import dockBefore from '../../assets/huyck/dock-before.jpg';
 import dockAfter from '../../assets/huyck/dock-after.jpg';
-import dockBench from '../../assets/huyck/dock-bench.jpg';
 import mist from '../../assets/huyck/mist.jpg';
 import deckBefore from '../../assets/huyck/deck-before.jpg';
 import deckAfter from '../../assets/huyck/deck-after.jpg';
@@ -31,13 +30,13 @@ import winter from '../../assets/huyck/winter.jpg';
 
 type Shot = { src: ImageMetadata; alt: string; note?: string };
 type Slider = { before: ImageMetadata; after: ImageMetadata; alt: string; label: string; wide: string; narrow: string; focus: string };
-type Chapter = { id: string; title: string; words: string; slider?: Slider; row: Shot[]; again?: Shot };
+type Chapter = { id: string; title: string; words: string; slider?: Slider; row?: Shot[]; again?: Shot };
 
 const chapters: Chapter[] = [
 	{
 		id: 'dock',
 		title: 'Take a short walk on a long\u00a0dock.',
-		words: 'July 2022: gray, splintered and bare. A summer later it had stain, kayaks, paddleboards and somewhere to put your\u00a0coffee.',
+		words: 'July 2022: gray, splintered and bare. A\u00a0summer later it had fresh stain, kayaks and\u00a0paddleboards.',
 		slider: {
 			before: dockBefore,
 			after: dockAfter,
@@ -47,10 +46,7 @@ const chapters: Chapter[] = [
 			narrow: '5 / 4',
 			focus: '50% 70%',
 		},
-		row: [
-			{ src: dockBench, note: 'Good coffee. Bad bench.', alt: 'A white coffee mug on one of the old benches, its boards gray, cracked and flaking paint, over a still lake at sunrise' },
-			{ src: mist, note: 'No notes.', alt: 'Someone standing on the dock at sunrise, a silhouette in gold mist' },
-		],
+		again: { src: mist, alt: 'Someone standing on the dock at sunrise, a silhouette in gold mist' },
 	},
 	{
 		id: 'sand',
@@ -170,14 +166,16 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 			</div>
 			{c.slider && <Compare {...c.slider} />}
 			<div class="wrap">
-				<div class:list={['row', c.slider && 'again']}>
-					{share(c.row).map((s) => (
-						<figure style={`--grow:${s.grow}`}>
-							<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
-							<figcaption>{s.note}</figcaption>
-						</figure>
-					))}
-				</div>
+				{c.row && (
+					<div class:list={['row', c.slider && 'again']}>
+						{share(c.row).map((s) => (
+							<figure style={`--grow:${s.grow}`}>
+								<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 54vw, 92vw" quality={84} />
+								<figcaption>{s.note}</figcaption>
+							</figure>
+						))}
+					</div>
+				)}
 				{c.again && <Image class="again" src={c.again.src} alt={c.again.alt} widths={widths(c.again.src)} sizes="92vw" quality={84} />}
 			</div>
 		</section>
