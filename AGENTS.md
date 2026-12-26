@@ -55,9 +55,9 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - A `reel` block is films two by two on a colored band, each picture carrying its `vimeo` id (Abbott's Melonheads).
 - Every film on the site must be Public on Vimeo with embedding set to "Anywhere" (all were, 2026-12-23). A new film returns 401 to curl but still plays: check it in a browser.
 - A `wall` block is a mosaic of square portraits around one line (AT&T). It only packs if the cells add up to 72; see `src/content.config.ts`.
-- Yellow is rationed: the home opener, and on a case page the one band that answers the can't, the band that opens every other page but Ad Legends (`.opening` in `global.css`; his call, 2026-12-26), plus play buttons,
+- Yellow is rationed: the home opener, and on a case page the one band that answers the can't, the band that opens every other page (`.opening` in `global.css`; his call, 2026-12-26), plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
-  Ad Legends keeps its own black and gold panel.
+  Ad Legends too, since 2026-12-26: its eighteen Legends run edge to edge, black and white on black, under the band.
 - The seated photo in the opener (`src/assets/vince-cutout.png`) is the current one, supplied by Vince on
   2026-12-23. Cut to the same canvas and feet as before, so
   `src/data/opener.json` and the chair's shadow still fit.

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Film from '../components/Film.astro';
 import crestLegends from '../assets/ad-legends/crest-ad-legends.png';
@@ -13,10 +14,6 @@ import chuckPorter from '../assets/ad-legends/chuck-porter.jpg';
 import tomBurrell from '../assets/ad-legends/tom-burrell.jpg';
 import paulLavoie from '../assets/ad-legends/paul-lavoie.jpg';
 import timMcClure from '../assets/ad-legends/tim-mcclure.jpg';
-import cardThink from '../assets/ad-legends/card-think-different.jpg';
-import cardBeef from '../assets/ad-legends/card-wheres-the-beef.jpg';
-import cardTexas from '../assets/ad-legends/card-dont-mess-with-texas.jpg';
-import cardG from '../assets/ad-legends/card-whats-g.jpg';
 
 const academy = 'https://www.adlegends.ai/academy';
 
@@ -32,42 +29,47 @@ const faculty = [
 	{ name: 'Tim McClure', firm: 'GSD&M', lesson: 'Don’t Mess With Ordinary', photo: timMcClure },
 ];
 
-// Title cards from the Academy film: lines the faculty wrote, credited to them, not to Vince.
-const cards = [
-	{ src: cardThink, alt: 'Think different. Lee Clow' },
-	{ src: cardBeef, alt: 'Where’s the beef? Donna Weinheim' },
-	{ src: cardTexas, alt: 'Don’t mess with Texas. Tim McClure' },
-	{ src: cardG, alt: 'What’s G? Jimmy Smith' },
+// The Legends, in the order Ad Legends shows them (his screenshot, 2026-12-26). Eighteen fills nine, six and three across;
+// a different number leaves a hole. Every portrait is black and white on pure black, 600 × 800, so they join into one picture.
+const names = [
+	'Rick Boyko', 'Chuck Porter', 'Jimmy Smith', 'Paul Lavoie', 'Cheryl Berman', 'Tom Burrell',
+	'Donna Weinheim', 'Lewis Williams', 'Jon Bond', 'Lisa Bennett', 'Eugene Cheong', 'Miguel Bemfica',
+	'Ned Crowley', 'Ross Chowles', 'Steffan Postaer', 'Dave Metcalf', 'Vince Cook', 'Lee Clow',
 ];
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/ad-legends/legends/*.jpg', { eager: true });
+const legends = names.map((name) => ({
+	name,
+	src: files[`../assets/ad-legends/legends/${name.toLowerCase().replace(' ', '-')}.jpg`].default,
+}));
 ---
 
 <Base title="Ad Legends" description="Why Vince Cook co-founded Ad Legends, what he built there, and Ad Legends Academy.">
-	<header class="wrap">
-		<div class="crest-panel">
-			<div class="head">
-				<p class="label">Ad Legends</p>
-				<h1>Everyone has AI now. Almost no one has the big idea.</h1>
-			</div>
-			<div class="crests">
-				<Image
-					src={crestLegends}
-					alt="The Ad Legends crest"
-					widths={[240, 474]}
-					sizes="(min-width: 56rem) 15rem, 38vw"
-					loading="eager"
-				/>
-				<Image
-					src={crestAcademy}
-					alt="The Ad Legends Academy crest"
-					widths={[240, 592]}
-					sizes="(min-width: 56rem) 15rem, 38vw"
-					loading="eager"
-				/>
-			</div>
+	<header class="opening">
+		<div class="page-head wrap">
+			<p class="label">Ad Legends</p>
+			<h1><span>You can’t get them all in one&nbsp;room.</span> <span>We built the&nbsp;room.</span></h1>
 		</div>
+		<ul class="room" role="list" aria-label="The Legends">
+			{
+				legends.map((l) => (
+					<li>
+						<Image
+							src={l.src}
+							alt=""
+							widths={[200, 320, 480, 600]}
+							sizes="(min-width: 64rem) 11.2vw, (min-width: 40rem) 16.7vw, 33.4vw"
+							loading="eager"
+						/>
+						<span>{l.name}</span>
+					</li>
+				))
+			}
+		</ul>
 	</header>
 
-	<div class="prose wrap intro">
+	<div class="part intro wrap">
+	<div class="prose">
+		<p class="big">Everyone has AI now. Almost no one has the big&nbsp;idea.</p>
 		<p>
 			For thirty years I watched great ideas die in conference rooms and good brands settle for fine. Then AI
 			showed up and made fine free.
@@ -87,9 +89,12 @@ const cards = [
 		</p>
 		<p><a href="https://adlegends.ai/">See Ad Legends</a></p>
 	</div>
+	<Image class="crest" src={crestLegends} alt="The Ad Legends crest" widths={[240, 474]} sizes="(min-width: 48rem) 19rem, 11rem" />
+	</div>
 
 	<section class="section wrap" aria-labelledby="academy">
 		<h2 id="academy">Ad Legends Academy</h2>
+		<div class="part">
 		<div class="prose academy">
 			<p class="big">Answers are cheap now. Knowing which question is worth asking isn’t.</p>
 			<p>
@@ -98,6 +103,8 @@ const cards = [
 				Jimmy Smith, Susan Hoffman and more. Students who finish earn Legend Certified, a credential with The
 				Advertising Club of New York. We’re working with universities on pilots for spring 2027.
 			</p>
+		</div>
+		<Image class="crest" src={crestAcademy} alt="The Ad Legends Academy crest" widths={[240, 592]} sizes="(min-width: 48rem) 19rem, 11rem" />
 		</div>
 
 		<div class="film">
@@ -126,60 +133,108 @@ const cards = [
 			}
 		</ul>
 
-		<h3 class="sub">You already know their work</h3>
-		<ul class="cards">
-			{
-				cards.map((c) => (
-					<li>
-						<Image src={c.src} alt={c.alt} widths={[640, 1280]} sizes="(min-width: 64rem) 34rem, 100vw" />
-					</li>
-				))
-			}
-		</ul>
-
 		<p class="see"><a href={academy}>See the Academy</a></p>
 	</section>
 </Base>
 
 <style>
-	/* Black, like the Ad Legends brand: its gold crests would fight the home page's yellow. */
-	.crest-panel {
+	/* Tight, so the faces show as the page opens. */
+	.page-head {
+		padding-block: clamp(2rem, 3.5vw, 3rem) clamp(1.75rem, 3vw, 2.5rem);
+	}
+
+	.page-head h1 {
+		max-width: none;
+		line-height: 1.08;
+	}
+
+	.page-head h1 span {
+		display: block;
+	}
+
+	/* Edge to edge with no gaps, so the black behind each of them reads as one room. */
+	.room {
 		display: grid;
-		grid-template-columns: 1.15fr 0.85fr;
-		align-items: center;
-		gap: clamp(2rem, 5vw, 5rem);
-		margin-top: clamp(1rem, 3vw, 2rem);
-		padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 4vw, 4rem);
-		background: radial-gradient(ellipse at 72% 50%, #2a1d0c 0%, #0d0905 62%);
-		color: #f6efe2;
+		grid-template-columns: repeat(3, 1fr);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		background: #000;
+		overflow: hidden;
 	}
 
-	.head .label {
-		margin: 0 0 1rem;
-		color: #d8b25e;
+	.room li {
+		position: relative;
+		margin: 0;
 	}
 
-	.head h1 {
-		max-width: 16ch;
-		font-size: clamp(2.2rem, 5vw, 4.5rem);
-		font-weight: 800;
-		letter-spacing: -0.045em;
-		word-spacing: 0.06em;
-		line-height: 1.02;
-		text-wrap: balance;
+	.room img {
+		display: block;
+		/* A hair wider, so no line of light shows between two of them. */
+		width: calc(100% + 1px);
+		max-width: none;
+		aspect-ratio: 1;
+		object-fit: cover;
+		object-position: 50% 15%;
 	}
 
-	.crests {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		gap: clamp(0.75rem, 2.5vw, 2rem);
+	.room span {
+		position: absolute;
+		inset: auto 0 0;
+		padding: 2.5rem 0.15rem 0.55rem;
+		background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+		color: #fff;
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.2;
+		text-align: center;
+		white-space: nowrap;
 	}
 
-	.crests img {
-		width: 48%;
+	@media (min-width: 40rem) {
+		.room {
+			grid-template-columns: repeat(6, 1fr);
+		}
+
+		.room img {
+			aspect-ratio: 3 / 4;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.room {
+			grid-template-columns: repeat(9, 1fr);
+		}
+	}
+
+	/* A part of the story: its words, and its crest in the last four columns. */
+	.part {
+		display: grid;
+		gap: 1.5rem clamp(1rem, 2vw, 1.75rem);
+	}
+
+	.crest {
+		width: 11rem;
 		height: auto;
-		filter: drop-shadow(0 1.2rem 1.6rem rgb(0 0 0 / 0.55));
+		order: -1;
+	}
+
+	@media (min-width: 48rem) {
+		.part {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			align-items: center;
+		}
+
+		.part .prose {
+			grid-column: 1 / 9;
+		}
+
+		.crest {
+			grid-column: 9 / -1;
+			justify-self: end;
+			width: min(100%, 19rem);
+			order: 0;
+		}
 	}
 
 	.intro {
@@ -263,47 +318,14 @@ const cards = [
 		color: var(--quiet);
 	}
 
-	.cards {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: clamp(0.5rem, 1.2vw, 1rem);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.cards img {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
 	.see {
 		margin-top: 2rem;
 		font-size: 1.1rem;
 	}
 
 	@media (max-width: 56rem) {
-		.crest-panel {
-			grid-template-columns: 1fr;
-		}
-
-		.crests {
-			justify-content: flex-start;
-		}
-
-		.crests img {
-			width: min(42%, 11rem);
-		}
-
 		.faculty {
 			grid-template-columns: repeat(2, 1fr);
-		}
-	}
-
-	@media (max-width: 34rem) {
-		.cards {
-			grid-template-columns: 1fr;
 		}
 	}
 </style>

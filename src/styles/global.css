@@ -155,7 +155,7 @@ figcaption {
 	text-wrap: balance;
 }
 
-/* The yellow band that opens a page (his note, 2026-12-26: every page but Ad Legends, which keeps its black). */
+/* The yellow band that opens a page (his note, 2026-12-26: every page but the case studies). */
 .opening {
 	background: var(--yellow);
 	color: #000;
