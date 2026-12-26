@@ -34,7 +34,7 @@ const draft = import.meta.env.DEV;
 	<header class="opening">
 		<div class="page-head wrap">
 			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a></p>
-			<h1>Art</h1>
+			<h1 style="--em: 1.5">Art</h1>
 			{(story || draft) && <p class:list={['story', { spot: !story }]}>{story || 'A line or two from you goes here.'}</p>}
 		</div>
 	</header>

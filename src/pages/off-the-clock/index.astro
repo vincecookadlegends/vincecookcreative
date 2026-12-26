@@ -33,7 +33,7 @@ const more = await load(data.more as Shot[]);
 	<header class="opening">
 		<div class="page-head wrap">
 			<p class="label">Off the clock</p>
-			<h1><span><span>You can’t</span> <span>lie&nbsp;down</span></span> <span>on the&nbsp;job.</span></h1>
+			<h1 style="--em: 5.06; --lead: 0.94"><span>You can’t</span> <span>lie&nbsp;down</span> <span>on the&nbsp;job.</span></h1>
 			<!-- The projects sit below a long wall of pictures, so they're one tap away up here too (his note, 2026-12-26). -->
 			<nav aria-label="Off the clock projects">
 				<ul class="jump" role="list">
@@ -141,15 +141,6 @@ const more = await load(data.more as Shot[]);
 	}
 
 	/* As tall as the other pages' bands (his note, 2026-12-26): three lines on a phone, two from a tablet up. */
-	.page-head h1 {
-		max-width: none;
-		line-height: 1.08;
-	}
-
-	.page-head h1 span {
-		display: block;
-	}
-
 	/* All four on one line, down to the smallest phone. */
 	.jump {
 		justify-content: space-between;
@@ -158,10 +149,6 @@ const more = await load(data.more as Shot[]);
 	}
 
 	@media (min-width: 40rem) {
-		.page-head h1 span span {
-			display: inline;
-		}
-
 		.jump {
 			justify-content: flex-start;
 			column-gap: 1.75rem;

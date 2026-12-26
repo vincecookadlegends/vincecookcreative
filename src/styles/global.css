@@ -138,21 +138,40 @@ figcaption {
 
 /* Text pages: About, Speaking, Ad Legends */
 .page-head {
-	padding-block: clamp(3rem, 10vw, 7rem) clamp(2rem, 5vw, 3.5rem);
+	padding-block: clamp(1.75rem, 3.5vw, 3.25rem) clamp(2rem, 5vw, 3.5rem);
 }
 
 .page-head .label {
 	margin: 0 0 1rem;
 }
 
+/* A page's headline, as big as the home page's (his note, 2026-12-26). Each line is a span, and --em is how wide
+   the longest one runs in ems (--em-wide from tablet up): the type grows until that line fills the column. */
+.page-head {
+	container-type: inline-size;
+}
+
 .page-head h1 {
-	max-width: 18ch;
-	font-size: clamp(2.2rem, 5.8vw, 5.25rem);
+	font-size: min(100cqi / var(--em), 27cqi);
 	font-weight: 800;
 	letter-spacing: -0.045em;
 	word-spacing: 0.06em;
-	line-height: 1;
-	text-wrap: balance;
+	line-height: var(--lead, 1);
+}
+
+.page-head h1 span {
+	display: block;
+}
+
+@media (min-width: 48rem) {
+	.page-head h1 {
+		font-size: min(100cqi / var(--em-wide, var(--em)), var(--cap, 16cqi));
+	}
+
+	/* Lines that join up on a wider screen. */
+	.page-head h1 span span {
+		display: inline;
+	}
 }
 
 /* The small row of links under a page's headline: straight to a chapter or a project. */
@@ -175,6 +194,7 @@ figcaption {
 
 /* The yellow band that opens a page (his note, 2026-12-26: every page but the case studies (Ad Legends turns it black)). */
 .opening {
+	overflow-x: clip;
 	background: var(--yellow);
 	color: #000;
 }

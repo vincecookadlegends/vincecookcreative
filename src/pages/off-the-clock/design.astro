@@ -5,6 +5,7 @@
 // his own phone photo, except the old stairs, which he asked for and which keeps its VHT Studios mark. Keep street numbers and towns out of
 // the words (he named Church Road himself, 2026-12-26).
 import { Image } from 'astro:assets';
+import looking from '../../assets/portrait-back-cutout.png';
 import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Compare from '../../components/Compare.astro';
@@ -204,13 +205,24 @@ const draft = import.meta.env.DEV;
 	<header class="opening">
 		<div class="page-head wrap">
 			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a></p>
-			<h1><span>You can’t live in a&nbsp;drawing.</span> <span>Now you&nbsp;can.</span></h1>
-			<ul class="jump" role="list">
-				<li><a href="#forest"><span class="no">01</span> Forest Avenue</a></li>
-				<li><a href="#black"><span class="no">02</span> Church Road</a></li>
-				<li><a href="#cabins"><span class="no">03</span> The cabins</a></li>
-				<li><a href="#sketchbook"><span class="no">04</span> The sketchbook</a></li>
-			</ul>
+			<h1 style="--em: 4.7; --cap: 18.5cqi; --lead: 0.94"><span>You can’t</span> <span>see it&nbsp;yet.</span></h1>
+			<div class="under">
+				<ul class="jump" role="list">
+					<li><a href="#forest"><span class="no">01</span> Forest Avenue</a></li>
+					<li><a href="#black"><span class="no">02</span> Church Road</a></li>
+					<li><a href="#cabins"><span class="no">03</span> The cabins</a></li>
+					<li><a href="#sketchbook"><span class="no">04</span> The sketchbook</a></li>
+				</ul>
+				<Image
+					class="me"
+					src={looking}
+					alt="Vince Cook from behind, leaning back in a white chair, hands behind his head, looking up at the headline"
+					widths={[300, 480, 680, 900]}
+					sizes="(min-width: 48rem) 26vw, 64vw"
+					quality={85}
+					loading="eager"
+				/>
+			</div>
 		</div>
 	</header>
 
@@ -731,18 +743,46 @@ const draft = import.meta.env.DEV;
 </Base>
 
 <style>
+	/* His feet and the menu's last line stand on the bottom of the band. */
 	.page-head {
-		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
+		padding-bottom: 0;
 	}
 
-	/* The can't and its answer, one thought on one yellow field (his note, 2026-12-25). */
-	.page-head h1 {
+	.under {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+	}
+
+	.under .jump {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: 0;
+		margin: 0;
+		padding-block: 1.25rem clamp(1rem, 2.5vw, 2rem);
+		white-space: nowrap;
+	}
+
+	/* A small Vince, looking up at the line (his note, 2026-12-26). The picture is wider than he is: the rest is
+	   his shadow on the floor, which runs in under the menu. */
+	.me {
+		flex: none;
+		width: 62vw;
 		max-width: none;
-		line-height: 1.08;
+		margin: 1rem -15vw 0 -30vw;
+		pointer-events: none;
 	}
 
-	.page-head h1 span {
-		display: block;
+	@media (min-width: 48rem) {
+		.under .jump {
+			font-size: 1.1rem;
+		}
+
+		.me {
+			width: min(27vw, 27rem);
+			margin: -1.5vw 5vw 0 0;
+		}
 	}
 
 	.label a {
@@ -792,18 +832,6 @@ const draft = import.meta.env.DEV;
 
 	.jump .no {
 		font-weight: 800;
-	}
-
-	/* Two and two on a phone, lined up. */
-	@media (max-width: 47.99rem) {
-		.jump {
-			display: grid;
-			grid-template-columns: auto auto;
-			justify-content: start;
-			column-gap: 1.2rem;
-			font-size: clamp(0.8rem, 4.1vw, 1rem);
-			white-space: nowrap;
-		}
 	}
 
 	.project p,

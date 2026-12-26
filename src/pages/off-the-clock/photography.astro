@@ -127,7 +127,7 @@ const draft = import.meta.env.DEV;
 	<header class="opening">
 		<div class="page-head words">
 			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a> / Photography</p>
-			<h1><span>You can’t stop&nbsp;time.</span> <span>Hold&nbsp;still.</span></h1>
+			<h1 style="--em: 4.9; --cap: 27cqi"><span>You can’t</span> <span>stop&nbsp;time.</span> <span>Hold&nbsp;still.</span></h1>
 			<ul class="jump" role="list">
 				{jump.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}
 			</ul>
@@ -296,15 +296,6 @@ const draft = import.meta.env.DEV;
 	   its foot. */
 	.words {
 		padding: clamp(3rem, 10vw, 7rem) var(--gutter) 2.5rem;
-	}
-
-	.page-head h1 {
-		max-width: none;
-		line-height: 1.08;
-	}
-
-	.page-head h1 span {
-		display: block;
 	}
 
 	.self {

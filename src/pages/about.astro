@@ -72,7 +72,7 @@ const boards = [
 		<div class="page-head wrap">
 			<div>
 				<p class="label">About</p>
-				<h1>I was told twice that I&nbsp;shouldn’t get into&nbsp;this&nbsp;business.</h1>
+				<h1 style="--em: 7.5; --lead: 1.02"><span>I was told twice</span> <span>that I&nbsp;shouldn’t</span> <span>get into</span> <span>this&nbsp;business.</span></h1>
 			</div>
 			<Image
 				class="portrait"
@@ -208,6 +208,7 @@ const boards = [
 		}
 
 		.page-head > div {
+			container-type: inline-size;
 			padding-bottom: clamp(2rem, 5vw, 3.5rem);
 		}
 

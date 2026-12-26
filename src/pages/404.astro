@@ -5,27 +5,16 @@ import { link } from '../lib/link';
 
 <Base title="Not found">
 	<section class="opening">
-		<div class="wrap missing">
-			<h1>You can’t find this&nbsp;page.</h1>
+		<div class="page-head wrap">
+			<h1 style="--em: 4.85; --em-wide: 6.8"><span><span>You can’t</span> <span>find</span></span> <span>this&nbsp;page.</span></h1>
 			<p>Maybe it moved when the site did. <a href={link('/')}>Here is everything that can be found.</a></p>
 		</div>
 	</section>
 </Base>
 
 <style>
-	.missing {
-		padding-block: clamp(3rem, 12vw, 10rem);
-	}
-
-	h1 {
-		max-width: 16ch;
-		font-size: clamp(2.5rem, 7vw, 6rem);
-		letter-spacing: -0.035em;
-		line-height: 1.02;
-	}
-
 	p {
-		margin-top: 1.5rem;
+		margin-top: clamp(2rem, 4vw, 3.5rem);
 		font-size: 1.1rem;
 	}
 </style>

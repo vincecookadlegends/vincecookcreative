@@ -130,7 +130,7 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	<header class="opening">
 		<div class="page-head wrap">
 			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a> / Lake Huyck Resort</p>
-			<h1><span>You can’t go back to&nbsp;camp.</span> <span>So we built&nbsp;one.</span></h1>
+			<h1 style="--em: 4.7; --em-wide: 7.55">You can’t <br class="phone" />go <br class="wide" />back <br class="phone" />to&nbsp;camp. <br />So we <br class="phone" />built&nbsp;one.</h1>
 		</div>
 	</header>
 	<Image class="bleed" src={sunsetBeach} alt="A curve of red chairs on the beach, the sky and the lake on fire at sunset" widths={widths(sunsetBeach)} sizes="100vw" quality={84} loading="eager" />
@@ -236,18 +236,22 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 </Base>
 
 <style>
+	.wide {
+		display: none;
+	}
+
+	@media (min-width: 48rem) {
+		.phone {
+			display: none;
+		}
+
+		.wide {
+			display: inline;
+		}
+	}
+
 	.page-head {
 		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
-	}
-
-	/* The can't and its answer, one thought on one yellow field (his note, 2026-12-25). */
-	.page-head h1 {
-		max-width: none;
-		line-height: 1.08;
-	}
-
-	.page-head h1 span {
-		display: block;
 	}
 
 	.label a {

@@ -63,6 +63,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   muddy on the yellow. Its two crests are small foil-edged badges in the first two columns, and
   the Academy faculty is one small gallery in the same frames. Both are four across on a phone, with agency and title (or class)
   under each name, small (his note, 2026-12-26).
+- Headlines on those opening bands run as big as the home page's (his note, 2026-12-26). Each line is a `<span>`; `--em` on the `h1` is the
+  width of its longest line in ems (`--em-wide` from 48rem), and the type grows until that line fills the column. Change the words, measure again.
 - The seated photo in the opener (`src/assets/vince-cutout.png`) is the current one, supplied by Vince on
   2026-12-23. Cut to the same canvas and feet as before, so
   `src/data/opener.json` and the chair's shadow still fit.

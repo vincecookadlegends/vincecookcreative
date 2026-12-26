@@ -105,7 +105,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   "Hello, lake." already shows that corner. The fireplace sketch slides to the finished one straight on. The bathroom sketch slides too since 2026-12-25
   (his ask), to a different finished photo than the old-room slider (his note, 2026-12-24, was that it repeated), from his resort site, with the vanity
   beside it; the shower straight on came out. Never use one after photo twice on the page.
-  "You can't live in a drawing. Now you can." opens the page as one thought on yellow (his note, 2026-12-25), and so does "You can't go back to camp. So we built one." The old photos were shifted to line up, nothing drawn in.
+  "You can't see it yet." opens the page (2026-12-26; it replaced "You can't live in a drawing. Now you can.", which he found not novel), with a small Vince from behind, looking up at the line. Lake Huyck opens on "You can't go back to camp. So we built one." as one thought on yellow (his note, 2026-12-25). The old photos were shifted to line up, nothing drawn in.
   All six sketches were cleaned on 2026-12-25 (his ask: whiter paper, more contrast): shadows evened out, paper white, ink and pencil kept in
   their own color, desk edges cleared, nothing redrawn. Do the same to any new one.
 
