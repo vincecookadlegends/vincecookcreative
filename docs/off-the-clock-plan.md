@@ -48,7 +48,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 - **Namibia**: 30 pictures (ten added at his ask, 2026-12-26, from the full-size album in `upload/photography/namibia`), laid out
   in the order of his story; children's faces cleared by Vince 2026-12-23. The lions and the elephant may be from South
   Africa; he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
-  finds the rest.
+  finds the rest; the story is his own text, word for word (2026-12-26).
 
 - **Art** (`src/pages/off-the-clock/art.astro`): public since 2026-12-23, at his word; titles to come. Ten pieces,
   hung in rows, each whole with a label. Order, titles and years are in `src/data/art.ts`: only what he wrote on the

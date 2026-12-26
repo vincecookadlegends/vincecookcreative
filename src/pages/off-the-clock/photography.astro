@@ -106,23 +106,16 @@ const narrow: Node = {
 	],
 };
 
-// Each chapter is rows of one or two pictures, all shown whole; a pair shares one height.
-const chapters: { name: string; when: string; text?: string; rows: [file: string, alt: string][][] }[] = [
-	{
-		name: 'Army',
-		when: 'May 2004',
-		text: 'Taken on the set of “Cut from the same cloth,” and later made into a book for the generals.',
-		rows: [
-			[['army/tank', 'A tank barrel stenciled Crazyhorse, another tank raising dust in the sun behind it']],
-			[
-				['army/mirror', 'A soldier in a helmet, seen in the side mirror of a truck'],
-				['army/crew', 'A soldier smoking inside a vehicle, light coming through the open hatch, another watching beside him'],
-			],
-		],
-	},
+// Rows of one or two pictures, all shown whole; a pair shares one height.
+const army: [file: string, alt: string][][] = [
+	[['army/tank', 'A tank barrel stenciled Crazyhorse, another tank raising dust in the sun behind it']],
+	[
+		['army/mirror', 'A soldier in a helmet, seen in the side mirror of a truck'],
+		['army/crew', 'A soldier smoking inside a vehicle, light coming through the open hatch, another watching beside him'],
+	],
 ];
 
-const jump = [['sky', '180°'], ['namibia', 'Namibia'], ...trips.map((t) => [t.id, t.name]), ['c0', 'Army']];
+const jump = [['sky', '180°'], ['namibia', 'Namibia'], ...trips.map((t) => [t.id, t.name]), ['army', 'Army']];
 // The spots for his stories, and the numbers for choosing pictures, show only here, on the dev server, so an empty one can't reach the site.
 const draft = import.meta.env.DEV;
 ---
@@ -218,40 +211,64 @@ const draft = import.meta.env.DEV;
 		))
 	}
 
-	{
-		chapters.map((c, n) => (
-			<section class="chapter wrap" aria-labelledby={`c${n}`}>
-				<div class="head">
-					<h2 class="display" id={`c${n}`}>
-						{c.name}
-					</h2>
-					<p>
-						<span>{c.when}</span>
-						{c.text && <span class="text">{c.text}</span>}
-					</p>
+	<section class="chapter wrap" aria-labelledby="army">
+		<div class="head">
+			<h2 class="display" id="army">Army</h2>
+			<p>May 2004</p>
+		</div>
+		<div class="story">
+			<p class="lead">
+				I&nbsp;was on the set of “Cut from the Same Cloth” when I&nbsp;got to know a&nbsp;group of&nbsp;soldiers who’d
+				come back from&nbsp;Iraq.
+			</p>
+			<div>
+				<p>
+					Between takes, I’d light somebody’s cigarette and listen. Some of these guys were eighteen. They talked about
+					getting hurt, about friends who’d been killed, about what they’d lived through. Then it was time for
+					another&nbsp;take.
+				</p>
+				<p>
+					I&nbsp;kept my camera with me. I&nbsp;photographed them inside M1&nbsp;tanks and hanging around in fatigues,
+					the way I&nbsp;was getting to know them between&nbsp;takes.
+				</p>
+			</div>
+			<div>
+				<p>
+					One day a&nbsp;soldier pulled me aside. “You’re coming with me.” He put me in the turret of his&nbsp;M1, and
+					that’s how I&nbsp;rode back to&nbsp;camp.
+				</p>
+				<p>
+					I&nbsp;got to scout locations from the open door of a&nbsp;Black Hawk on that shoot. I&nbsp;still think about
+					that ride and the one back to&nbsp;camp.
+				</p>
+			</div>
+			<p class="lead">
+				But when I&nbsp;look at these photographs, I&nbsp;remember the conversations. We later made the pictures into
+				a&nbsp;book for the&nbsp;generals.
+			</p>
+		</div>
+		{
+			army.map((row) => (
+				<div class="row">
+					{row.map(([file, alt]) => {
+						const src = at(file);
+						const share = src.width / src.height;
+						return (
+							<Image
+								src={src}
+								alt={alt}
+								style={`flex: ${share.toFixed(4)} 1 0`}
+								widths={row.length > 1 ? [480, 800, 1200, 1600] : [640, 1080, 1600, 2400]}
+								sizes={`(min-width: 48rem) ${row.length > 1 ? 50 : 95}vw, 95vw`}
+								quality={82}
+								loading="lazy"
+							/>
+						);
+					})}
 				</div>
-				{c.rows.map((row, r) => (
-					<div class="row">
-						{row.map(([file, alt]) => {
-							const src = at(file);
-							const share = src.width / src.height;
-							return (
-								<Image
-									src={src}
-									alt={alt}
-									style={`flex: ${share.toFixed(4)} 1 0`}
-									widths={row.length > 1 ? [480, 800, 1200, 1600] : [640, 1080, 1600, 2400]}
-									sizes={`(min-width: 48rem) ${row.length > 1 ? 50 : 95}vw, 95vw`}
-									quality={82}
-									loading={n + r === 0 ? 'eager' : 'lazy'}
-								/>
-							);
-						})}
-					</div>
-				))}
-			</section>
-		))
-	}
+			))
+		}
+	</section>
 
 	<Viewer />
 </Base>
@@ -317,15 +334,6 @@ const draft = import.meta.env.DEV;
 	.head p {
 		grid-column: 9 / -1;
 		margin: 0;
-		text-wrap: balance;
-	}
-
-	.head span {
-		display: block;
-	}
-
-	.head .text {
-		margin-top: 0.4rem;
 		text-wrap: balance;
 	}
 
