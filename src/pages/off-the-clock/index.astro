@@ -33,7 +33,7 @@ const more = await load(data.more as Shot[]);
 	<header class="opening">
 		<div class="page-head wrap">
 			<p class="label">Off the clock</p>
-			<h1>You can’t lie down on the job.</h1>
+			<h1><span><span>You can’t</span> <span>lie&nbsp;down</span></span> <span>on the&nbsp;job.</span></h1>
 			<!-- The projects sit below a long wall of pictures, so they're one tap away up here too (his note, 2026-12-26). -->
 			<nav aria-label="Off the clock projects">
 				<ul class="jump" role="list">
@@ -140,8 +140,14 @@ const more = await load(data.more as Shot[]);
 		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
 	}
 
+	/* As tall as the other pages' bands (his note, 2026-12-26): three lines on a phone, two from a tablet up. */
 	.page-head h1 {
-		max-width: 16ch;
+		max-width: none;
+		line-height: 1.08;
+	}
+
+	.page-head h1 span {
+		display: block;
 	}
 
 	/* All four on one line, down to the smallest phone. */
@@ -152,34 +158,13 @@ const more = await load(data.more as Shot[]);
 	}
 
 	@media (min-width: 40rem) {
+		.page-head h1 span span {
+			display: inline;
+		}
+
 		.jump {
 			justify-content: flex-start;
 			column-gap: 1.75rem;
-		}
-	}
-
-	/* On a wide screen the headline takes one line, so Vince, low in the film's frame, shows as the page opens. */
-	@media (min-width: 64rem) {
-		.page-head {
-			display: grid;
-			grid-template-columns: auto 1fr;
-			column-gap: 2.5rem;
-			align-items: baseline;
-			padding-block: clamp(1.5rem, 4svh, 3rem) 1.75rem;
-		}
-
-		.page-head h1 {
-			grid-area: 2 / 1 / auto / -1;
-			max-width: none;
-		}
-
-		/* The projects share the label's line, so they don't push the film down. */
-		.page-head nav {
-			grid-area: 1 / 2;
-		}
-
-		.jump {
-			margin: 0;
 		}
 	}
 
