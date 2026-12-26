@@ -69,11 +69,14 @@ const rows = (names: string[], of: Shape, target: number): Node[] => {
 export const pack = (pictures: Picture[], of: Shape, phone = false): Node => {
 	const col: Node[] = [];
 	let run: string[] = [];
-	let lead: string | undefined;
+	// The big picture at hand; big ones listed one after another share a line, on desktop.
+	let leads: string[] = [];
 	let side = false;
 	const total = (names: string[]) => names.reduce((s, n) => s + of(n), 0);
 	const flush = () => {
-		if (lead && !phone) {
+		const [lead] = leads;
+		if (leads.length > 1 && !phone) col.push({ row: leads });
+		else if (lead && !phone) {
 			let n = 0;
 			while (n < run.length && total(run.slice(0, n)) < 9.5) n++;
 			// Too few left to make a row of their own: they join the stack.
@@ -82,14 +85,15 @@ export const pack = (pictures: Picture[], of: Shape, phone = false): Node => {
 			col.push(n ? { row: side ? [stack, lead] : [lead, stack] } : lead);
 			side = !side;
 			run = run.slice(n);
-		} else if (lead) col.push(lead);
+		} else col.push(...leads);
 		col.push(...rows(run, of, phone ? 2.9 : 7.6));
 		run = [];
+		leads = [];
 	};
 	for (const p of pictures)
 		if (p.big) {
-			flush();
-			lead = p.name;
+			if (run.length) flush();
+			leads.push(p.name);
 		} else run.push(p.name);
 	flush();
 	return { col };
