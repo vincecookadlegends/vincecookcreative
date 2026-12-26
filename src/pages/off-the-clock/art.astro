@@ -31,10 +31,12 @@ const draft = import.meta.env.DEV;
 ---
 
 <Base title="Art" description="Drawings, paintings and prints by Vince Cook.">
-	<header class="page-head wrap">
-		<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a></p>
-		<h1>Art</h1>
-		{(story || draft) && <p class:list={['story', { spot: !story }]}>{story || 'A line or two from you goes here.'}</p>}
+	<header class="opening">
+		<div class="page-head wrap">
+			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a></p>
+			<h1>Art</h1>
+			{(story || draft) && <p class:list={['story', { spot: !story }]}>{story || 'A line or two from you goes here.'}</p>}
+		</div>
 	</header>
 
 	<div class="show">
@@ -104,6 +106,7 @@ const draft = import.meta.env.DEV;
 
 	.show {
 		overflow-x: clip;
+		padding-top: clamp(1.25rem, 4vw, 3.5rem);
 	}
 
 	.hang {

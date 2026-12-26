@@ -30,12 +30,14 @@ const more = await load(data.more as Shot[]);
 	title="Off the clock"
 	description="What Vince Cook makes when nobody hired him. Eleven years of lying down around the world, and his photography."
 >
-	<header class="page-head wrap">
-		<p class="label">Off the clock</p>
-		<h1>You can’t lie down on the job.</h1>
+	<header class="opening">
+		<div class="page-head wrap">
+			<p class="label">Off the clock</p>
+			<h1>You can’t lie down on the job.</h1>
+		</div>
 	</header>
 
-	<div class="wrap">
+	<div class="film wrap">
 		<Flip />
 	</div>
 
@@ -142,6 +144,10 @@ const more = await load(data.more as Shot[]);
 		.page-head h1 {
 			max-width: none;
 		}
+	}
+
+	.film {
+		padding-top: clamp(1.25rem, 2vw, 1.75rem);
 	}
 
 	/* Twelve columns: the line starts on the first, the words on the ninth, sharing a last baseline. */

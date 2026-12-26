@@ -71,18 +71,19 @@ const teaching = [
 ---
 
 <Base title="Speaking" description="Vince Cook speaks on big ideas in the age of AI, branding, and selling the impossible. Talks, record and booking.">
-	<header class="page-head wrap">
-		<p class="label">Speaking</p>
-		<h1>I’ve been told “you can’t” more times than I can count.</h1>
+	<header class="opening">
+		<div class="page-head wrap">
+			<p class="label">Speaking</p>
+			<h1>I’ve been told “you&nbsp;can’t” more&nbsp;times than&nbsp;I&nbsp;can&nbsp;count.</h1>
+			<div class="prose">
+				<p>
+					On stage I show people why it’s the best brief they’ll ever get, and what to do with it now that
+					everyone has the same AI.
+				</p>
+				<p><a href={`mailto:${site.email}?subject=Speaking`}>Book a talk</a></p>
+			</div>
+		</div>
 	</header>
-
-	<div class="prose wrap">
-		<p>
-			On stage I show people why it’s the best brief they’ll ever get, and what to do with it now that
-			everyone has the same AI.
-		</p>
-		<p><a href={`mailto:${site.email}?subject=Speaking`}>Book a talk</a></p>
-	</div>
 
 	<figure class="lead wrap">
 		<Image
@@ -179,8 +180,16 @@ const teaching = [
 </Base>
 
 <style>
+	.opening .prose {
+		margin-top: clamp(1.5rem, 3vw, 2.5rem);
+	}
+
+	.opening .prose p:last-child {
+		margin-bottom: 0;
+	}
+
 	.lead {
-		margin-block: clamp(2.5rem, 6vw, 4.5rem) 0;
+		margin-block: clamp(2rem, 4vw, 3.5rem) 0;
 	}
 
 	.lead img,

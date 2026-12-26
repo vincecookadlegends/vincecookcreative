@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import portrait from '../assets/portrait-back.jpg';
+import portrait from '../assets/portrait-back-cutout.png';
 import { link } from '../lib/link';
 import Laurel from '../components/Laurel.astro';
 import { awards, recognition, judging } from '../data/awards';
@@ -67,13 +67,26 @@ const boards = [
 ---
 
 <Base title="About" description="Vince Cook: creative director, co-founder of Ad Legends, Clio Hall of Famer. Bio, career and the full award record.">
-	<header class="page-head wrap">
-		<p class="label">About</p>
-		<h1>I was told twice that I shouldn’t get into this business.</h1>
+	<!-- He sits with his back to you, the front feet of his chair on the band's edge: the home page's opener, turned round. -->
+	<header class="opening">
+		<div class="page-head wrap">
+			<div>
+				<p class="label">About</p>
+				<h1>I was told twice that I&nbsp;shouldn’t get into&nbsp;this&nbsp;business.</h1>
+			</div>
+			<Image
+				class="portrait"
+				src={portrait}
+				alt="Vince Cook from behind, sitting barefoot on a white chair, hands behind his head"
+				widths={[400, 640, 900]}
+				sizes="(min-width: 48rem) 40vw, 90vw"
+				quality={85}
+				loading="eager"
+			/>
+		</div>
 	</header>
 
-	<div class="bio wrap">
-	<div class="prose">
+	<div class="bio prose wrap">
 		<p>I’ve been ignoring advice like that ever since.</p>
 		<p>
 			For thirty years I’ve made ideas people said couldn’t be made: an ostrich that learned to fly for
@@ -93,14 +106,6 @@ const boards = [
 			I’m a proud dad, a native Texan, and terrified of heights. I’m working on it. My babysitter was Melinda
 			Gates. Mom and Dad still owe her a few bucks.
 		</p>
-	</div>
-	<Image
-		class="portrait"
-		src={portrait}
-		alt="Vince Cook from behind, sitting barefoot on a white chair, hands behind his head"
-		widths={[400, 820, 1000]}
-		sizes="(min-width: 60rem) 26rem, 80vw"
-	/>
 	</div>
 
 	<section class="section wrap" aria-labelledby="career">
@@ -184,30 +189,38 @@ const boards = [
 </Base>
 
 <style>
-	.bio {
-		display: grid;
-		grid-template-columns: minmax(0, var(--measure)) minmax(14rem, 26rem);
-		justify-content: space-between;
-		align-items: start;
-		gap: 2rem clamp(2rem, 6vw, 6rem);
+	.page-head {
+		padding-bottom: 0;
 	}
 
 	.portrait {
-		width: 100%;
-		margin-top: -4rem;
-		/* The photo's white backdrop melts into the page's off-white. */
-		mix-blend-mode: multiply;
+		display: block;
+		width: min(100%, 26rem);
+		margin: 1.5rem auto 0;
 	}
 
-	@media (max-width: 60rem) {
-		.bio {
-			grid-template-columns: 1fr;
+	@media (min-width: 48rem) {
+		.page-head {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) min(32vw, 32rem);
+			align-items: end;
+			padding-top: clamp(1.5rem, 3vw, 2.5rem);
 		}
 
-		.portrait {
-			max-width: 22rem;
-			margin-top: 0;
+		.page-head > div {
+			padding-bottom: clamp(2rem, 5vw, 3.5rem);
 		}
+
+		/* The shadow at his left runs in under the headline's end. */
+		.portrait {
+			width: min(40vw, 38rem);
+			max-width: none;
+			margin: 0 0 0 max(-8vw, -6rem);
+		}
+	}
+
+	.bio {
+		padding-top: clamp(2.5rem, 5vw, 4.5rem);
 	}
 
 	.boards-intro {
