@@ -175,3 +175,5 @@ transformations). The dock and the beach now open on sliders, July 2022 to summe
 (search "dock 2022" and "Lake July 2022"), which also holds more of the gray dock, the old beach and the deck before.
 The coffee mug on the old bench ("Good coffee. Bad bench.") came out the same day, at his ask: photo, captions and the idea. So did the fresh sand with tire
 tracks, "May 2023" ("unnecessary"). Each of those two chapters is now its slider and one full-width picture.
+"Leave no stone unturned." (the log cabin's yard and the fire pit) came out too: "not an impressive transformation". Its two cabin photos were
+taken from opposite sides, and no early photo shows the fire pit's spot. A before and after needs the same angle and a big change.
