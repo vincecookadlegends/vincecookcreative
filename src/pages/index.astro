@@ -258,8 +258,18 @@ const shows: [string, string, number, number][] = [
 	/* Off the clock: one band under the work, edge to edge. */
 	.off {
 		display: block;
-		margin-top: clamp(3.5rem, 7vw, 6.5rem);
+		margin-top: clamp(2.5rem, 5vw, 4.5rem);
 		text-decoration: none;
+	}
+
+	/* The bold rule that opens a new section, between the work and the lying-down pictures (his note, 2026-12-27). */
+	.off::before {
+		content: '';
+		display: block;
+		width: calc(min(100%, 100rem) - 2 * var(--gutter));
+		height: 5px;
+		margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
+		background: var(--ink);
 	}
 
 	.strip {
