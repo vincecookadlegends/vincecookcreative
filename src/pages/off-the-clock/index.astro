@@ -27,6 +27,7 @@ const more = await load(data.more as Shot[]);
 ---
 
 <Base
+	night
 	title="Off the clock"
 	description="What Vince Cook makes when nobody hired him. Eleven years of lying down around the world, and his photography."
 >
@@ -260,8 +261,8 @@ const more = await load(data.more as Shot[]);
 	}
 
 	.more summary:hover span {
-		background: #141414;
-		color: #fff;
+		background: var(--ink);
+		color: var(--ground);
 	}
 
 	.more summary:focus-visible {
@@ -269,7 +270,7 @@ const more = await load(data.more as Shot[]);
 	}
 
 	.more summary:focus-visible span {
-		outline: 4px solid #141414;
+		outline: 4px solid var(--ink);
 		outline-offset: 3px;
 	}
 

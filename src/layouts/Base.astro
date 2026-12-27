@@ -11,9 +11,11 @@ interface Props {
 	description?: string;
 	/** The header's ground: yellow on the home page, so it runs into the opener. */
 	tone?: 'yellow';
+	/** A black page, for looking at pictures: Off the clock, Photography and Art. */
+	night?: boolean;
 }
 
-const { title, description = site.description, tone } = Astro.props;
+const { title, description = site.description, tone, night } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
 const path = sitePath(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>
@@ -22,7 +24,7 @@ const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[{ night }]}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

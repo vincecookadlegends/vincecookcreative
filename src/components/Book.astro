@@ -260,6 +260,9 @@ const leaves = Array.from({ length: Math.ceil(pages.length / 2) }, (_, i) => [2 
 	/* The binding runs past the hinge. */
 	.live .face.cover {
 		left: calc((1 - var(--cover)) * var(--page));
+		background: none;
+		/* Hides the pale edge of the pages under it, which shows on black. */
+		box-shadow: 0 0 0 1.5px var(--ground) !important;
 	}
 
 	.live .face.left {
@@ -325,7 +328,7 @@ const leaves = Array.from({ length: Math.ceil(pages.length / 2) }, (_, i) => [2 
 
 	.bar button:not(:disabled):hover {
 		background: var(--ink);
-		color: #fff;
+		color: var(--ground);
 	}
 
 	.bar button:disabled {

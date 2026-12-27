@@ -17,6 +17,16 @@
 	color-scheme: light;
 }
 
+/* The pages made for looking at pictures are black (his call, 2026-12-27): `night` on the layout. The yellow band that
+   opens them keeps its dark type. */
+.night {
+	--ground: #0d0c0b;
+	--ink: #f3ede2;
+	--quiet: #a19c93;
+	--rule: #3b3834;
+	color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {
@@ -212,6 +222,8 @@ figcaption {
 /* The yellow band that opens a page (his note, 2026-12-26: every page but the case studies). */
 .opening {
 	overflow-x: clip;
+	--ink: #141414;
+	--quiet: #8b8882;
 	background: var(--yellow);
 	color: #000;
 }
