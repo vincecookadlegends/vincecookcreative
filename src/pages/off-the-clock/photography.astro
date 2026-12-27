@@ -3,10 +3,10 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import glass from '../../assets/photography/glass.png';
 import Base from '../../layouts/Base.astro';
+import Diary from '../../components/Diary.astro';
 import Mosaic from '../../components/Mosaic.astro';
 import Sky from '../../components/Sky.astro';
 import Viewer from '../../components/Viewer.astro';
-import diary from '../../assets/photography/diary.jpg';
 import { trips } from '../../data/trips';
 import { link } from '../../lib/link';
 import type { Node, Picture } from '../../lib/mosaic';
@@ -200,13 +200,7 @@ const draft = import.meta.env.DEV;
 			</div>
 		</div>
 		<Mosaic dir="namibia" pictures={namibia} wide={wide} narrow={narrow} />
-		<div class="diary wrap">
-			<Image src={diary} alt="A hand writing in an open notebook" widths={[480, 800, diary.width]} sizes="(min-width: 48rem) 48vw, 95vw" quality={82} />
-			<div>
-				<h3 class="display">The diary</h3>
-				<p>I kept one while I was there. Pages to come.</p>
-			</div>
-		</div>
+		<Diary />
 	</section>
 
 	{
@@ -410,33 +404,6 @@ const draft = import.meta.env.DEV;
 		margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
 	}
 
-	.diary {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
-		align-items: end;
-		margin-top: clamp(2.5rem, 5vw, 4.5rem);
-	}
-
-	.diary img {
-		grid-column: 1 / 7;
-		width: 100%;
-	}
-
-	.diary div {
-		grid-column: 7 / -1;
-	}
-
-	.diary h3 {
-		font-size: clamp(2rem, 4.4vw, 4.2rem);
-	}
-
-	.diary p {
-		margin: 0.8rem 0 0;
-	}
-
-
-
 	.row {
 		display: flex;
 		gap: clamp(0.75rem, 1.5vw, 1.5rem);
@@ -453,9 +420,7 @@ const draft = import.meta.env.DEV;
 		.story p + p + p,
 		.story .lead,
 		.story div,
-		.story div + div,
-		.diary img,
-		.diary div {
+		.story div + div {
 			grid-column: 1 / -1;
 		}
 

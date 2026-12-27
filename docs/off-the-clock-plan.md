@@ -48,12 +48,12 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   is there at his ask (2026-12-26), in his own crop, which ends at her upper arm, and not large; nothing private shows in it.
 - **Namibia** is a mosaic (his note: less scrolling), every picture whole; the layout is a tree in
   `photography.astro`, one for desktop and one for phones, and sizes itself. Pictures open in `Viewer.astro`, shared
-  with the lying-down page. His story of the Procter & Gamble project sits above it, and below it a spot for his diary
-  pages, which he will photograph. The words are his own (2026-12-26), and he confirmed the San; the
-  story ends on the children, right above their pictures. Not on the page until he confirms it: where it was (Ondangwa and Okongo are guesses). Never show the name written in the notebook picture: she was a schoolgirl.
+  with the lying-down page. His story of the Procter & Gamble project sits above it, and below it his diary
+  (`Diary.astro`): the red book opens and its fifteen pages turn, with his words typed out underneath (2026-12-26). The words are his own (2026-12-26), and he confirmed the San; the
+  story ends on the children, right above their pictures. Where it was: the map he drew in the diary names Windhoek, Ondangwa and Okongo. The child's name on the diary's drawing page was taken off; keep it off.
 - **Namibia**: 30 pictures (ten added at his ask, 2026-12-26, from the full-size album in `upload/photography/namibia`), laid out
-  in the order of his story; children's faces cleared by Vince 2026-12-23. The lions and the elephant may be from South
-  Africa; he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
+  in the order of his story; children's faces cleared by Vince 2026-12-23. The diary mentions "Gorah lions", so the lions and elephant are probably from Gorah, in South
+  Africa (not confirmed); he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
   finds the rest; the story is his own text, word for word (2026-12-26).
 
 - **Art** (`src/pages/off-the-clock/art.astro`): public since 2026-12-23, at his word; titles to come. Ten pieces,
@@ -164,8 +164,8 @@ The home page gets one band under the work wall, a strip of the lying-down pictu
    Namibia album (55), three army pictures, and 100 from the 180° search. 81 of those are tall sweeps from 2021 to
    2025, about 40 different views once near-repeats are dropped: Horseshoe Bend, the Grand Canyon, red desert, Spain, sunsets,
    vineyards, the coast. Some have black stitching gaps at the edges and need a small trim.
-   The rest of the army pictures are not found: the four army folders in his iCloud Drive are empty. Look on the
-   Seagate 2TB drive. The faces in Namibia were cleared by Vince on 2026-12-23.
+   The rest of the army pictures are not found: the four army folders in his iCloud Drive are empty. Vince Drive and the
+   Seagate Backup Plus Drive were searched on 2026-12-26: only the same three finished pictures (May 6-7, 2004; frames 15, 25 and 81) turned up. The faces in Namibia were cleared by Vince on 2026-12-23.
 4. Art. Found 2026-12-23 in `iCloud Drive (Archive)/Desktop/vince/vince artwork gallery`, copied to
    `upload/photography/art-gallery/`: about a dozen paintings, prints and drawings, plus his table and pillows. They
    are phone snapshots, so the best pieces want a new photo in flat daylight. Needs titles, years, media and sizes.

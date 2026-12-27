@@ -1,0 +1,532 @@
+---
+// His Namibia diary as a book: the red cover, then pages that turn. Two pages at a time on a wide screen, one on a
+// phone. The pages are his iPhone photos (2026-12-26), flattened and evenly lit, his thumb taken out of the corners;
+// a child's name was taken off the drawing. They are a selection, so facing pages weren't always neighbors.
+// Under the book are his own words, typed out; [ ] marks a word that isn't on the page.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photography/namibia/diary/*.jpg', { eager: true });
+const src = (name: string) => files[`../assets/photography/namibia/diary/${name}.jpg`].default;
+
+type Page = { name: string; alt: string; head?: string; text?: string[]; turned?: boolean };
+// Even places are right-hand pages, odd ones left-hand pages. The empty one is the inside of the cover.
+const pages: (Page | null)[] = [
+	{ name: 'cover', alt: 'The diary closed: a worn red leather cover stamped with a pattern of diamonds and small flowers' },
+	null,
+	{
+		name: 'july-19',
+		alt: 'The first page, in black ink',
+		head: 'July 19, 2007, 4:45',
+		text: [
+			'I’m not quite sure why it is worth writing about my apprehension about going to Namibia, Africa, but it will begin a part of my journey ahead.',
+			'Nonetheless, I will consider this strange emptiness and heartache as one part doing something radically different than what I am daily accustomed to, one part missing my wife and daughter already, and one part the unknown on the other side of the earth.',
+		],
+	},
+	{
+		name: 'map',
+		alt: 'A hand-drawn map of Africa with a line running from London down to Cape Town, then up through Namibia',
+		head: 'The way there',
+		text: ['London. Cape Town. Windhoek. Ondangwa. Okongo.'],
+	},
+	{ name: 'drawing', alt: 'A child’s drawing of a smiling woman in a long dress', head: '27 July 2007', text: ['Meme.'] },
+	{
+		name: 'spot',
+		alt: 'Ink sketches of a house frame, a water jug carried on a head, a grain store, thatch, a hut, a tree and a palm, around a handwritten idea for a commercial',
+		head: 'Spot: Irony',
+		text: [
+			'You woke up with your period this morning. Do you call in sick, take a Motrin…',
+			'Now imagine living in the bush. Imagine having to go to school 4 km away.',
+		],
+	},
+	{
+		name: 'kids',
+		alt: 'A handwritten list with a sketch of a seed pod',
+		head: 'Kid facts',
+		text: [
+			'Cars out of bottle caps and wire. Basketball net of wire and a stick. Strings for buttons.',
+			'Kids [have] no conception who they are, or what they look like. Some kids had to point out who their friend was. Mesmerized at reflection of car side.',
+			'Injured San child turned away at hospital because she was San.',
+			'Older San’s knees and shins burnt over years from campfires by trying to stay warm.',
+		],
+	},
+	{
+		name: 'fence',
+		turned: true,
+		alt: 'A blue ink drawing, made sideways, of people sitting on logs outside the pointed stakes of a village fence',
+		head: 'Entering the village',
+		text: ['If one has good intentions for visiting, he must sit on the left. If one has bad, the right.'],
+	},
+	{
+		name: 'truth',
+		alt: 'A page of handwriting',
+		head: 'September 26, 2007',
+		text: [
+			'As I have come to find, within all societies and cultures there are vast complex differences we could never come close to understanding, merely because there are too many opinions and discriminations of the truth.',
+			'And what is the truth? What is purely objective? It doesn’t exist aside from the collection of stories that are compared to one another.',
+		],
+	},
+	{
+		name: 'village',
+		alt: 'A plan of a homestead seen from above: a perimeter fence, kitchens, sleeping huts, a fire and a place to greet guests',
+		head: 'Long process to meet someone',
+		text: ['Call hello, [be] greeted, “what’s your business,” “I want to see…,” then go to another greeting room.'],
+	},
+	{
+		name: 'huts',
+		alt: 'Ink drawings of thatched huts, a raised grain store, a stalk of grain, a milk jug, a mortar and pestle, and a bare tree',
+		head: 'Place of rest',
+		text: ['Man’s hut. Women and children. Store room. Shaded grain store: holds 2–5 years.'],
+	},
+	{
+		name: 'tree',
+		alt: 'Blue handwriting wrapped around a drawing of a huge bare tree',
+		head: 'About 3:30',
+		text: [
+			'The caravan was off again to a new field Niels found. There was a sinking horizon line and sparse, wicked-looking trees. It was early spring, just before the rainy season. No leaves, just brown and grey.',
+			'The girls were situated on the horizon line next to the barren tree. A defocus caused them to look like',
+		],
+	},
+	{
+		name: 'haze',
+		alt: 'A page of blue handwriting',
+		text: [
+			'threatening warriors. As they approached the focal point on the long lens it was evident that they were school girls walking to school. The melting of the shifting focus made the moment as magical as it was eerie.',
+			'As the sun cast long shadows and the dust kicked up created an orange haze, letting the rays of light almost touch us, the girls sang African songs.',
+		],
+	},
+	{
+		name: 'propeller',
+		alt: 'Blue handwriting around a drawing of a wooden propeller nailed to a stick, arrows showing how it spins',
+		head: 'The toy',
+		text: [
+			'We watched them play with hand-crafted propellers on sticks that they flew around. As I called some boys out to demonstrate, they bashfully showed me the toy.',
+			'I gestured for them to run around so I could film them.',
+		],
+	},
+	{
+		name: 'elephant',
+		alt: 'Blue handwriting above a quick sketch of an elephant’s head and tusks',
+		head: 'A large male',
+		text: [
+			'A large male approached us within 10 feet and we ignited the car and backed up to show him respect. He checked if [we] would pay him that homage several times.',
+		],
+	},
+	{
+		name: 'lion',
+		alt: 'A large blue ink portrait of an old male lion looking off to one side',
+		head: 'October 3, 2007',
+		text: ['Our last game drive started after a quick breakfast on the terrace as we watched ostrich and warthogs graze.'],
+	},
+	{
+		name: 'buffalo',
+		alt: 'A blue ink drawing of a Cape buffalo’s head and curled horns above a paragraph of handwriting',
+		head: 'Another look at the lions',
+		text: [
+			'We found the larger and older of the two napping in tall grass just feet away from the road. Occasionally they would lift their heads up out of curiosity.',
+		],
+	},
+];
+
+const leaves = Array.from({ length: Math.ceil(pages.length / 2) }, (_, i) => [2 * i, 2 * i + 1]);
+---
+
+<div class="diary" data-pages={pages.length} data-turned={pages.findIndex((p) => p?.turned)}>
+	<div class="wrap intro">
+		<h3 class="display">The diary</h3>
+		<p>I&nbsp;kept one while I&nbsp;was there. These are fifteen pages of&nbsp;it.</p>
+	</div>
+	<div class="stage">
+		<div class="table">
+			<div class="book">
+				{
+					leaves.map((leaf) => (
+						<div class="leaf">
+							{leaf.map((n) => (
+								<div class:list={['face', n % 2 ? 'left' : 'right', { cover: n === 0, plain: !pages[n] }]} data-n={n}>
+									{pages[n] && (
+										<Image
+											src={src(pages[n]!.name)}
+											alt={pages[n]!.alt}
+											widths={[420, 800, 1400]}
+											sizes="(min-width: 48rem) 40vw, 92vw"
+											quality={80}
+										/>
+									)}
+								</div>
+							))}
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+	<div class="bar">
+		<button type="button" class="back" aria-label="Previous page">←</button>
+		<p class="count" aria-live="polite">Open it</p>
+		<button type="button" class="on" aria-label="Next page">→</button>
+		<button type="button" class="turn" hidden>Turn the book</button>
+	</div>
+	<div class="words">
+		{
+			pages.map((p, n) =>
+				p?.text ? (
+					<div class={n % 2 ? 'left' : 'right'} data-words={n}>
+						{p.head && <h4>{p.head}</h4>}
+						{p.text.map((t) => (
+							<p>{t}</p>
+						))}
+					</div>
+				) : null,
+			)
+		}
+	</div>
+</div>
+
+<script>
+	const diary = document.querySelector<HTMLElement>('.diary')!;
+	const get = <T extends HTMLElement>(s: string) => diary.querySelector<T>(s)!;
+	const leaves = [...diary.querySelectorAll<HTMLElement>('.leaf')];
+	const faces = [...diary.querySelectorAll<HTMLElement>('.face')];
+	const words = [...diary.querySelectorAll<HTMLElement>('[data-words]')];
+	const [back, on, turn, count] = [get<HTMLButtonElement>('.back'), get<HTMLButtonElement>('.on'), get<HTMLButtonElement>('.turn'), get('.count')];
+	const wide = matchMedia('(min-width: 48rem)');
+	const last = Number(diary.dataset.pages) - 1;
+	const sideways = Number(diary.dataset.turned);
+	// The page in front of the reader: on a wide screen, the right-hand one of the two.
+	let at = 0;
+	let open = 0;
+
+	const show = (n: number) => {
+		at = Math.max(0, Math.min(last, n));
+		if (wide.matches) at = 2 * Math.ceil(at / 2);
+		// Page 1 is the inside of the cover: nothing to see on its own.
+		else if (at === 1) at = n > open * 2 - 1 && open === 0 ? 2 : 0;
+		const next = Math.ceil(at / 2);
+		leaves.forEach((leaf, i) => {
+			const flipped = i < next;
+			const moving = flipped !== leaf.classList.contains('flipped');
+			leaf.classList.toggle('flipped', flipped);
+			leaf.style.zIndex = String(moving ? 40 : flipped ? i : leaves.length - i);
+			if (moving) setTimeout(() => (leaf.style.zIndex = String(leaf.classList.contains('flipped') ? i : leaves.length - i)), 750);
+			if (Math.abs(i - next) < 3) leaf.querySelectorAll('img').forEach((m) => (m.loading = 'eager'));
+		});
+		open = next;
+		const seen = (k: number) => k === at || (wide.matches && at > 0 && k === at - 1);
+		faces.forEach((f) => f.setAttribute('aria-hidden', String(!seen(Number(f.dataset.n)))));
+		words.forEach((w) => w.classList.toggle('now', seen(Number(w.dataset.words))));
+		diary.classList.toggle('closed', at === 0);
+		diary.classList.toggle('on-left', at % 2 === 1);
+		diary.classList.remove('sideways');
+		turn.hidden = !seen(sideways);
+		turn.textContent = 'Turn the book';
+		back.disabled = at === 0;
+		on.disabled = at === last;
+		// Fifteen pages; the cover and its inside don't count.
+		count.textContent = at === 0 ? 'Open it' : wide.matches && at > 2 ? `${at - 2}–${at - 1} of ${last - 1}` : `${at - 1} of ${last - 1}`;
+	};
+	const step = (d: number) => {
+		if (wide.matches) show(at + 2 * d);
+		else show(at === 2 && d < 0 ? 0 : at === 0 && d > 0 ? 2 : at + d);
+	};
+
+	back.addEventListener('click', () => step(-1));
+	on.addEventListener('click', () => step(1));
+	turn.addEventListener('click', () => {
+		turn.textContent = diary.classList.toggle('sideways') ? 'Turn it back' : 'Turn the book';
+	});
+	diary.addEventListener('keydown', (e) => {
+		if (e.key === 'ArrowLeft') step(-1);
+		if (e.key === 'ArrowRight') step(1);
+	});
+	// A tap on the right half goes on, on the left half goes back; a sideways swipe does the same.
+	const stage = get('.stage');
+	let from = 0;
+	let swiped = false;
+	stage.addEventListener('touchstart', (e) => ((from = e.touches[0].clientX), (swiped = false)), { passive: true });
+	stage.addEventListener('touchend', (e) => {
+		const moved = e.changedTouches[0].clientX - from;
+		if (Math.abs(moved) < 40) return;
+		swiped = true;
+		step(moved < 0 ? 1 : -1);
+	});
+	get('.table').addEventListener('click', (e) => {
+		if (swiped) return void (swiped = false);
+		const box = get('.table').getBoundingClientRect();
+		step(at === 0 || e.clientX > box.left + box.width / (wide.matches ? 2 : 3) ? 1 : -1);
+	});
+	wide.addEventListener('change', () => show(at));
+	diary.classList.add('live');
+	show(0);
+</script>
+
+<style>
+	.diary {
+		--page: calc(100vw - 2 * var(--gutter, 1.25rem));
+		--turn: 0.7s cubic-bezier(0.45, 0.05, 0.25, 1);
+		margin-top: clamp(3rem, 7vw, 6.5rem);
+	}
+
+	.intro {
+		display: grid;
+		gap: clamp(0.6rem, 1vw, 1rem);
+	}
+
+	.intro h3 {
+		font-size: clamp(2.4rem, 5.6vw, 5.4rem);
+	}
+
+	.intro p {
+		margin: 0;
+		font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+		line-height: 1.4;
+		text-wrap: balance;
+	}
+
+	.stage {
+		margin-top: clamp(1.5rem, 3vw, 2.75rem);
+		padding-block: 0.5rem 2.25rem;
+		overflow-x: clip;
+	}
+
+	.table {
+		width: var(--page);
+		margin-inline: auto;
+	}
+
+	.face {
+		position: relative;
+		aspect-ratio: 1400 / 2040;
+		background: #eee2c8;
+	}
+
+	.face img {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	/* Without the script: the pages in a row, to scroll through. */
+	.diary:not(.live) :is(.stage, .table) {
+		width: auto;
+		overflow-x: auto;
+	}
+
+	.diary:not(.live) .book {
+		display: flex;
+		gap: 0.75rem;
+	}
+
+	.diary:not(.live) .leaf {
+		display: contents;
+	}
+
+	.diary:not(.live) .face {
+		flex: 0 0 min(80vw, 24rem);
+	}
+
+	.diary:not(.live) :is(.bar, .plain) {
+		display: none;
+	}
+
+	.live .table {
+		aspect-ratio: 1400 / 2040;
+		cursor: pointer;
+		transition: transform var(--turn);
+		touch-action: pan-y pinch-zoom;
+	}
+
+	.live .book {
+		position: relative;
+		width: calc(2 * var(--page));
+		height: 100%;
+		perspective: 2600px;
+		transform: translateX(calc(-1 * var(--page)));
+		transition: transform var(--turn);
+	}
+
+	.live.on-left .book {
+		transform: none;
+	}
+
+	.live .leaf {
+		position: absolute;
+		inset: 0 0 0 50%;
+		transform-origin: left;
+		transform-style: preserve-3d;
+		transition: transform var(--turn);
+	}
+
+	.live .leaf.flipped {
+		transform: rotateY(-180deg);
+	}
+
+	.live .face {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+		border-radius: 0 0.4rem 0.4rem 0;
+	}
+
+	/* Only the pages on top cast one, or eight of them add up to a black halo. */
+	.live .face[aria-hidden='false'] {
+		box-shadow: 0 1.1rem 1.6rem -1rem rgb(0 0 0 / 0.45);
+	}
+
+	.live .face.left {
+		transform: rotateY(180deg);
+		border-radius: 0.4rem 0 0 0.4rem;
+	}
+
+	/* The page dips toward the spine. */
+	.live .face:not(.cover)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to right, rgb(60 40 10 / 0.32), rgb(60 40 10 / 0.08) 5%, transparent 14%);
+		pointer-events: none;
+	}
+
+	.live .face.left::after {
+		background: linear-gradient(to left, rgb(60 40 10 / 0.32), rgb(60 40 10 / 0.08) 5%, transparent 14%);
+	}
+
+	.live.sideways .table {
+		transform: rotate(90deg) scale(0.686);
+		clip-path: inset(0);
+	}
+
+	.bar {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+
+	.bar button {
+		min-width: 3rem;
+		height: 3rem;
+		padding: 0 0.9rem;
+		border: 1.5px solid currentColor;
+		border-radius: 3rem;
+		background: none;
+		color: inherit;
+		font: 600 1.05rem/1 var(--font);
+		cursor: pointer;
+	}
+
+	.bar button:not(:disabled):hover {
+		background: var(--ink);
+		color: #fff;
+	}
+
+	.bar button:disabled {
+		opacity: 0.25;
+		cursor: default;
+	}
+
+	.bar .turn {
+		padding-inline: 1.2rem;
+		font-size: 0.95rem;
+	}
+
+	.bar .turn[hidden] {
+		display: none;
+	}
+
+	.count {
+		min-width: 6.5em;
+		margin: 0;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	.words {
+		width: var(--page);
+		margin: clamp(1.5rem, 2.5vw, 2.25rem) auto 0;
+	}
+
+	.live .words {
+		display: grid;
+	}
+
+	.live .words > div {
+		grid-area: 1 / 1;
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	.live .words > .now {
+		visibility: visible;
+		opacity: 1;
+		transition: opacity 0.4s 0.35s;
+	}
+
+	.words h4 {
+		margin: 0 0 0.5rem;
+		font-size: 1.1rem;
+		font-weight: 700;
+	}
+
+	.words p {
+		margin: 0;
+		line-height: 1.55;
+		text-wrap: pretty;
+	}
+
+	.words p + p {
+		margin-top: 0.7rem;
+	}
+
+	@media (min-width: 48rem) {
+		.diary {
+			--page: min(calc(50vw - var(--gutter, 2rem)), calc(78svh * 0.686), 39rem);
+		}
+
+		.table,
+		.words {
+			width: calc(2 * var(--page));
+		}
+
+		.live .table {
+			aspect-ratio: 2800 / 2040;
+		}
+
+		.live .book,
+		.live.on-left .book {
+			transform: none;
+		}
+
+		.live.closed .book {
+			transform: translateX(calc(-0.5 * var(--page)));
+		}
+
+		.live.sideways .table {
+			transform: rotate(90deg) scale(0.728);
+			clip-path: none;
+		}
+
+		.words {
+			grid-template-columns: 1fr 1fr;
+			column-gap: clamp(1.5rem, 3vw, 3rem);
+		}
+
+		.live .words > .left {
+			grid-area: 1 / 1;
+		}
+
+		.live .words > .right {
+			grid-area: 1 / 2;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.live :is(.table, .book, .leaf) {
+			transition: none;
+		}
+	}
+</style>

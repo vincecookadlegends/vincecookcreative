@@ -73,6 +73,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/off-the-clock` (his own work: the lying-down film and mosaic),
   `/off-the-clock/photography`, `/off-the-clock/art`, `/off-the-clock/design`, `/off-the-clock/lake-huyck` (his resort, as a story), `/about`, `/404`, plus redirects from every old Squarespace URL. The plan for the rest
   of Off the clock is in `docs/off-the-clock-plan.md`.
+- His Namibia diary (`src/components/Diary.astro`) is a book whose pages turn: two at a time on a wide screen, one on a phone. A new page is a
+  1400 × 2040 picture in `src/assets/photography/namibia/diary/` plus an entry in its `pages` list, in his own words.
 - Case studies are an Astro content collection with a `format` of `campaign` or `piece`; films are
   Vimeo embeds that load only on play.
 - Case pages (agreed 2026-12-20) scroll as a
