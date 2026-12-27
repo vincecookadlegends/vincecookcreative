@@ -123,8 +123,9 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 	},
 	{
 		row: [
-			{ name: 'arm', alt: 'A forearm and hand covered to the fingertips in patterns drawn in ink' },
-			{ name: 'pillow', alt: 'A white pillow printed with a pattern of half circles, triangles and small marks' },
+			{ name: 'tattoo-one', alt: 'A tattoo drawn by hand in ink from forearm to fingertips: leaves, dots, triangles and a touch of red' },
+			{ name: 'tattoo-two', alt: 'A second hand-drawn tattoo, of spirals, feathers and dark petals, on a forearm resting over beach sand' },
+			{ name: 'pillows', alt: 'Two white pillows drawn all over in marker, one in yellow herringbone, one in black circles and triangles' },
 		],
 	},
 	{

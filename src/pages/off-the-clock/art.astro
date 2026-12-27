@@ -169,9 +169,8 @@ const draft = import.meta.env.DEV;
 	/* A tall piece never outgrows a phone's screen. */
 	@media (max-width: 47.99rem) {
 		.row img {
-			width: auto;
-			max-width: 100%;
-			max-height: 78svh;
+			/* Worked out from its shape: left to "auto", Safari sometimes made a picture too narrow. */
+			width: min(100%, 78svh * var(--share));
 		}
 	}
 
