@@ -102,7 +102,10 @@ export const trips: Trip[] = [
 		id: 'provence',
 		name: 'Provence',
 		when: '2004',
-		story: [],
+		story: [
+			'In the south of\u00a0France, November is\u00a0quiet. The\u00a0earth is resting, the\u00a0wines are stored, the\u00a0olives have been pressed and the\u00a0light is\u00a0soft.',
+			'The\u00a0crowds are gone and have given way to the\u00a0locals, the\u00a0cafés and mostly empty streets, and it’s easier to feel a\u00a0city even deeper. The\u00a0word that comes to mind is softness: softness in the\u00a0culture as well as the\u00a0light. And every now and then, a\u00a0shutter catches one of\u00a0those\u00a0moments.',
+		],
 		pictures: [
 			{ name: 'vineyard', alt: 'Autumn vines in front of a row of tall cypresses, mist behind', big: true },
 			{ name: 'green-door', alt: 'A weathered green door in a rough stone wall' },
