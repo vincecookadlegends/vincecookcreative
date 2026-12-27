@@ -13,9 +13,11 @@ interface Props {
 	tone?: 'yellow';
 	/** A black page, for looking at pictures: Off the clock, Photography and Art. */
 	night?: boolean;
+	/** Leaves out the “Back to top” button, on a page with nothing to scroll. */
+	short?: boolean;
 }
 
-const { title, description = site.description, tone, night } = Astro.props;
+const { title, description = site.description, tone, night, short } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
 const path = sitePath(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>
@@ -74,6 +76,13 @@ const year = new Date().getFullYear();
 			<slot />
 		</main>
 
+		{/* A way back up from the foot of a long page (his ask, 2026-12-27). */}
+		{!short && (
+			<p class="to-top wrap">
+				<a href="#top"><span aria-hidden="true">↑</span>Back to&nbsp;top</a>
+			</p>
+		)}
+
 		<footer class="site-footer wrap">
 			<p class="contact">
 				<a href={`mailto:${site.email}`}>{site.email}</a>
@@ -91,6 +100,15 @@ const year = new Date().getFullYear();
 			</ul>
 			<p class="small">© {year} {site.name}</p>
 		</footer>
+		<script>
+			// Glides up and leaves no #top in the address. Without it, the link still jumps.
+			document.querySelector('.to-top a')?.addEventListener('click', (e) => {
+				e.preventDefault();
+				const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+				scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' });
+				document.querySelector<HTMLElement>('.site-header .name')?.focus({ preventScroll: true });
+			});
+		</script>
 	</body>
 </html>
 
@@ -169,12 +187,40 @@ const year = new Date().getFullYear();
 		color: var(--ink);
 	}
 
+	/* The same button that turns the pages of his books. */
+	.to-top {
+		margin: clamp(3rem, 7vw, 5.5rem) auto 0;
+		text-align: center;
+	}
+
+	.to-top a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		height: 3.25rem;
+		padding-inline: 1.4rem 1.6rem;
+		border: 1.5px solid currentColor;
+		border-radius: 3.25rem;
+		font-weight: 600;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	.to-top a:hover {
+		background: var(--ink);
+		color: var(--ground);
+	}
+
+	.to-top span {
+		font-size: 1.2em;
+	}
+
 	.site-footer {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.75rem 2rem;
-		margin-top: clamp(4rem, 10vw, 8rem);
+		margin-top: clamp(3rem, 7vw, 5.5rem);
 		padding-block: 2rem 2.5rem;
 		border-top: 1px solid var(--rule);
 		font-size: 0.95rem;
