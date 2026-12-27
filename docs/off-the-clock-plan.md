@@ -165,7 +165,8 @@ The home page gets one band under the work wall, a strip of the lying-down pictu
    2025, about 40 different views once near-repeats are dropped: Horseshoe Bend, the Grand Canyon, red desert, Spain, sunsets,
    vineyards, the coast. Some have black stitching gaps at the edges and need a small trim.
    The rest of the army pictures are not found: the four army folders in his iCloud Drive are empty. Vince Drive and the
-   Seagate Backup Plus Drive were searched on 2026-12-26: only the same three finished pictures (May 6-7, 2004; frames 15, 25 and 81) turned up. The faces in Namibia were cleared by Vince on 2026-12-23.
+   Seagate Backup Plus Drive were searched on 2026-12-26: only the same three finished pictures (May 6-7, 2004; frames 15, 25 and 81) turned up. His
+   2019 Time Machine backup was searched on 2026-12-27: none there either. The faces in Namibia were cleared by Vince on 2026-12-23.
 4. Art. Found 2026-12-23 in `iCloud Drive (Archive)/Desktop/vince/vince artwork gallery`, copied to
    `upload/photography/art-gallery/`: about a dozen paintings, prints and drawings, plus his table and pillows. They
    are phone snapshots, so the best pieces want a new photo in flat daylight. Needs titles, years, media and sizes.
