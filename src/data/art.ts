@@ -49,7 +49,7 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 		row: [
 			{ name: 'arch', alt: 'A cracked orange stucco arch framing a white mission tower, a long wall and a deep blue shadow', when: '1986' },
 			{ name: 'garden', alt: 'A formal Italian garden: a path between clipped hedges leads to a statue and a villa behind cypress trees' },
-			{ name: 'tower', alt: 'A tall brick bell tower and palace against a blue sky, seen through a black archway', when: '2002' },
+			{ name: 'tower', alt: 'The tall brick bell tower and town hall of Siena against a blue sky, seen through a black archway', when: '2002' },
 		],
 	},
 	{
@@ -123,9 +123,9 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 	},
 	{
 		row: [
-			{ name: 'stone-crest', alt: 'A carved coat of arms inside an old stone arch, in sepia on white' },
-			{ name: 'stone-doorway', alt: 'A tall, narrow stone doorway with a street lamp and a round portrait plaque beside it, in sepia on white' },
-			{ name: 'stone-window', alt: 'A dark window between stone columns topped with small carved figures, in sepia on white' },
+			{ name: 'stone-crest', alt: 'A sepia photograph of a carved coat of arms inside an old stone arch' },
+			{ name: 'stone-doorway', alt: 'A sepia photograph of a tall, narrow stone doorway with a street lamp and a round portrait plaque beside it' },
+			{ name: 'stone-window', alt: 'A sepia photograph of a dark window between stone columns topped with small carved figures' },
 		],
 	},
 	{
