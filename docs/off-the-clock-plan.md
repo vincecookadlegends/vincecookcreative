@@ -84,7 +84,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   listing-style photos (one marked VHT Studios), so the befores are his own phone photos of the same rooms from July and August
   2020. Asked about the photos, he said on 2026-12-23: "All photos were taken by me, just to confirm". The marked bathroom photo stays out.
   The bathroom pair changed on 2026-12-25 (his ask: the ceiling is painted dark now, no iron, show as much of the room as possible). The after is the
-  picture he sent, his own photo retouched in ChatGPT; the before is his 2020 phone photo, brightened, which fits it better than the marked one.
+  picture he sent, his own photo retouched in ChatGPT (his newer version since 2026-12-27, with plants on the shelves); the before is his 2020 phone photo, brightened, which fits it better than the marked one.
   It closes on his night shot in the snow.
   **The cabins** (his ask, 2026-12-23): the A-frame outside (July 2022 to August 2024, the canoe hung between the windows) slides, the old photo
   leveled and laid onto the new one; two views of the room and the log
