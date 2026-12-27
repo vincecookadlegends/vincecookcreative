@@ -53,7 +53,7 @@ story:
         alt: "The invitations laid out in rows: split faces on one side, One city, One mission and One future in big type on the other"
   - layout: pair
     text:
-      - "Stand it up and it takes sides. One end shows you the kids of one Chicago. The other end shows you the kids of the other."
+      - "Small enough to hold, and it takes sides. One end shows the kids of one Chicago. The other end shows the kids of the other."
     pictures:
       - src: ../../assets/work/off-the-street-club/side-one.jpg
         alt: "The folded invitation from one side, showing four children from one Chicago"
@@ -74,16 +74,20 @@ story:
   - layout: shout
     shout: "Pick a Chicago."
     after: "At the fundraiser, a sign with an arrow each way asked every guest to choose."
-  - layout: pair
+  - layout: flow
     title: "Then the walls did it, too."
     short: "The walls"
     text:
-      - "The same fold, the size of a wall. As guests walked by, one girl turned into the other."
+      - "The same fold, taller than the guests. Walk up from one end and you meet one girl."
     pictures:
-      - src: ../../assets/work/off-the-street-club/wall-one.jpg
-        alt: "A folded wall in the hotel showing one girl’s face"
-      - src: ../../assets/work/off-the-street-club/wall-other.jpg
-        alt: "The same wall from the other end, showing another girl’s face"
+      - src: ../../assets/work/off-the-street-club/wall-one-scale.jpg
+        alt: "A folded wall in the hotel showing one girl’s giant face, with a drawn silhouette of an adult and child looking up at it"
+  - layout: flow
+    text:
+      - "Walk to the other end and she’s someone else. (The two visitors are drawn in to show the size.)"
+    pictures:
+      - src: ../../assets/work/off-the-street-club/wall-other-scale.jpg
+        alt: "The same wall from the other end, showing another girl’s face, with the drawn silhouettes looking up from that side"
   - layout: pair
     text:
       - "Another wall gave the average homicide rate. From one side it read 1.6. From the other, 85.2."
