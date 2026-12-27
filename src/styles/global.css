@@ -136,6 +136,23 @@ figcaption {
 	word-spacing: 0.06em;
 }
 
+/* A headline and the line that goes with it read as one thought (his note, 2026-12-26): the line sits right under the
+   headline, on the same left edge, a size up from running text. Never across the page from it. */
+.pair-up {
+	display: grid;
+	gap: clamp(0.9rem, 1.5vw, 1.5rem);
+	justify-items: start;
+}
+
+.pair-up > :not(h2) {
+	max-width: 34em;
+	margin: 0;
+	font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+	line-height: 1.4;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
 /* Text pages: About, Speaking, Ad Legends */
 .page-head {
 	padding-block: clamp(1.75rem, 3.5vw, 3.25rem) clamp(2rem, 5vw, 3.5rem);

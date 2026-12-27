@@ -50,11 +50,11 @@ const more = await load(data.more as Shot[]);
 		<Flip />
 	</div>
 
-	<div class="intro wrap">
+	<div class="intro pair-up wrap">
 		<h2 class="display">Eleven years. Ten&nbsp;countries. One&nbsp;position.</h2>
 		<p>
-			Wherever I go, I find the spot and lie down. No client, no brief. I hold still and let the world do
-			the work.
+			Wherever I&nbsp;go, I&nbsp;find the&nbsp;spot and lie down. No&nbsp;client, no&nbsp;brief. I&nbsp;hold still and let the&nbsp;world do
+			the&nbsp;work.
 		</p>
 	</div>
 
@@ -159,23 +159,12 @@ const more = await load(data.more as Shot[]);
 		padding-top: clamp(1.25rem, 2vw, 1.75rem);
 	}
 
-	/* Twelve columns: the line starts on the first, the words on the ninth, sharing a last baseline. */
 	.intro {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: clamp(1rem, 2vw, 1.75rem);
-		align-items: last baseline;
 		padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4.5rem);
 	}
 
 	.intro h2 {
-		grid-column: 1 / 8;
 		font-size: clamp(2.2rem, 5.2vw, 4.9rem);
-	}
-
-	.intro p {
-		grid-column: 9 / -1;
-		margin: 0;
 	}
 
 	/* Edge to edge, every picture whole at 4:3. The big and tall ones are in the data; the count fills six
@@ -338,17 +327,6 @@ const more = await load(data.more as Shot[]);
 
 		.door div {
 			grid-column: 8 / -1;
-		}
-	}
-
-	@media (max-width: 47.99rem) {
-		.intro h2,
-		.intro p {
-			grid-column: 1 / -1;
-		}
-
-		.intro p {
-			margin-top: 1.25rem;
 		}
 	}
 </style>

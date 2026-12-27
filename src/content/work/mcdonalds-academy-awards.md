@@ -50,7 +50,7 @@ story:
     title: "It made some fans."
     short: "The fans"
     shout: "\"McDonald’s is back!\""
-    after: "Tweets came pouring in as it aired, and one summed it up. Then it won a Grand Prix for film with a type-only execution, to cheers and gasps alike."
+    after: "Tweets came pouring in as it aired, and one\u00a0summed it up. Then it won a Grand Prix for film with a type-only execution, to cheers and gasps alike."
 ---
 
 The story above is the case. The original text, from the old site, for reference:

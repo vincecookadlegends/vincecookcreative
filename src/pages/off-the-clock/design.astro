@@ -151,7 +151,7 @@ const drawn: { id: string; title: string; words: string; pair: Shot[] }[] = [
 	{
 		id: 'wall',
 		title: '“Drywall, paneling or\u00a0tile?”',
-		words: 'I asked the page. Paneling\u00a0won.',
+		words: 'I\u00a0asked the\u00a0page. Paneling\u00a0won.',
 		pair: [
 			{ src: shelvesSketch, alt: 'A pen sketch of a tall fridge, two shelves and a sink under a sloping beam, with the note “Drywall, paneling or tile?”' },
 			{ src: shelves, alt: 'The finished kitchen: a black fridge, wooden shelves of glasses on white paneling, and a sink under the sloping beam' },
@@ -169,7 +169,7 @@ const built: {
 	{
 		id: 'stone',
 		title: 'Stone by\u00a0stone.',
-		words: 'This wall had a sofa and no fireplace. So I drew one: a timber mantel, shelves on both sides and, yes, every\u00a0rock.',
+		words: 'This wall had a\u00a0sofa and no fireplace. So I\u00a0drew one: a\u00a0timber mantel, shelves on both sides and, yes, every\u00a0rock.',
 		shape: [4, 5],
 		sketch: {
 			before: hearthSketch,
@@ -182,7 +182,7 @@ const built: {
 	{
 		id: 'herringbone',
 		title: 'Herringbone and\u00a0all.',
-		words: 'The timber vanity and the herringbone shower were on the page before they were in the\u00a0room.',
+		words: 'The\u00a0timber vanity and the\u00a0herringbone shower were on the\u00a0page before they were in the\u00a0room.',
 		shape: [1, 1],
 		sketch: {
 			before: cabinBathDrawn,
@@ -227,7 +227,7 @@ const draft = import.meta.env.DEV;
 			<span class="no display">01</span>
 			<h2 class="display" id="forest">Forest Avenue</h2>
 			<div>
-				<p>I took an old house down to the studs and designed it back up, from the siding to the drawer&nbsp;pulls.</p>
+				<p>I&nbsp;took an&nbsp;old house down to the&nbsp;studs and designed it back up, from the&nbsp;siding to the&nbsp;drawer&nbsp;pulls.</p>
 				<p class="credit">
 					Design: Vince Cook<br />
 					Architect: Drew Nelson, WDN&nbsp;Architecture
@@ -237,9 +237,9 @@ const draft = import.meta.env.DEV;
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="pen">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="pen">First, the&nbsp;pen.</h2>
-			<p>The drawings are the architect’s. The ink is mine. The nail gun kept the page from blowing&nbsp;away.</p>
+			<p>The&nbsp;drawings are the&nbsp;architect’s. The&nbsp;ink is mine. The&nbsp;nail gun kept the&nbsp;page from blowing&nbsp;away.</p>
 		</div>
 		<Image
 			src={nailer}
@@ -256,9 +256,9 @@ const draft = import.meta.env.DEV;
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="studs">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="studs">Down to the&nbsp;studs.</h2>
-			<p>This is how it started: red trim, blue shutters and a porch full of plywood. The inside came out, then the roof came&nbsp;off.</p>
+			<p>This is how it started: red trim, blue shutters and a&nbsp;porch full of&nbsp;plywood. The&nbsp;inside came out, then the&nbsp;roof came&nbsp;off.</p>
 		</div>
 		<div class="row">
 			<div style={`--grow:${4 / 3}`}>
@@ -281,9 +281,9 @@ const draft = import.meta.env.DEV;
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="back">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="back">Out back, it&nbsp;grew.</h2>
-			<p>A screened porch, a deck, and one more deck up on the&nbsp;roof.</p>
+			<p>A&nbsp;screened porch, a&nbsp;deck, and one more deck up on the&nbsp;roof.</p>
 		</div>
 		<div class="row">
 			{share([
@@ -302,9 +302,9 @@ const draft = import.meta.env.DEV;
 
 	<section class="chapter" aria-labelledby="rooms">
 		<div class="wrap">
-			<div class="head">
+			<div class="head pair-up">
 				<h2 class="display" id="rooms">Then, the&nbsp;rooms.</h2>
-				<p>Coffered ceilings, a copper hood, light from the roof, and tile that isn’t&nbsp;shy.</p>
+				<p>Coffered ceilings, a&nbsp;copper hood, light from the&nbsp;roof, and tile that isn’t&nbsp;shy.</p>
 			</div>
 			<Image src={kitchen} alt="The kitchen, with a long white island, black tile, a copper hood and lamps on black iron" widths={[640, 1080, 1600, 1920]} sizes="(min-width: 100rem) 93rem, 92vw" quality={84} />
 			<div class="row">
@@ -323,9 +323,9 @@ const draft = import.meta.env.DEV;
 
 	<section class="chapter" aria-labelledby="inch">
 		<div class="wrap">
-			<div class="head">
+			<div class="head pair-up">
 				<h2 class="display" id="inch">Every last&nbsp;inch.</h2>
-				<p>The tile, the brass, the copper, the trim. I&nbsp;shot all of these in one&nbsp;day.</p>
+				<p>The&nbsp;tile, the&nbsp;brass, the&nbsp;copper, the&nbsp;trim. I&nbsp;shot all of&nbsp;these in one&nbsp;day.</p>
 			</div>
 		</div>
 		<Mosaic of="design" dir="forest/details" pictures={details} numbers={draft} />
@@ -347,7 +347,7 @@ const draft = import.meta.env.DEV;
 			<span class="no display">02</span>
 			<h2 class="display" id="black">Church Road</h2>
 			<div>
-				<p>A historic home, built over 150&nbsp;years of&nbsp;additions. All it needed was one idea to&nbsp;tie it&nbsp;together. Every home is a&nbsp;canvas. I&nbsp;just reveal what’s&nbsp;underneath.</p>
+				<p>A&nbsp;historic home, built over 150&nbsp;years of&nbsp;additions. All it needed was one idea to&nbsp;tie it&nbsp;together. Every home is a&nbsp;canvas. I&nbsp;just reveal what’s&nbsp;underneath.</p>
 				<p class="credit">Design: Vince&nbsp;Cook</p>
 			</div>
 		</div>
@@ -358,16 +358,16 @@ const draft = import.meta.env.DEV;
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="how-black">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="how-black">How about&nbsp;black?</h2>
-			<p>Black walls, white trim and a front door to&nbsp;match.</p>
+			<p>Black walls, white trim and a&nbsp;front door to&nbsp;match.</p>
 		</div>
 		<Image src={eveningFront} alt="The black house at dusk from the front path, its white trim, balcony and pergola lit gold and the glazed black door glowing" widths={[640, 1080, 1600, 2000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
 	</section>
 
 	<section class="chapter" aria-labelledby="real">
 		<div class="wrap">
-			<div class="head">
+			<div class="head pair-up">
 				<h2 class="display" id="real">Blue to&nbsp;black.</h2>
 				<p>Same spot, May 2021 and a&nbsp;summer evening&nbsp;since.</p>
 			</div>
@@ -386,9 +386,9 @@ const draft = import.meta.env.DEV;
 
 	<section class="chapter" aria-labelledby="inside">
 		<div class="wrap">
-			<div class="head">
-				<h2 class="display" id="inside">Then I went&nbsp;inside.</h2>
-				<p>Out went the cherry cabinets and the green&nbsp;walls.</p>
+			<div class="head pair-up">
+				<h2 class="display" id="inside">Then I&nbsp;went&nbsp;inside.</h2>
+				<p>Out went the&nbsp;cherry cabinets and the&nbsp;green&nbsp;walls.</p>
 			</div>
 		</div>
 		<Compare
@@ -406,9 +406,9 @@ const draft = import.meta.env.DEV;
 	<!-- The before carries its photographer's mark: the whole shape on a wide screen, trimmed from the right on a phone, so the mark stays. -->
 	<section class="chapter" aria-labelledby="wall-out">
 		<div class="wrap">
-			<div class="head">
+			<div class="head pair-up">
 				<h2 class="display" id="wall-out">One wall didn’t make&nbsp;it.</h2>
-				<p>Behind the sofa there’s a&nbsp;dining table now, and a&nbsp;fireplace under the&nbsp;TV.</p>
+				<p>Behind the&nbsp;sofa there’s a&nbsp;dining table now, and a&nbsp;fireplace under the&nbsp;TV.</p>
 			</div>
 		</div>
 		<Compare
@@ -425,9 +425,9 @@ const draft = import.meta.env.DEV;
 
 	<section class="chapter" aria-labelledby="bed">
 		<div class="wrap">
-			<div class="head">
-				<h2 class="display" id="bed">Beige had a good&nbsp;run.</h2>
-				<p>So did the carpet. The windows got to&nbsp;stay.</p>
+			<div class="head pair-up">
+				<h2 class="display" id="bed">Beige had a&nbsp;good&nbsp;run.</h2>
+				<p>So did the&nbsp;carpet. The&nbsp;windows got to&nbsp;stay.</p>
 			</div>
 		</div>
 		<Compare
@@ -444,9 +444,9 @@ const draft = import.meta.env.DEV;
 
 	<section class="chapter" aria-labelledby="tub">
 		<div class="wrap">
-			<div class="head">
+			<div class="head pair-up">
 				<h2 class="display" id="tub">Gray went&nbsp;black.</h2>
-				<p>Black walls, brass taps, stone in the shower and shelves for the&nbsp;coral.</p>
+				<p>Black walls, brass taps, stone in the&nbsp;shower and shelves for the&nbsp;coral.</p>
 			</div>
 		</div>
 		<Compare
@@ -462,9 +462,9 @@ const draft = import.meta.env.DEV;
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="same">
-		<div class="head">
-			<h2 class="display" id="same">Yes, the same&nbsp;room.</h2>
-			<p>The living room. The fireplace stayed, and the books moved in around&nbsp;it.</p>
+		<div class="head pair-up">
+			<h2 class="display" id="same">Yes, the&nbsp;same&nbsp;room.</h2>
+			<p>The&nbsp;living room. The&nbsp;fireplace stayed, and the&nbsp;books moved in around&nbsp;it.</p>
 		</div>
 		{pairs.map((row) => (
 			<div class="row">
@@ -479,9 +479,9 @@ const draft = import.meta.env.DEV;
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="hall">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="hall">Come on&nbsp;in.</h2>
-			<p>A wall stood between the front door and the stairs. Now it’s one room, with old boards overhead and herringbone&nbsp;underfoot.</p>
+			<p>A&nbsp;wall stood between the&nbsp;front door and the&nbsp;stairs. Now it’s one&nbsp;room, with old boards overhead and herringbone&nbsp;underfoot.</p>
 		</div>
 		<div class="row">
 			{share(hall).map((s) => (
@@ -498,9 +498,9 @@ const draft = import.meta.env.DEV;
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="night">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="night">Then it&nbsp;snowed.</h2>
-			<p>Black house, white night. I left the lights&nbsp;on.</p>
+			<p>Black house, white night. I&nbsp;left the&nbsp;lights&nbsp;on.</p>
 		</div>
 		<Image src={snowNight} alt="The black house at night in deep snow, its white trim, balcony and pergola lit gold" widths={[640, 1080, 1600, 2000]} sizes="(min-width: 100rem) 93rem, 92vw" quality={86} />
 	</section>
@@ -509,9 +509,9 @@ const draft = import.meta.env.DEV;
 		<div class="wrap">
 			<div class="project">
 				<span class="no display">03</span>
-				<h2 class="display" id="cabins">The cabins</h2>
+				<h2 class="display" id="cabins">The&nbsp;cabins</h2>
 				<div>
-					<p>Two old cabins on a lake in Michigan. The A-frame was brown. You can guess what happened&nbsp;next.</p>
+					<p>Two old cabins on a&nbsp;lake in Michigan. The&nbsp;A-frame was brown. You can guess what happened&nbsp;next.</p>
 					<p class="credit"><a href={link('/off-the-clock/lake-huyck/')}>The story of Lake Huyck&nbsp;Resort</a></p>
 				</div>
 			</div>
@@ -528,9 +528,9 @@ const draft = import.meta.env.DEV;
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="skylight">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="skylight">Let there be&nbsp;skylight.</h2>
-			<p>Someone had covered it up. Now it’s sky, antlers and a black&nbsp;kitchen.</p>
+			<p>Someone had covered it up. Now it’s sky, antlers and a&nbsp;black&nbsp;kitchen.</p>
 		</div>
 		{cabinRooms.map((row) => (
 			<div class="row">
@@ -644,8 +644,8 @@ const draft = import.meta.env.DEV;
 		<div class="wrap">
 			<div class="project">
 				<span class="no display">04</span>
-				<h2 class="display" id="sketchbook">The sketchbook</h2>
-				<p>I draw the room before I build it. Slide from the ink to the real&nbsp;thing.</p>
+				<h2 class="display" id="sketchbook">The&nbsp;sketchbook</h2>
+				<p>I&nbsp;draw the&nbsp;room before I&nbsp;build it. Slide from the&nbsp;ink to the&nbsp;real&nbsp;thing.</p>
 			</div>
 		</div>
 		<Compare
@@ -660,9 +660,9 @@ const draft = import.meta.env.DEV;
 
 	<section class="chapter" aria-labelledby="blue">
 		<div class="wrap">
-			<div class="head">
+			<div class="head pair-up">
 				<h2 class="display" id="blue">Drawn in blue, built in&nbsp;black.</h2>
-				<p>The tub under the arch, the tall tap, the shelves down the wall. It’s all&nbsp;there.</p>
+				<p>The&nbsp;tub under the&nbsp;arch, the&nbsp;tall tap, the&nbsp;shelves down the&nbsp;wall. It’s all&nbsp;there.</p>
 			</div>
 		</div>
 		<Compare
@@ -678,9 +678,9 @@ const draft = import.meta.env.DEV;
 
 	<section class="chapter" aria-labelledby="lamp">
 		<div class="wrap">
-			<div class="head">
+			<div class="head pair-up">
 				<h2 class="display" id="lamp">Lamp for&nbsp;lamp.</h2>
-				<p>Two lamps over the window, shelves on both sides, a tall fridge at the&nbsp;end.</p>
+				<p>Two lamps over the&nbsp;window, shelves on both sides, a&nbsp;tall fridge at the&nbsp;end.</p>
 			</div>
 		</div>
 		<Compare
@@ -696,7 +696,7 @@ const draft = import.meta.env.DEV;
 
 	{drawn.map((d) => (
 		<section class="chapter wrap" aria-labelledby={d.id}>
-			<div class="head">
+			<div class="head pair-up">
 				<h2 class="display" id={d.id}>{d.title}</h2>
 				<p>{d.words}</p>
 			</div>
@@ -711,7 +711,7 @@ const draft = import.meta.env.DEV;
 	{built.map((r) => (
 		<section class="chapter" aria-labelledby={r.id}>
 			<div class="wrap">
-				<div class="head">
+				<div class="head pair-up">
 					<h2 class="display" id={r.id}>{r.title}</h2>
 					<p>{r.words}</p>
 				</div>
@@ -755,13 +755,6 @@ const draft = import.meta.env.DEV;
 		text-decoration: underline;
 	}
 
-	/* Twelve columns: headlines start on the first, words on the ninth, sharing a last baseline. */
-	.intro,
-	.head {
-		display: grid;
-		gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
-	}
-
 	/* A project: its number, its name on a line of its own, a rule heavier than the rooms get. */
 	.project {
 		display: grid;
@@ -796,10 +789,12 @@ const draft = import.meta.env.DEV;
 		font-weight: 800;
 	}
 
-	.project p,
-	.intro p,
-	.head p {
+	.project p {
 		margin: 0;
+		font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
 	}
 
 	.project .credit {
@@ -887,22 +882,6 @@ const draft = import.meta.env.DEV;
 		.project > :last-child {
 			grid-column: 3 / 9;
 			margin-top: 1rem;
-		}
-
-		.intro,
-		.head {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			align-items: last baseline;
-		}
-
-		.intro h2,
-		.head h2 {
-			grid-column: 1 / 9;
-		}
-
-		.intro > :last-child,
-		.head p {
-			grid-column: 9 / -1;
 		}
 
 		/* One height, whatever the shapes. */

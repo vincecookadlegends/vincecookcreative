@@ -74,7 +74,7 @@ const chapters: Chapter[] = [
 	{
 		id: 'dock',
 		title: 'Take a short walk on a long\u00a0dock.',
-		words: 'July 2022: gray, splintered and bare. A\u00a0summer later it had fresh stain, kayaks and\u00a0paddleboards.',
+		words: 'July 2022: gray, splintered and bare. A\u00a0summer\u00a0later it had fresh stain, kayaks and\u00a0paddleboards.',
 		slider: {
 			before: dockBefore,
 			after: dockAfter,
@@ -89,7 +89,7 @@ const chapters: Chapter[] = [
 	{
 		id: 'sand',
 		title: 'Just add\u00a0sand.',
-		words: 'It was a strip of dirt with four plastic chairs. By the next summer it was a\u00a0beach.',
+		words: 'It was a\u00a0strip of\u00a0dirt with four plastic chairs. By the\u00a0next summer it was a\u00a0beach.',
 		slider: {
 			before: beachBefore,
 			after: beachAfter,
@@ -104,7 +104,7 @@ const chapters: Chapter[] = [
 	{
 		id: 'deck',
 		title: 'Save me a\u00a0seat.',
-		words: 'September 2022: half stained, the paint tray still out. Now it’s where everybody goes when the sky turns\u00a0pink.',
+		words: 'September 2022: half stained, the\u00a0paint tray still out. Now it’s where everybody goes when the\u00a0sky turns\u00a0pink.',
 		slider: {
 			before: deckBefore,
 			after: deckAfter,
@@ -179,20 +179,18 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		<Mosaic of="huyck" dir="mosaic" pictures={best} wide={wide} narrow={narrow} eager />
 	</div>
 
-	<div class="intro wrap">
-		<h2 class="display">Once an Eagle Scout, always an Eagle&nbsp;Scout.</h2>
-		<div>
-			<p>
-				I grew up on campfires, merit badges and trips to the national parks. I&nbsp;wanted families to have that
-				too. In the summer of 2022 I&nbsp;found two cabins on a private glacial lake in Michigan, in pretty rough&nbsp;shape.
-			</p>
-		</div>
+	<div class="intro pair-up wrap">
+		<h2 class="display">Once an&nbsp;Eagle Scout, always an&nbsp;Eagle&nbsp;Scout.</h2>
+		<p>
+			I&nbsp;grew up on campfires, merit badges and trips to the&nbsp;national parks. I&nbsp;wanted families to have that
+			too. In the&nbsp;summer of&nbsp;2022 I&nbsp;found two cabins on a&nbsp;private glacial lake in Michigan, in pretty rough&nbsp;shape.
+		</p>
 	</div>
 
 	{chapters.map((c) => (
 		<section class="chapter" aria-labelledby={c.id}>
 			<div class="wrap">
-				<div class="head">
+				<div class="head pair-up">
 					<h2 class="display" id={c.id}>{c.title}</h2>
 					<p>{c.words}</p>
 				</div>
@@ -207,17 +205,17 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	))}
 
 	<section class="chapter wrap" aria-labelledby="rooms">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="rooms">Then I&nbsp;went&nbsp;inside.</h2>
-			<p>Skylights, herringbone, a wall that had to go. <a href={link('/off-the-clock/design/#cabins')}>See the rooms, before and&nbsp;after</a>.</p>
+			<p>Skylights, herringbone, a&nbsp;wall that had&nbsp;to&nbsp;go. <a href={link('/off-the-clock/design/#cabins')}>See the&nbsp;rooms, before and&nbsp;after</a>.</p>
 		</div>
 		<Image src={inside} alt="The log cabin’s living room under a wood-paneled ceiling, with open skylights, an antler chandelier, leather sofas and a fire in the stove" widths={widths(inside)} sizes="92vw" quality={84} />
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="camp">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="camp">Camp is in&nbsp;session.</h2>
-			<p>“Play hard, eat lots of s’mores, see more stars, get deep sleep and have big dreams.” That’s from the welcome letter in the&nbsp;cabins.</p>
+			<p>“Play hard, eat lots of&nbsp;s’mores, see more stars, get deep sleep and&nbsp;have big dreams.” That’s from the&nbsp;welcome letter in the&nbsp;cabins.</p>
 		</div>
 		<div class="row">
 			{share(camp).map((s) => (
@@ -230,9 +228,9 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="ad">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="ad">Built it. Then shot&nbsp;it.</h2>
-			<p>Old habits. The photographs are mine, here and in the ad. One morning in a kayak, the dog got the&nbsp;cover.</p>
+			<p>Old habits. The&nbsp;photographs are mine, here and in the&nbsp;ad. One morning in a&nbsp;kayak, the&nbsp;dog got the&nbsp;cover.</p>
 		</div>
 		<div class="row">
 			{share([
@@ -248,9 +246,9 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="badges">
-		<div class="head">
+		<div class="head pair-up">
 			<h2 class="display" id="badges">Every camp needs&nbsp;badges.</h2>
-			<p>So I designed a dozen logos instead of one. Six of them went on mugs, and every guest takes one&nbsp;home.</p>
+			<p>So I&nbsp;designed a&nbsp;dozen logos instead of&nbsp;one. Six&nbsp;of&nbsp;them went on mugs, and every guest takes one&nbsp;home.</p>
 		</div>
 		<ul class="grid six" role="list">
 			{badges.map((s) => <li><Image src={s.src} alt={s.alt} widths={[240, 400, 700]} sizes="(min-width: 48rem) 15vw, 30vw" quality={86} /></li>)}
@@ -261,9 +259,9 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="woodcuts">
-		<div class="head">
-			<h2 class="display" id="woodcuts">Cut from the same&nbsp;wood.</h2>
-			<p>Then a woodcut for everything there is to do at the lake. Even the wifi&nbsp;got&nbsp;one.</p>
+		<div class="head pair-up">
+			<h2 class="display" id="woodcuts">Cut from the&nbsp;same&nbsp;wood.</h2>
+			<p>Then a&nbsp;woodcut for everything there is to do at the&nbsp;lake. Even the&nbsp;wifi&nbsp;got&nbsp;one.</p>
 		</div>
 		<ul class="grid four" role="list">
 			{woodcuts.map((s) => <li><Image src={s.src} alt={s.alt} widths={[400, 800, 1200]} sizes="(min-width: 48rem) 23vw, 46vw" quality={86} /></li>)}
@@ -271,8 +269,8 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	</section>
 
 	<section class="chapter wrap last" aria-labelledby="lantern">
-		<div class="head">
-			<h2 class="display" id="lantern">I’ll leave the lantern&nbsp;on.</h2>
+		<div class="head pair-up">
+			<h2 class="display" id="lantern">I’ll leave the&nbsp;lantern&nbsp;on.</h2>
 			<p><a href="https://lakehuyckresort.com">Stay at Lake Huyck&nbsp;Resort</a></p>
 		</div>
 	</section>
@@ -298,13 +296,6 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		text-decoration: underline;
 	}
 
-	/* Twelve columns: headlines start on the first, words on the ninth, sharing a last baseline. */
-	.intro,
-	.head {
-		display: grid;
-		gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
-	}
-
 	.intro {
 		padding-block: clamp(3.5rem, 8vw, 7rem);
 	}
@@ -318,11 +309,6 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	.intro h2,
 	.head h2 {
 		font-size: clamp(2.2rem, 5.2vw, 4.9rem);
-	}
-
-	.intro p,
-	.head p {
-		margin: 0;
 	}
 
 	.chapter {
@@ -388,22 +374,6 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	}
 
 	@media (min-width: 48rem) {
-		.intro,
-		.head {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			align-items: last baseline;
-		}
-
-		.intro h2,
-		.head h2 {
-			grid-column: 1 / 9;
-		}
-
-		.intro > :last-child,
-		.head p {
-			grid-column: 9 / -1;
-		}
-
 		.six {
 			grid-template-columns: repeat(6, minmax(0, 1fr));
 		}

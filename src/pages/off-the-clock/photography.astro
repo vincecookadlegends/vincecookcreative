@@ -347,25 +347,23 @@ const draft = import.meta.env.DEV;
 		margin-top: clamp(5rem, 11vw, 10rem);
 	}
 
-	/* A bold rule opens each chapter; its name and the small type share a last baseline. */
+	/* A bold rule opens each chapter; the date follows its name, on the same baseline. */
 	.head {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: clamp(1rem, 2vw, 1.75rem);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem clamp(0.9rem, 1.6vw, 1.6rem);
 		align-items: last baseline;
 		padding-block: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
 		border-top: 5px solid var(--ink);
 	}
 
 	.head h2 {
-		grid-column: 1 / 9;
 		font-size: clamp(2.6rem, 7vw, 6.5rem);
 	}
 
 	.head p {
-		grid-column: 9 / -1;
 		margin: 0;
-		text-wrap: balance;
+		font-size: clamp(1.1rem, 1.6vw, 1.6rem);
 	}
 
 	/* The story starts on column 3. */
@@ -451,8 +449,6 @@ const draft = import.meta.env.DEV;
 	}
 
 	@media (max-width: 47.99rem) {
-		.head h2,
-		.head p,
 		.story p,
 		.story p + p + p,
 		.story .lead,
@@ -461,10 +457,6 @@ const draft = import.meta.env.DEV;
 		.diary img,
 		.diary div {
 			grid-column: 1 / -1;
-		}
-
-		.head p {
-			margin-top: 0.8rem;
 		}
 
 		.row {

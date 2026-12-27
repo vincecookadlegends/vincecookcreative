@@ -259,7 +259,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 								) : (
 									<p class:list={["display slam", { said: said(b.shout) }]} style={shoutSize(b.shout ?? '')}>{headline(b.shout ?? '')}</p>
 								)}
-								{b.after && <p class="after rise">{headline(b.after)}</p>}
+								{b.after && <p class="after rise">{headline(b.after, 20)}</p>}
 							</div>
 						</section>
 					);
@@ -834,8 +834,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	}
 
 	/* The page's grid: twelve columns, 2vw apart. Story text starts on column 3. Anything set beside
-	   something big (the opener's photo, the results, a shout's side note) starts on
-	   column 9, and small type beside big type shares its last baseline. */
+	   something big (the opener's photo, the results) starts on column 9. The line that finishes a shout sits
+	   right under it. */
 
 	/* A chapter that opens on white, straight after white, gets a bold rule over it and room on both sides.
 	   Anywhere else the edge of a color band already marks the break. */
@@ -1098,6 +1098,11 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		text-wrap: balance;
 	}
 
+	/* Room for the tail of a "y" or a "g" over the line that follows. */
+	.shout-row .display:has(+ .after) {
+		padding-bottom: 0.12em;
+	}
+
 	.said {
 		padding-left: 0.5em;
 		text-indent: -0.5em;
@@ -1192,8 +1197,9 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 	}
 
+	/* Right under the line it finishes, on the same left edge. */
 	.after {
-		grid-column: 9 / -1;
+		grid-column: 1 / 9;
 		margin: 0;
 		font-size: clamp(1.2rem, 1.8vw, 1.9rem);
 		font-weight: 700;
