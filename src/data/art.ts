@@ -40,13 +40,37 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 		],
 	},
 	{
+		row: [
+			{ name: 'arch', alt: 'A cracked orange stucco arch framing a white mission tower, a long wall and a deep blue shadow', when: '1986' },
+			{ name: 'garden', alt: 'A formal Italian garden: a path between clipped hedges leads to a statue and a villa behind cypress trees' },
+			{ name: 'tower', alt: 'A tall brick bell tower and palace against a blue sky, seen through a black archway', when: '2002' },
+		],
+	},
+	{
 		bleed: true,
 		row: [{ name: 'mesa', alt: 'A long view of a canyon, a flat-topped mesa in the middle, the paint fading into bare paper at both ends' }],
 	},
 	{
 		row: [
 			{ name: 'lavender', alt: 'Rows of lavender running up to a stone chapel among cypress trees' },
-			{ name: 'steps', alt: 'Stone steps climbing between thickly painted walls to a red doorway and a door with a cross' },
+			{ name: 'steps', alt: 'Stone steps climbing between thickly painted green, blue and white walls to a red doorway and a door with a cross' },
+		],
+	},
+	{
+		row: [
+			{ name: 'hat', alt: 'A pencil drawing of a woman in a brimmed hat, scarf and heavy glove, looking straight out', when: '1984' },
+			{
+				name: 'brushing',
+				alt: 'A young man in a plaid shirt with a toothbrush in his mouth, his skin in red chalk and the rest in black and white',
+				when: '1986',
+			},
+			{ name: 'chair', alt: 'A watercolor of a figure seen from behind, seated beyond a blue spindle-back chair', when: '1987', made: '45 minutes' },
+		],
+	},
+	{
+		row: [
+			{ name: 'marsh', alt: 'A yellow bush at the edge of a marsh, with blue hills and a pale sun low in the sky' },
+			{ name: 'sunflower', alt: 'A sunflower with its petals blown sideways like hair in the wind' },
 		],
 	},
 	{
@@ -59,14 +83,39 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 	},
 	{
 		row: [
+			{ name: 'boston-terrier', alt: 'A charcoal drawing of a Boston terrier looking straight up at you' },
+			{ name: 'bulldog', alt: 'A charcoal drawing of a bulldog grinning up at you, one paw forward' },
+			{ name: 'hound', alt: 'A charcoal drawing of a hound, nose first, with a handwritten dedication' },
+			{ name: 'shepherd', alt: 'A charcoal drawing of a German shepherd in profile, one ear flopped over, the pencil still on the page' },
+		],
+	},
+	{
+		row: [
+			{ name: 'on-black', alt: 'A seated figure drawn in white on black paper, only the lit side of the body showing' },
+			{ name: 'seated', alt: 'A charcoal life drawing of a seated woman from the side, leaning on her knee, with quick sketches behind her' },
+			{ name: 'torso', alt: 'A life drawing of a man’s chest and arm in charcoal and white chalk on brown paper', when: '1996' },
+		],
+	},
+	{
+		row: [
 			{
 				name: 'venetian-study',
 				alt: 'A quick sketch of a Venice canal, two gondolas and tall houses, in black, white, orange and blue',
 				title: 'Venetian Study',
 				when: '2002',
 			},
+			{ name: 'folly', alt: 'A watercolor of a domed garden arch on two columns beside a tall pine, with yellow fields behind' },
 			{ name: 'profile', alt: 'A pencil drawing of a woman in profile, eyes lowered, with short curly hair and a bare shoulder' },
-			{ name: 'boston-terrier', alt: 'A charcoal drawing of a Boston terrier looking straight up at you' },
 		],
+	},
+	{
+		row: [
+			{ name: 'arm', alt: 'A forearm and hand covered to the fingertips in patterns drawn in ink' },
+			{ name: 'pillow', alt: 'A white pillow printed with a pattern of half circles, triangles and small marks' },
+		],
+	},
+	{
+		bleed: true,
+		row: [{ name: 'wall', alt: 'A dark blue dining room wall hung to the ceiling with his framed paintings and figure drawings, more leaning below' }],
 	},
 ];

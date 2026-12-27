@@ -44,7 +44,7 @@ const draft = import.meta.env.DEV;
 		{
 			rows.map(({ kind, pieces }) =>
 				pieces.map((p) => (
-					<li class={kind} style={`--share:${p.share.toFixed(4)};--of:${pieces.reduce((s, q) => s + q.share, 0).toFixed(4)};--gaps:${pieces.length - 1}`}>
+					<li class={kind} style={`--share:${p.share.toFixed(6)};--of:${pieces.reduce((s, q) => s + q.share, 0).toFixed(6)};--gaps:${pieces.length - 1}`}>
 						<a
 							href={p.full.src}
 							data-view={[p.title, p.when].filter(Boolean).join(', ')}
