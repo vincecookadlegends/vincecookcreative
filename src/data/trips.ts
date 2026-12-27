@@ -88,12 +88,12 @@ export const trips: Trip[] = [
 		when: '2005',
 		story: [],
 		pictures: [
-			{ name: 'wide-awake', alt: 'A newborn wrapped in a towel, looking up', big: true },
+			{ name: 'asleep', alt: 'A newborn’s sleeping face, close up', big: true },
 			{ name: 'together', alt: 'A sepia portrait of a mother with her eyes closed, cheek to cheek with her sleeping newborn' },
-			{ name: 'asleep', alt: 'A newborn’s sleeping face, close up' },
 			{ name: 'feet', alt: 'A newborn’s feet in a grown-up’s hands' },
+			{ name: 'wide-awake', alt: 'A newborn wrapped in a towel, looking up' },
 		],
-		wide: { row: ['wide-awake', { col: ['together', 'asleep', 'feet'] }] },
+		wide: { row: ['asleep', { col: [{ row: ['together', 'feet'] }, 'wide-awake'] }] },
 	},
 	{
 		id: 'provence',
