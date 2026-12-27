@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import glass from '../../assets/photography/glass.png';
 import Base from '../../layouts/Base.astro';
 import Album from '../../components/Album.astro';
@@ -11,9 +10,6 @@ import Viewer from '../../components/Viewer.astro';
 import { trips } from '../../data/trips';
 import { link } from '../../lib/link';
 import type { Node, Picture } from '../../lib/mosaic';
-
-const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/photography/**/*.jpg', { eager: true });
-const at = (path: string) => files[`../../assets/photography/${path}.jpg`].default;
 
 // Namibia keeps a layout set by hand; how one works is in src/lib/mosaic.ts. The trips, in src/data/trips.ts, lay
 // themselves out.
@@ -262,18 +258,6 @@ const draft = import.meta.env.DEV;
 			</div>
 		</div>
 		<Album />
-		<div class="wrap">
-			<!-- The one picture of the three here before that isn't in the album. -->
-			<Image
-				class="tank"
-				src={at('army/tank')}
-				alt="A tank barrel stenciled Crazyhorse, another tank raising dust in the sun behind it"
-				widths={[640, 1080, 1600, 2400]}
-				sizes="95vw"
-				quality={82}
-				loading="lazy"
-			/>
-		</div>
 	</section>
 
 	<Viewer />
@@ -418,10 +402,6 @@ const draft = import.meta.env.DEV;
 
 	.two + .lead {
 		margin-top: clamp(0.75rem, 1.5vw, 1.5rem);
-	}
-
-	.tank {
-		width: 100%;
 	}
 
 	/* A book's name and the line under it. */

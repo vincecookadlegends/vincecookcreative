@@ -1,8 +1,9 @@
 ---
 // “Cut from the Same Cloth”, the album Vince made for the generals (2004), as a book (Book.astro): the canvas cover with
-// its brass screws, then thirteen spreads in the order of the real one. The pages are his iPhone photos of it
+// its brass screws, then fourteen spreads in the order of the real one. The pages are his iPhone photos of it
 // (2026-12-27), flattened, with the window's glare and his fingertips taken off; the cover's olive was evened out from
-// the part of it that had no glare. Many pictures cross the fold, so a phone shows both pages too.
+// the part of it that had no glare. The Crazyhorse spread is his original file, sharper than its page, with the fold set
+// between the two words. Many pictures cross the fold, so a phone shows both pages too.
 import type { ImageMetadata } from 'astro';
 import Book from './Book.astro';
 
@@ -25,6 +26,8 @@ const alts: [name: string, alt: string][] = [
 	['11', 'A soldier in goggles; below, one smoking under an open hatch while another looks on'],
 	['12', 'A Bradley coming through dust at sunset, the sun caught in a puddle'],
 	['13', 'A second Bradley leading it along the dirt road, black mud in front'],
+	['crazy', 'A tank barrel stenciled Crazyhorse, reaching across both pages'],
+	['horse', 'The end of the barrel, and another tank raising dust in the sun behind it'],
 	['14', 'Soldiers standing in a line on broken ground, rifles across their chests'],
 	['15', 'The rest of the line, out of focus under a gray sky'],
 	['16', 'A soldier reading a letter on a vehicle’s ramp, a helmet on a pack, and soldiers under a flag with the number 3'],
