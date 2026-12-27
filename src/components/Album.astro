@@ -1,0 +1,86 @@
+---
+// “Cut from the Same Cloth”, the album Vince made for the generals (2004), as a book (Book.astro): the canvas cover with
+// its brass screws, then thirteen spreads in the order of the real one. The pages are his iPhone photos of it
+// (2026-12-27), flattened, with the window's glare and his fingertips taken off; the cover's olive was evened out from
+// the part of it that had no glare. Many pictures cross the fold, so a phone shows both pages too.
+import type { ImageMetadata } from 'astro';
+import Book from './Book.astro';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photography/army/book/*.jpg', { eager: true });
+const src = (name: string) => files[`../assets/photography/army/book/${name}.jpg`].default;
+
+const alts: [name: string, alt: string][] = [
+	['cover', 'The album closed: olive canvas stenciled Cut From The Same Cloth, bound with three brass screws'],
+	['inside', ''],
+	['title', 'The title page: Cut From The Same Cloth in white over a rifle, a canteen and a desert camouflage helmet with the 3rd Infantry Division patch'],
+	['02', 'The dedication, typed on worn brown paper above the Garry Owen crest'],
+	['03', 'A young soldier grins at the camera, a cigarette in the corner of his mouth'],
+	['04', 'A Bradley on a stony rise, and the front of a Humvee'],
+	['05', 'The rest of the Humvee, 791 stenciled on its door'],
+	['06', 'Two soldiers on top of a vehicle, one giving a peace sign; below, soldiers walking in beside a Bradley'],
+	['07', 'A soldier sits inside a vehicle under the open hatch, looking off to one side'],
+	['08', 'Tanks raising dust in low sun; below, three pictures of soldiers in helmets'],
+	['09', 'A soldier in a helmet, seen in the side mirror of a truck'],
+	['10', 'Four pictures: a soldier crouching, a turret hung with packs, a pack on a Humvee, a young soldier in a helmet marked Simatos'],
+	['11', 'A soldier in goggles; below, one smoking under an open hatch while another looks on'],
+	['12', 'A Bradley coming through dust at sunset, the sun caught in a puddle'],
+	['13', 'A second Bradley leading it along the dirt road, black mud in front'],
+	['14', 'Soldiers standing in a line on broken ground, rifles across their chests'],
+	['15', 'The rest of the line, out of focus under a gray sky'],
+	['16', 'A soldier reading a letter on a vehicle’s ramp, a helmet on a pack, and soldiers under a flag with the number 3'],
+	['17', 'A soldier in profile with a cigarette, a gun barrel in line behind it'],
+	['18', 'Soldiers in Second World War uniform packed together in the rain; below, two more pictures of them'],
+	['19', 'A young man in Second World War uniform with a cigarette, a French village street behind him'],
+	['20', 'Four Second World War pictures: a soldier reading a letter, men behind a ridge, three with rifles, a medic'],
+	['21', 'A Sherman tank and a jeep in a village street, soldiers filing past the houses'],
+	['22', 'Four Vietnam War pictures of soldiers in the grass and by a river'],
+	['23', 'A soldier in Vietnam War uniform, a 1st Cavalry Division patch on his shoulder'],
+	['24', 'Soldiers in Vietnam War uniform standing in tall grass, arms on each other’s shoulders'],
+	['25', 'The rest of the group, one with his rifle across his shoulders'],
+];
+---
+
+<div class="wrap book-head">
+	<h3 class="display">Cut from the same&nbsp;cloth</h3>
+	<p>This is the album I&nbsp;made. It was a&nbsp;gift to the&nbsp;generals.</p>
+</div>
+<Book pages={alts.map(([name, alt]) => ({ src: src(name), alt }))} ratio={1480 / 2000} cover={1770 / 1480} paper="#d9cfb8" spreads />
+<!-- The dedication, from the first page. -->
+<div class="wrap">
+	<div class="dedication">
+		<p>
+			It’s never been about the hardships,<br />
+			the sleepless nights,<br />
+			how scared we were,<br />
+			how hot or cold it was<br />
+			or how much we missed&nbsp;home.<br />
+			It’s never been about the glory,<br />
+			the medals or even the parades.<br />
+			It’s never been about any of&nbsp;that.<br />
+			It’s only ever been about doing the right&nbsp;thing.<br />
+			And it still&nbsp;is.
+		</p>
+		<p>To the men of the 3-7&nbsp;Cav and all those who helped remake&nbsp;history. Garry&nbsp;Owen.</p>
+	</div>
+</div>
+
+<style>
+	.dedication {
+		display: grid;
+		gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
+		width: fit-content;
+		margin: clamp(1.75rem, 3vw, 2.75rem) auto clamp(2rem, 5vw, 4rem);
+	}
+
+	.dedication p {
+		max-width: 24em;
+		margin: 0;
+	}
+
+	@media (min-width: 48rem) {
+		.dedication {
+			grid-template-columns: auto auto;
+			align-items: last baseline;
+		}
+	}
+</style>

@@ -63,7 +63,10 @@ const blocks = story.map((b) => {
 const chapters = blocks.filter((b) => b.n);
 
 // Films a story doesn't play itself go in a band of their own.
-const played = new Set(story.filter((b) => b.layout === 'film').map((b) => b.vimeo ?? data.films[0]?.vimeo));
+const played = new Set([
+	...story.filter((b) => b.layout === 'film').map((b) => b.vimeo ?? data.films[0]?.vimeo),
+	...story.flatMap((b) => b.pictures.map((p) => p.vimeo)),
+]);
 const films = hasStory ? data.films.filter((f) => !played.has(f.vimeo)) : data.films;
 // Shouts and the turn are set as big as their column allows: a long word gets a smaller size, so it never overflows.
 // Something someone said keeps its quotation marks; the opening one hangs, so the lines still line up.
@@ -233,7 +236,13 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 					return (
 						<section class:list={['blk', 'flow', fit, { cont: !b.n }]} id={id} data-ch={ch}>
 							{head}
-							{pic(p1, `(min-width: 52rem) ${fit === 'half' ? '48vw' : '94vw'}, 100vw`, 'flow-pic reveal')}
+							{p1?.vimeo ? (
+								<div class="flow-pic reveal">
+									<Film vimeo={p1.vimeo} title={p1.alt} poster={p1.src} shape={`${p1.src.width} / ${p1.src.height}`} />
+								</div>
+							) : (
+								pic(p1, `(min-width: 52rem) ${fit === 'half' ? '48vw' : '94vw'}, 100vw`, 'flow-pic reveal')
+							)}
 							<div class:list={['flow-body', { bare: !p1, lines }]}>
 								{lines ? b.text.map((t) => <p class="rise" set:html={inline(t.replaceAll('+ ', '+\u00a0'))} />) : text}
 								{b.ask && <p class="ask rise">{headline(b.ask)}</p>}

@@ -17,7 +17,10 @@ export const trips: Trip[] = [
 		id: 'mexico',
 		name: 'Mexico',
 		when: '2008',
-		story: [],
+		story: [
+			'You can’t hear “Margaritaville” in a\u00a0photograph.',
+			'Give it a\u00a0minute. It’s in here somewhere, between the blender and the\u00a0beach.',
+		],
 		pictures: [
 			{ name: 'running', alt: 'A little girl running along the edge of a turquoise sea', big: true },
 			{ name: 'sunscreen', alt: 'A couple on the beach seen from behind, one putting sunscreen on the other' },
@@ -85,12 +88,12 @@ export const trips: Trip[] = [
 		when: '2005',
 		story: [],
 		pictures: [
+			{ name: 'wide-awake', alt: 'A newborn wrapped in a towel, looking up', big: true },
 			{ name: 'together', alt: 'A sepia portrait of a mother with her eyes closed, cheek to cheek with her sleeping newborn' },
-			{ name: 'wide-awake', alt: 'A newborn wrapped in a towel, looking up' },
 			{ name: 'asleep', alt: 'A newborn’s sleeping face, close up' },
 			{ name: 'feet', alt: 'A newborn’s feet in a grown-up’s hands' },
 		],
-		wide: { row: ['together', 'wide-awake', { col: ['asleep', 'feet'] }] },
+		wide: { row: ['wide-awake', { col: ['together', 'asleep', 'feet'] }] },
 	},
 	{
 		id: 'provence',

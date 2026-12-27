@@ -1,0 +1,432 @@
+---
+// A book whose pages turn: a cover, then pages, two at a time on a wide screen. On a phone one page at a time, or with
+// `spreads` still two, for a book whose pictures cross the fold. Used by the Namibia diary and the Army album.
+// Even places in `pages` are right-hand pages, odd ones left-hand pages; null is a blank inside cover.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+type Page = { src: ImageMetadata; alt: string; head?: string; text?: string[]; turned?: boolean } | null;
+interface Props {
+	pages: Page[];
+	/** Width over height of a page. */
+	ratio: number;
+	/** The cover's width in pages: more than 1 when a binding shows left of the hinge. */
+	cover?: number;
+	spreads?: boolean;
+	/** The color behind the pages. */
+	paper?: string;
+}
+const { pages, ratio, cover = 1, spreads = false, paper = '#eee2c8' } = Astro.props;
+const leaves = Array.from({ length: Math.ceil(pages.length / 2) }, (_, i) => [2 * i, 2 * i + 1]);
+---
+
+<div
+	class:list={['diary', { spreads }]}
+	data-pages={pages.length}
+	data-turned={pages.findIndex((p) => p?.turned)}
+	style={`--ratio: ${ratio}; --cover: ${cover}; --paper: ${paper}`}
+>
+	<div class="stage">
+		<div class="table">
+			<div class="book">
+				{
+					leaves.map((leaf) => (
+						<div class="leaf">
+							{leaf.map((n) => (
+								<div class:list={['face', n % 2 ? 'left' : 'right', { cover: n === 0, plain: !pages[n] }]} data-n={n}>
+									{pages[n] && (
+										<Image
+											src={pages[n]!.src}
+											alt={pages[n]!.alt}
+											widths={[420, 800, pages[n]!.src.width]}
+											sizes={`(min-width: 48rem) 40vw, ${spreads ? 50 : 92}vw`}
+											quality={80}
+										/>
+									)}
+								</div>
+							))}
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+	<div class="bar">
+		<button type="button" class="back" aria-label="Previous page">←</button>
+		<p class="count" aria-live="polite">Open it</p>
+		<button type="button" class="on" aria-label="Next page">→</button>
+		<button type="button" class="turn" hidden>Turn the book</button>
+	</div>
+	{
+		pages.some((p) => p?.text) && (
+			<div class="words">
+				{
+					pages.map((p, n) =>
+						p?.text ? (
+							<div class={n % 2 ? 'left' : 'right'} data-words={n}>
+								{p.head && <h4>{p.head}</h4>}
+								{p.text.map((t) => (
+									<p>{t}</p>
+								))}
+							</div>
+						) : null,
+					)
+				}
+			</div>
+		)
+	}
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.diary').forEach((diary) => {
+	const get = <T extends HTMLElement>(s: string) => diary.querySelector<T>(s)!;
+	const leaves = [...diary.querySelectorAll<HTMLElement>('.leaf')];
+	const faces = [...diary.querySelectorAll<HTMLElement>('.face')];
+	const words = [...diary.querySelectorAll<HTMLElement>('[data-words]')];
+	const [back, on, turn, count] = [get<HTMLButtonElement>('.back'), get<HTMLButtonElement>('.on'), get<HTMLButtonElement>('.turn'), get('.count')];
+	const wide = matchMedia('(min-width: 48rem)');
+	const spreads = diary.classList.contains('spreads');
+	const two = () => spreads || wide.matches;
+	const last = Number(diary.dataset.pages) - 1;
+	const sideways = Number(diary.dataset.turned);
+	// The page in front of the reader: with two showing, the right-hand one of the two.
+	let at = 0;
+	let open = 0;
+
+	const show = (n: number) => {
+		at = Math.max(0, Math.min(last, n));
+		if (two()) at = 2 * Math.ceil(at / 2);
+		// Page 1 is the inside of the cover: nothing to see on its own.
+		else if (at === 1) at = n > open * 2 - 1 && open === 0 ? 2 : 0;
+		const next = Math.ceil(at / 2);
+		leaves.forEach((leaf, i) => {
+			const flipped = i < next;
+			const moving = flipped !== leaf.classList.contains('flipped');
+			leaf.classList.toggle('flipped', flipped);
+			leaf.style.zIndex = String(moving ? 40 : flipped ? i : leaves.length - i);
+			if (moving) setTimeout(() => (leaf.style.zIndex = String(leaf.classList.contains('flipped') ? i : leaves.length - i)), 750);
+			if (Math.abs(i - next) < 3) leaf.querySelectorAll('img').forEach((m) => (m.loading = 'eager'));
+		});
+		open = next;
+		const seen = (k: number) => k === at || (two() && at > 0 && k === at - 1);
+		faces.forEach((f) => f.setAttribute('aria-hidden', String(!seen(Number(f.dataset.n)))));
+		words.forEach((w) => w.classList.toggle('now', seen(Number(w.dataset.words))));
+		diary.classList.toggle('closed', at === 0);
+		diary.classList.toggle('on-left', at % 2 === 1);
+		diary.classList.remove('sideways');
+		turn.hidden = !seen(sideways);
+		turn.textContent = 'Turn the book';
+		back.disabled = at === 0;
+		on.disabled = at === last;
+		// The cover and its inside don't count; a book of spreads counts those.
+		count.textContent = at === 0 ? 'Open it' : spreads ? `${at / 2} of ${last / 2}` : two() && at > 2 ? `${at - 2}–${at - 1} of ${last - 1}` : `${at - 1} of ${last - 1}`;
+	};
+	const step = (d: number) => {
+		if (two()) show(at + 2 * d);
+		else show(at === 2 && d < 0 ? 0 : at === 0 && d > 0 ? 2 : at + d);
+	};
+
+	back.addEventListener('click', () => step(-1));
+	on.addEventListener('click', () => step(1));
+	turn.addEventListener('click', () => {
+		turn.textContent = diary.classList.toggle('sideways') ? 'Turn it back' : 'Turn the book';
+	});
+	diary.addEventListener('keydown', (e) => {
+		if (e.key === 'ArrowLeft') step(-1);
+		if (e.key === 'ArrowRight') step(1);
+	});
+	// A tap on the right half goes on, on the left half goes back; a sideways swipe does the same.
+	const stage = get('.stage');
+	let from = 0;
+	let swiped = false;
+	stage.addEventListener('touchstart', (e) => ((from = e.touches[0].clientX), (swiped = false)), { passive: true });
+	stage.addEventListener('touchend', (e) => {
+		const moved = e.changedTouches[0].clientX - from;
+		if (Math.abs(moved) < 40) return;
+		swiped = true;
+		step(moved < 0 ? 1 : -1);
+	});
+	get('.table').addEventListener('click', (e) => {
+		if (swiped) return void (swiped = false);
+		const box = get('.table').getBoundingClientRect();
+		step(at === 0 || e.clientX > box.left + box.width / (two() ? 2 : 3) ? 1 : -1);
+	});
+	wide.addEventListener('change', () => show(at));
+	diary.classList.add('live');
+	show(0);
+	});
+</script>
+
+<style>
+	.diary {
+		--page: calc(100vw - 2 * var(--gutter, 1.25rem));
+		--turn: 0.7s cubic-bezier(0.45, 0.05, 0.25, 1);
+		--height: calc(var(--page) / var(--ratio));
+	}
+
+	.stage {
+		margin-top: clamp(1.5rem, 3vw, 2.75rem);
+		padding-block: 0.5rem 2.25rem;
+		overflow-x: clip;
+	}
+
+	.table {
+		width: var(--page);
+		margin-inline: auto;
+	}
+
+	.face {
+		position: relative;
+		aspect-ratio: var(--ratio);
+		background: var(--paper);
+	}
+
+	.face img {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	/* Without the script: the pages in a row, to scroll through. */
+	.diary:not(.live) :is(.stage, .table) {
+		width: auto;
+		overflow-x: auto;
+	}
+
+	.diary:not(.live) .book {
+		display: flex;
+		gap: 0.75rem;
+	}
+
+	.diary:not(.live) .leaf {
+		display: contents;
+	}
+
+	.diary:not(.live) .face {
+		flex: 0 0 min(80vw, 24rem);
+	}
+
+	.diary:not(.live) :is(.bar, .plain) {
+		display: none;
+	}
+
+	.live .table {
+		height: var(--height);
+		cursor: pointer;
+		transition: transform var(--turn);
+		touch-action: pan-y pinch-zoom;
+	}
+
+	.live .book {
+		position: relative;
+		width: calc(2 * var(--page));
+		height: 100%;
+		perspective: 2600px;
+		transform: translateX(calc(-1 * var(--page)));
+		transition: transform var(--turn);
+	}
+
+	.live.on-left .book {
+		transform: none;
+	}
+
+	.live .leaf {
+		position: absolute;
+		inset: 0 0 0 50%;
+		transform-origin: left;
+		transform-style: preserve-3d;
+		transition: transform var(--turn);
+	}
+
+	.live .leaf.flipped {
+		transform: rotateY(-180deg);
+	}
+
+	.live .face {
+		position: absolute;
+		inset: 0;
+		aspect-ratio: auto;
+		overflow: hidden;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+		border-radius: 0 0.4rem 0.4rem 0;
+	}
+
+	/* Only the pages on top cast one, or eight of them add up to a black halo. */
+	.live .face[aria-hidden='false'] {
+		box-shadow: 0 1.1rem 1.6rem -1rem rgb(0 0 0 / 0.45);
+	}
+
+	/* The binding runs past the hinge. */
+	.live .face.cover {
+		left: calc((1 - var(--cover)) * var(--page));
+	}
+
+	.live .face.left {
+		transform: rotateY(180deg);
+		border-radius: 0.4rem 0 0 0.4rem;
+	}
+
+	/* The page dips toward the spine. */
+	.live .face:not(.cover)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to right, rgb(60 40 10 / 0.32), rgb(60 40 10 / 0.08) 5%, transparent 14%);
+		pointer-events: none;
+	}
+
+	.live .face.left::after {
+		background: linear-gradient(to left, rgb(60 40 10 / 0.32), rgb(60 40 10 / 0.08) 5%, transparent 14%);
+	}
+
+	.live.sideways .table {
+		transform: rotate(90deg) scale(var(--ratio));
+		clip-path: inset(0);
+	}
+
+	/* Two pages at any size, edge to edge on a phone, so a picture across the fold stays whole. */
+	.spreads {
+		--page: 50vw;
+	}
+
+	.spreads .table {
+		width: calc(2 * var(--page));
+	}
+
+	.live.spreads .book {
+		transform: none;
+	}
+
+	.live.spreads.closed .book {
+		transform: translateX(calc((var(--cover) / 2 - 1) * var(--page)));
+	}
+
+	.bar {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+
+	.bar button {
+		min-width: 3rem;
+		height: 3rem;
+		padding: 0 0.9rem;
+		border: 1.5px solid currentColor;
+		border-radius: 3rem;
+		background: none;
+		color: inherit;
+		font: 600 1.05rem/1 var(--font);
+		cursor: pointer;
+	}
+
+	.bar button:not(:disabled):hover {
+		background: var(--ink);
+		color: #fff;
+	}
+
+	.bar button:disabled {
+		opacity: 0.25;
+		cursor: default;
+	}
+
+	.bar .turn {
+		padding-inline: 1.2rem;
+		font-size: 0.95rem;
+	}
+
+	.bar .turn[hidden] {
+		display: none;
+	}
+
+	.count {
+		min-width: 6.5em;
+		margin: 0;
+		font-weight: 600;
+		text-align: center;
+	}
+
+	.words {
+		width: var(--page);
+		margin: clamp(1.5rem, 2.5vw, 2.25rem) auto 0;
+	}
+
+	.live .words {
+		display: grid;
+	}
+
+	.live .words > div {
+		grid-area: 1 / 1;
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	.live .words > .now {
+		visibility: visible;
+		opacity: 1;
+		transition: opacity 0.4s 0.35s;
+	}
+
+	.words h4 {
+		margin: 0 0 0.5rem;
+		font-size: 1.1rem;
+		font-weight: 700;
+	}
+
+	.words p {
+		margin: 0;
+		line-height: 1.55;
+		text-wrap: pretty;
+	}
+
+	.words p + p {
+		margin-top: 0.7rem;
+	}
+
+	@media (min-width: 48rem) {
+		.diary {
+			--page: min(calc(50vw - var(--gutter, 2rem)), calc(78svh * var(--ratio)), 39rem);
+		}
+
+		.table,
+		.words {
+			width: calc(2 * var(--page));
+		}
+
+		.live .book,
+		.live.on-left .book {
+			transform: none;
+		}
+
+		.live.closed .book {
+			transform: translateX(calc((var(--cover) / 2 - 1) * var(--page)));
+		}
+
+		.live.sideways .table {
+			transform: rotate(90deg) scale(0.728);
+			clip-path: none;
+		}
+
+		.words {
+			grid-template-columns: 1fr 1fr;
+			column-gap: clamp(1.5rem, 3vw, 3rem);
+		}
+
+		.live .words > .left {
+			grid-area: 1 / 1;
+		}
+
+		.live .words > .right {
+			grid-area: 1 / 2;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.live :is(.table, .book, .leaf) {
+			transition: none;
+		}
+	}
+</style>

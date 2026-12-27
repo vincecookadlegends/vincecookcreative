@@ -30,7 +30,7 @@ hero:
   src: ../../assets/work/samsung-do-what-you-cant/headset-trees.jpg
   alt: "An ostrich wearing a Samsung Gear VR headset in the desert"
   position: "27% 50%"
-turn: "Watch it fly."
+turn: "Watch a company fly."
 lede: "Remember the exploding batteries? Samsung would have rather forgotten and put their head in the sand. **Do What You Can't** was the ambitious, ridiculous but simple idea we presented to help course correct their brand."
 results:
   - figure: "7"
@@ -113,6 +113,7 @@ story:
     pictures:
       - src: ../../assets/work/samsung-do-what-you-cant/times-square.jpg
         alt: "A whale swimming across every screen in Times Square"
+        vimeo: "211586588"
 ---
 
 The story above is the case. The original text, from the old site, for reference:

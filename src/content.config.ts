@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 // A picture in a case study's story. Paths are relative to the case file, e.g.
 // ../../assets/work/<slug>/tote.jpg. `position` is a CSS object-position, for crops. `big` is a double tile in a wall.
-// `vimeo` makes the picture the poster of a film, in a reel.
+// `vimeo` makes the picture the poster of a film, in a reel or a flow.
 const picture = (image: () => z.ZodTypeAny) =>
 	z.object({ src: image(), alt: z.string(), position: z.string().optional(), big: z.boolean().default(false), vimeo: z.string().optional() });
 
