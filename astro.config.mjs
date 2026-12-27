@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 // Every old Squarespace address keeps working: each case study's `legacyPath` redirects to its
 // new page. GitHub Pages has no server redirects, so Astro writes a small redirect page for each.
-// A test deploy sets SITE_URL and SITE_BASE (for example a GitHub Pages project address).
+// SITE_URL and SITE_BASE can point a build at another address; the live site uses the defaults.
 const site = process.env.SITE_URL || 'https://www.vincecookcreative.com';
 const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
 const to = (path) => base.replace(/\/$/, '') + path;
@@ -34,6 +34,7 @@ export default defineConfig({
 		...legacy,
 		'/awards': to('/about/'),
 		'/home': to('/'),
+		'/vince-index': to('/'),
 		// The Sprint helicopter piece was cut; its old page was empty anyway.
 		'/sprint-120db': to('/'),
 	},

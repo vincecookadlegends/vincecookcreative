@@ -1,7 +1,6 @@
 # VinceCookCreative.com
 
-Vince Cook's personal portfolio site: a rebuild of vincecookcreative.com, which is on
-Squarespace today. This is a personal project, separate from Ad Legends. None of the Ad Legends
+Vince Cook's personal portfolio site, vincecookcreative.com: a rebuild of his old Squarespace site. This is a personal project, separate from Ad Legends. None of the Ad Legends
 repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
 
 ## Setup
@@ -10,10 +9,12 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
   outside iCloud. Never move it into Desktop or Documents: iCloud evicts `.git` files.
 - Stack: Astro, static output. Each case study will be one content file laid out by one shared
   template.
-- Hosting: GitHub Pages, like Lake Huyck (`~/Projects/lake-huyck-resort`). A test copy, hidden
-  from search, publishes on every push to main at https://vincecookadlegends.github.io/vincecookcreative/.
+- Hosting: GitHub Pages, like Lake Huyck (`~/Projects/lake-huyck-resort`). Every push to main publishes the **live, public site**,
+  https://www.vincecookcreative.com (Vince's go-ahead, 2026-12-27), so check a change on the dev server before pushing it.
   Build internal links with `link()` from `src/lib/link.ts`, never a bare `/path`.
-  The Squarespace site stays live until the new site is ready; then the domain moves over.
+  The domain is registered at Squarespace and must keep renewing there. Its DNS there points at GitHub; leave the
+  mail records (GoDaddy) alone. The old Squarespace site is paid until about 2027-09-27 as a fallback.
+- `public/share.jpg` is the picture a shared link shows: the home opener without its menu.
 - Films stay on Vimeo and are embedded.
 - Styles and scripts are built into each page (`astro.config.mjs`), never separate files: a browser holding an older
   copy of a page would ask for a file the next publish had deleted, and show the page bare (it did, 2026-12-26).

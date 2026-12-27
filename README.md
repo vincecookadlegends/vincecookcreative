@@ -1,6 +1,6 @@
 # vincecookcreative.com
 
-The rebuild of Vince Cook's portfolio site, moving off Squarespace. Built with Astro.
+The rebuild of Vince Cook's portfolio site, https://www.vincecookcreative.com. Built with Astro.
 
 ```sh
 npm install

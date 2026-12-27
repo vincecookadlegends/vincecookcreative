@@ -242,7 +242,7 @@ Stills to replace with real photos: Ziploc and Army (none), Baygon and Windex Gr
 3. Home list and the two case study layouts.
 4. About, Speaking, Ad Legends with placeholder copy marked for Vince.
 5. Redirects, 404, social preview images, then a GitHub Pages deploy to a test address.
-6. Domain move from Squarespace only when Vince signs off.
+6. Domain move from Squarespace: Vince signed off on 2026-12-27.
 
 ## Still open
 
