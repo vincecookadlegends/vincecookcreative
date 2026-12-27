@@ -69,7 +69,7 @@ const rows = (names: string[], of: Shape, target: number): Node[] => {
 export const pack = (pictures: Picture[], of: Shape, phone = false): Node => {
 	const col: Node[] = [];
 	let run: string[] = [];
-	// The big picture at hand; big ones listed one after another share a line, on desktop.
+	// The big picture at hand; big ones listed one after another share a line, on desktop. Three or more do on a phone too.
 	let leads: string[] = [];
 	let side = false;
 	const total = (names: string[]) => names.reduce((s, n) => s + of(n), 0);
@@ -85,7 +85,8 @@ export const pack = (pictures: Picture[], of: Shape, phone = false): Node => {
 			col.push(n ? { row: side ? [stack, lead] : [lead, stack] } : lead);
 			side = !side;
 			run = run.slice(n);
-		} else col.push(...leads);
+		} else if (leads.length > 2) col.push({ row: leads });
+		else col.push(...leads);
 		col.push(...rows(run, of, phone ? 2.9 : 7.6));
 		run = [];
 		leads = [];

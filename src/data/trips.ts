@@ -228,6 +228,10 @@ export const trips: Trip[] = [
 			{ name: 'white-village', alt: 'A white village with tiled roofs under rocky hills', big: true },
 			{ name: 'mountain', alt: 'A bare gray peak above pines and a mountain road' },
 			{ name: 'grove', alt: 'Old olive trees under a heavy sky' },
+			// These three hang as a set, across the whole width (moved here from the Art page: he shot them in Spain).
+			{ name: 'stone-crest', alt: 'A sepia photograph of a carved coat of arms inside an old stone arch', big: true },
+			{ name: 'stone-doorway', alt: 'A sepia photograph of a tall, narrow stone doorway with a street lamp and a round portrait plaque beside it', big: true },
+			{ name: 'stone-window', alt: 'A sepia photograph of a dark window between stone columns topped with small carved figures', big: true },
 		],
 	},
 ];

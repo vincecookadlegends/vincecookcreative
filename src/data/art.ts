@@ -123,13 +123,6 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 	},
 	{
 		row: [
-			{ name: 'stone-crest', alt: 'A sepia photograph of a carved coat of arms inside an old stone arch' },
-			{ name: 'stone-doorway', alt: 'A sepia photograph of a tall, narrow stone doorway with a street lamp and a round portrait plaque beside it' },
-			{ name: 'stone-window', alt: 'A sepia photograph of a dark window between stone columns topped with small carved figures' },
-		],
-	},
-	{
-		row: [
 			{ name: 'arm', alt: 'A forearm and hand covered to the fingertips in patterns drawn in ink' },
 			{ name: 'pillow', alt: 'A white pillow printed with a pattern of half circles, triangles and small marks' },
 		],
