@@ -86,7 +86,10 @@ export const trips: Trip[] = [
 		id: 'first-days',
 		name: 'First days',
 		when: '2005',
-		story: [],
+		story: [
+			'When a\u00a0child is born, they don’t always look\u00a0pretty.',
+			'They’re full of funny body parts and messiness, and they’re always moving. But if you’re obsessed with a\u00a0camera and can’t seem to put it\u00a0down, there’s a\u00a0split second the\u00a0lens grabs that makes you feel the essence of the\u00a0person.',
+		],
 		pictures: [
 			{ name: 'asleep', alt: 'A newborn’s sleeping face, close up', big: true },
 			{ name: 'together', alt: 'A sepia portrait of a mother with her eyes closed, cheek to cheek with her sleeping newborn' },
