@@ -48,6 +48,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   Chapter numbers share a baseline with the first line of their headline.
 - A headline and the line that goes with it stay together (his note, 2026-12-26): the line sits right under the headline, on the same left
   edge, a size up from running text (`.pair-up` in `global.css`, `.after` on case pages). Never put it across the page.
+  On Off the clock, the "Eleven years" pair takes the same sizes as the four sections below it (his note, 2026-12-27).
 - Nothing floats (his note, 2026-12-23). Case pages sit on twelve columns: story text starts on column 3, anything
   beside something big starts on column 9, and small type beside big type shares its last baseline. A chapter that
   follows white on white opens with a bold rule.

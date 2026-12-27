@@ -164,8 +164,20 @@ const more = await load(data.more as Shot[]);
 		padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4.5rem);
 	}
 
-	.intro h2 {
-		font-size: clamp(2.2rem, 5.2vw, 4.9rem);
+	/* The same sizes as Photography, Art, Design and Lake Huyck below (his note, 2026-12-27). */
+	.intro {
+		gap: 0.8rem;
+	}
+
+	.intro h2,
+	.door h2 {
+		font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+	}
+
+	.intro p {
+		font-size: inherit;
+		line-height: inherit;
+		letter-spacing: inherit;
 	}
 
 	/* Edge to edge, every picture whole at 4:3. The big and tall ones are in the data; the count fills six
@@ -297,7 +309,6 @@ const more = await load(data.more as Shot[]);
 	}
 
 	.door h2 {
-		font-size: clamp(2.2rem, 4.4vw, 4.2rem);
 		text-decoration: underline 0.06em transparent;
 		text-underline-offset: 0.12em;
 		transition: text-decoration-color 0.15s;
