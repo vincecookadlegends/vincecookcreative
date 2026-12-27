@@ -95,6 +95,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 ## Commands
 
 - `npm run dev`: dev server. `npm run build`: static build into `dist/`.
+- After a publish, check only the pages that changed, a few files at a time. Thousands of requests at once got Vince's own connection
+  blocked by GitHub for a while (2026-12-26).
 - `npm run stills`: fill missing case study stills with a frame from each piece's first Vimeo film.
 
 ## Astro notes

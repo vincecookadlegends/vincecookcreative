@@ -379,7 +379,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 						{head}
 						<div class="pair-grid" style={b.apart && p1 && p2 && `--r1: ${(p1.src.width / p1.src.height).toFixed(3)}; --r2: ${(p2.src.width / p2.src.height).toFixed(3)}`}>
 							{pic(p1, '(min-width: 52rem) 64vw, 100vw', 'p1 reveal')}
-							{pic(p2, '(min-width: 52rem) 48vw, 84vw', 'p2 float')}
+							{pic(p2, '(min-width: 52rem) 48vw, 84vw', b.apart ? 'p2 reveal' : 'p2 float')}
 							<div class="pair-text">{text}</div>
 						</div>
 					</section>

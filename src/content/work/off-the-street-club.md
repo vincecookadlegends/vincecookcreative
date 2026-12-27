@@ -27,38 +27,83 @@ story:
     vimeo: "207751016"
     text:
       - "One we celebrate. One we try to ignore."
+  - layout: flow
+    title: "It was in the name all along."
+    short: "The idea"
+    text:
+      - "Swap the I in Chicago for a 1 and you have the goal, the logo and the ask."
+    pictures:
+      - src: ../../assets/work/off-the-street-club/ch1cago.png
+        alt: "The campaign logo: CH1CAGO, with a 1 in place of the I"
+  - layout: pair
+    text:
+      - "On the posters, two kids from two Chicagos share one face."
+    pictures:
+      - src: ../../assets/work/off-the-street-club/poster-boy.jpg
+        alt: "A poster of two boys’ faces joined into one: There are two ways to grow up in Chicago. But with your help there don’t have to be."
+      - src: ../../assets/work/off-the-street-club/poster-girl.jpg
+        alt: "The same poster with two girls’ faces joined into one"
+  - layout: flow
+    title: "It depends where you stand."
+    short: "The invitation"
+    text:
+      - "The invitation gave each half of a face its own line. “In one, kids sleep soundly. In the other, they sleep away from open windows.”"
+    pictures:
+      - src: ../../assets/work/off-the-street-club/invitations.jpg
+        alt: "The invitations laid out in rows: split faces on one side, One city, One mission and One future in big type on the other"
+  - layout: pair
+    text:
+      - "Stand it up and it takes sides. One end shows you the kids of one Chicago. The other end shows you the kids of the other."
+    pictures:
+      - src: ../../assets/work/off-the-street-club/side-one.jpg
+        alt: "The folded invitation from one side, showing four children from one Chicago"
+      - src: ../../assets/work/off-the-street-club/side-other.jpg
+        alt: "The same invitation from the other side, showing four children from the other Chicago"
+  - layout: flow
+    text:
+      - "Open it flat and two halves make a whole."
+    pictures:
+      - src: ../../assets/work/off-the-street-club/open-faces.jpg
+        alt: "The invitation opened flat: four faces, each joined from two children, ending on the CH1CAGO logo"
+  - layout: flow
+    text:
+      - "Turn it over: “One mission. One city. One future.”"
+    pictures:
+      - src: ../../assets/work/off-the-street-club/open-words.jpg
+        alt: "The back of the invitation: One mission. One city. One future. There are two Chicagos."
   - layout: shout
     shout: "Pick a Chicago."
-    after: "Every piece of the campaign showed the two sides of the city and asked people to choose between them, from the posters and invitations to the place settings."
-  - layout: stagger
-    label: "Invitations and posters"
+    after: "At the fundraiser, a sign with an arrow each way asked every guest to choose."
+  - layout: pair
+    title: "Then the walls did it, too."
+    short: "The walls"
+    text:
+      - "The same fold, the size of a wall. As guests walked by, one girl turned into the other."
     pictures:
-      - src: ../../assets/work/off-the-street-club/booklets.jpg
-        alt: "Invitation booklets, each with a face split between two children"
-      - src: ../../assets/work/off-the-street-club/cards.jpg
-        alt: "A folded invitation joining two children's faces"
-      - src: ../../assets/work/off-the-street-club/banner-girl.jpg
-        alt: "Split-face banners standing in the hotel ballroom"
-  - layout: strip
-    color: "#141414"
-    label: "At the fundraiser"
-    ticker: ["Pick a Chicago"]
+      - src: ../../assets/work/off-the-street-club/wall-one.jpg
+        alt: "A folded wall in the hotel showing one girl’s face"
+      - src: ../../assets/work/off-the-street-club/wall-other.jpg
+        alt: "The same wall from the other end, showing another girl’s face"
+  - layout: pair
+    text:
+      - "Another wall gave the average homicide rate. From one side it read 1.6. From the other, 85.2."
     pictures:
-      - src: ../../assets/work/off-the-street-club/pick.jpg
-        alt: "A sign at the fundraiser: Pick a Chicago"
-      - src: ../../assets/work/off-the-street-club/banner.jpg
-        alt: "A split-face banner in the hotel hallway"
-      - src: ../../assets/work/off-the-street-club/hallway.jpg
-        alt: "Banners of two boys' faces lining the hallway"
-      - src: ../../assets/work/off-the-street-club/numbers.jpg
-        alt: "A statistic set in giant numbers across the ballroom"
-      - src: ../../assets/work/off-the-street-club/setting.jpg
-        alt: "A place setting at the fundraiser"
+      - src: ../../assets/work/off-the-street-club/rate-one.jpg
+        alt: "A folded wall reading 1.6"
+      - src: ../../assets/work/off-the-street-club/rate-other.jpg
+        alt: "The same wall from the other end, reading 85.2, beside a sign: Average homicide rate"
+  - layout: pair
+    text:
+      - "Even the tables took sides. One guest got china and a wine glass. The next got a paper plate and a throwaway cup."
+    pictures:
+      - src: ../../assets/work/off-the-street-club/table.jpg
+        alt: "A table at the fundraiser with a paper plate and cup set beside a china plate"
+      - src: ../../assets/work/off-the-street-club/cups.jpg
+        alt: "Two guests drinking side by side, one from a throwaway cup and one from a wine glass"
   - layout: flow
     title: "The room chose."
     short: "The night"
     text:
-      - "It began with an experiential piece leading into the event, and the two Chicagos followed donors all the way to their seats."
       - "In just under two hours the room beat its goal and raised over $575,000, the most in the club's 100-year history."
     pictures:
       - src: ../../assets/work/off-the-street-club/applause.jpg
