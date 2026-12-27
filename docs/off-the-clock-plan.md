@@ -50,7 +50,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   `photography.astro`, one for desktop and one for phones, and sizes itself. Pictures open in `Viewer.astro`, shared
   with the lying-down page. His story of the Procter & Gamble project sits above it, and below it his diary
   (`Diary.astro`): the red book opens and its fifteen pages turn, with his words typed out underneath (2026-12-26). The words are his own (2026-12-26), and he confirmed the San; the
-  story ends on the children, right above their pictures. Where it was: the map he drew in the diary names Windhoek, Ondangwa and Okongo. The child's name on the diary's drawing page was taken off; keep it off.
+  story ends on the children, right above their pictures. Where it was: the route in the story is from the map he drew in the diary, added at his ask (2026-12-27). The child's name on the diary's drawing page was taken off; keep it off.
 - **Namibia**: 30 pictures (ten added at his ask, 2026-12-26, from the full-size album in `upload/photography/namibia`), laid out
   in the order of his story; children's faces cleared by Vince 2026-12-23. The diary mentions "Gorah lions", so the lions and elephant are probably from Gorah, in South
   Africa (not confirmed); he wants them here anyway, as a talking point. **Army**: three, as a placeholder until he
