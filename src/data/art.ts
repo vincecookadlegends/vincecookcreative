@@ -94,7 +94,13 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 			{ name: 'on-black', alt: 'A seated figure drawn in white on black paper, only the lit side of the body showing' },
 			{ name: 'seated', alt: 'A charcoal life drawing of a seated woman from the side, leaning on her knee, with quick sketches behind her' },
 			{ name: 'torso', alt: 'A life drawing of a man’s chest and arm in charcoal and white chalk on brown paper', when: '1996' },
+		],
+	},
+	{
+		row: [
+			{ name: 'gestures', alt: 'Ten quick brush drawings of the figure on one brown sheet: standing, bending, stretching, lying down' },
 			{ name: 'profile', alt: 'A pencil drawing of a woman in profile, eyes lowered, with short curly hair and a bare shoulder' },
+			{ name: 'figures', alt: 'Four figures in brush and gray wash on creased brown paper, standing, kneeling and sitting' },
 		],
 	},
 	{
@@ -107,6 +113,13 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 			},
 			{ name: 'folly', alt: 'A watercolor of a domed garden arch on two columns beside a tall pine, with yellow fields behind' },
 			{ name: 'sunflower', alt: 'A sunflower with its petals blown sideways like hair in the wind' },
+		],
+	},
+	{
+		row: [
+			{ name: 'stone-crest', alt: 'A carved coat of arms inside an old stone arch, in sepia on white' },
+			{ name: 'stone-doorway', alt: 'A tall, narrow stone doorway with a street lamp and a round portrait plaque beside it, in sepia on white' },
+			{ name: 'stone-window', alt: 'A dark window between stone columns topped with small carved figures, in sepia on white' },
 		],
 	},
 	{
