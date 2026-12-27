@@ -6,8 +6,12 @@ client: "Off the Street Club"
 project: "Two Cities"
 legacyPath: "/off-the-street-club-chicago"
 films:
-  - vimeo: "207751016"
   - vimeo: "360034521"
+    title: "One Chicago, the donor film"
+  - vimeo: "159839790"
+    title: "Shot in Chicago"
+  - vimeo: "207751016"
+    title: "The case film"
 awards:
   - "American Advertising Awards"
 hero:
@@ -21,12 +25,17 @@ results:
     label: "raised in under 2 hours, the most in the club's 100 years"
 story:
   - layout: film
-    title: "There are two Chicagos."
+    title: "Two kids. A few blocks apart."
     short: "The film"
-    label: "The case"
-    vimeo: "207751016"
+    label: "The donor film"
+    vimeo: "360034521"
     text:
-      - "One we celebrate. One we try to ignore."
+      - "Two boys grow up only blocks apart, in two different Chicagos. We made it for the people who could close the gap."
+    pictures:
+      - src: ../../assets/work/off-the-street-club/shot-field.jpg
+        alt: ""
+      - src: ../../assets/work/off-the-street-club/one-park.jpg
+        alt: ""
   - layout: flow
     title: "It was in the name all along."
     short: "The idea"
@@ -113,16 +122,19 @@ story:
       - src: ../../assets/work/off-the-street-club/applause.jpg
         alt: "Guests at their table during the fundraiser"
   - layout: film
-    title: "Two kids. A few blocks apart."
-    short: "The donor film"
-    label: "The donor film"
-    vimeo: "360034521"
+    label: "The case film"
+    vimeo: "207751016"
     text:
-      - "The film for donors: two kids growing up only blocks apart, in two different Chicagos."
+      - "The whole campaign, and the night it all came together, in two minutes."
+  - layout: film
+    title: "Shot in Chicago: the remake."
+    short: "The remake"
+    label: "The remake"
+    vimeo: "159839790"
+    text:
+      - "Then we remade the film around the crime numbers. In 2015, Chicago averaged a shooting victim every three hours. **98% of them were in one half of the city.**"
     pictures:
-      - src: ../../assets/work/off-the-street-club/shot-field.jpg
-        alt: ""
-      - src: ../../assets/work/off-the-street-club/one-park.jpg
+      - src: ../../assets/work/off-the-street-club/shot-subway.jpg
         alt: ""
   - layout: bleed
     title: "One Chicago."
