@@ -41,6 +41,12 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 	},
 	{
 		row: [
+			{ name: 'night-clouds', alt: 'A full moon over a dark canyon at dusk, with clouds and a far mountain filling the gap between the cliffs' },
+			{ name: 'night-valley', alt: 'A desert valley after sunset: black buttes and spires, a small moon, and a sky going from yellow to deep blue' },
+		],
+	},
+	{
+		row: [
 			{ name: 'arch', alt: 'A cracked orange stucco arch framing a white mission tower, a long wall and a deep blue shadow', when: '1986' },
 			{ name: 'garden', alt: 'A formal Italian garden: a path between clipped hedges leads to a statue and a villa behind cypress trees' },
 			{ name: 'tower', alt: 'A tall brick bell tower and palace against a blue sky, seen through a black archway', when: '2002' },
