@@ -11,7 +11,7 @@ hero:
   src: ../../assets/work/abbott-rebel-wilson/flying.jpg
   alt: "Rebel Wilson in a red jumpsuit, flying at the camera against the sky"
   position: "40% 30%"
-turn: "Unless you have\u00a0a\u00a0Rebel."
+turn: "Unless you use\u00a0a\u00a0Rebel."
 lede: "Over 50% of concussions are ignored. What's it going to take to get people to pay attention? We thought **nunchucks, flamethrowers, jetpacks** and a big celeb was a good place to start."
 results:
   - figure: "50%+"
