@@ -13,7 +13,7 @@ hero:
   src: ../../assets/work/off-repellent-bouquet/mask.jpg
   alt: "A woman in Day of the Dead face paint in Oaxaca at night"
   position: "62% 40%"
-turn: "So we changed the flowers."
+turn: "So we weaponized the flowers."
 lede: "There is a dark side to one of the most beautiful festivals in the world. On the Day of the Dead, millions in Mexico honor their deceased, and unknowingly expose their loved ones to the deadly mosquito viruses **Dengue, Zika and Chikungunya**."
 results:
   - figure: "12,000+"
