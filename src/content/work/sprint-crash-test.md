@@ -1,5 +1,5 @@
 ---
-cant: "You can't try to crash your own network."
+cant: "You can't ask people to crash your own network."
 format: campaign
 order: 5
 client: "Sprint"
@@ -15,7 +15,7 @@ hero:
   src: ../../assets/work/sprint-crash-test/phone-woman.jpg
   alt: "A woman on a Chicago train, sharing from her phone"
   position: "45% 40%"
-turn: "So we recruited accomplices."
+turn: "So we put the\u00a0results in\u00a0a\u00a0museum."
 lede: "No one loves phone networks; in fact, they despise them. Sprint built a new, faster network in Chicago, but no one believed it. **So we invited the city to try to crash it.**"
 results:
   - figure: "60K"
