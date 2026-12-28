@@ -51,6 +51,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   On Off the clock, the "Eleven years" pair is no bigger than a section head (his note, 2026-12-27).
 - The five Off the clock pages stand alone and share one menu on top of the yellow band (`src/components/OffMenu.astro`, added by `Base.astro`; his ask,
   2026-12-27). Nothing sits under the lying-down pictures any more. Each opens on a "You can't" headline.
+- No drop-downs and no rows of links under a headline (his call, 2026-12-27: too much navigation). The two long pages, Design and Photography, show
+  their chapters as picture tiles under the opener instead (`src/components/Tiles.astro`). A new chapter needs a tile; keep the count even.
 - Nothing floats (his note, 2026-12-23). Case pages sit on twelve columns: story text starts on column 3, anything
   beside something big starts on column 9, and small type beside big type shares its last baseline. A chapter that
   follows white on white opens with a bold rule.

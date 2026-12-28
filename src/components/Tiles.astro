@@ -1,0 +1,93 @@
+---
+// The chapters of a long page as pictures, edge to edge: the name big over each, like the wall of work on the home page.
+// A tap goes down the same page to that chapter.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	label: string;
+	/** `paper`: a drawing on white, so its name is black. `focus`: where the crop looks. */
+	tiles: { id: string; name: string; src: ImageMetadata; focus?: string; paper?: boolean }[];
+}
+const { label, tiles } = Astro.props;
+---
+
+<nav class="tiles" aria-label={label}>
+	<ul role="list">
+		{
+			tiles.map(({ id, name, src, focus, paper }) => (
+				<li>
+					<a href={`#${id}`} class:list={{ paper }}>
+						<Image src={src} alt="" style={focus && `object-position: ${focus}`} widths={[400, 700, 1000]} sizes="(min-width: 48rem) 25vw, 50vw" quality={82} loading="eager" />
+						<span class="display">{name}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<style>
+	ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		container-type: inline-size;
+	}
+
+	a {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+		--shade: rgb(0 0 0 / 0.7);
+		color: #fff;
+		text-decoration: none;
+	}
+
+	.paper {
+		--shade: rgb(255 255 255 / 0.95);
+		color: #141414;
+	}
+
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(transparent 40%, var(--shade));
+	}
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.8s ease;
+	}
+
+	a:hover img,
+	a:focus-visible img {
+		transform: scale(1.03);
+	}
+
+	span {
+		position: absolute;
+		left: 6cqi;
+		right: 3cqi;
+		bottom: 5cqi;
+		z-index: 1;
+		font-size: 11cqi;
+		white-space: nowrap;
+	}
+
+	@media (min-width: 48rem) {
+		ul {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+</style>

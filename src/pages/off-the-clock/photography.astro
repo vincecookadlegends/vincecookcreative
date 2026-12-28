@@ -6,8 +6,10 @@ import Album from '../../components/Album.astro';
 import Diary from '../../components/Diary.astro';
 import Mosaic from '../../components/Mosaic.astro';
 import Sky from '../../components/Sky.astro';
+import Tiles from '../../components/Tiles.astro';
 import Viewer from '../../components/Viewer.astro';
 import { trips } from '../../data/trips';
+import type { ImageMetadata } from 'astro';
 import type { Node, Picture } from '../../lib/mosaic';
 
 // Namibia keeps a layout set by hand; how one works is in src/lib/mosaic.ts. The trips, in src/data/trips.ts, lay
@@ -103,7 +105,18 @@ const narrow: Node = {
 	],
 };
 
-const jump = [['sky', '180°'], ['namibia', 'Namibia'], ...trips.map((t) => [t.id, t.name]), ['army', 'Army']];
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/photography/{sky/delta-lake,namibia/dance,mexico/running,italy/gondolier,first-days/feet,provence/hilltown,spain/white-village,army/tank}.jpg', { eager: true });
+const at = (path: string) => photos[`../../assets/photography/${path}.jpg`].default;
+const tiles = [
+	{ id: 'sky', name: '180°', src: at('sky/delta-lake'), focus: '50% 58%' },
+	{ id: 'namibia', name: 'Namibia', src: at('namibia/dance') },
+	{ id: 'mexico', name: 'Mexico', src: at('mexico/running') },
+	{ id: 'italy', name: 'Italy', src: at('italy/gondolier') },
+	{ id: 'first-days', name: 'First days', src: at('first-days/feet') },
+	{ id: 'provence', name: 'Provence', src: at('provence/hilltown') },
+	{ id: 'spain', name: 'Spain', src: at('spain/white-village') },
+	{ id: 'army', name: 'Army', src: at('army/tank') },
+];
 // The spots for his stories, and the numbers for choosing pictures, show only here, on the dev server, so an empty one can't reach the site.
 const draft = import.meta.env.DEV;
 ---
@@ -114,9 +127,6 @@ const draft = import.meta.env.DEV;
 	<header class="opening">
 		<div class="page-head words">
 			<h1 style="--em: 4.9; --cap: 27cqi"><span>You can’t</span> <span>stop&nbsp;time.</span> <span>Hold&nbsp;still.</span></h1>
-			<ul class="jump" role="list">
-				{jump.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}
-			</ul>
 		</div>
 		<Image
 			class="self"
@@ -129,6 +139,8 @@ const draft = import.meta.env.DEV;
 			fetchpriority="high"
 		/>
 	</header>
+
+	<Tiles label="Chapters" tiles={tiles} />
 
 	<section class="chapter" aria-labelledby="sky">
 		<div class="wrap">
@@ -308,6 +320,11 @@ const draft = import.meta.env.DEV;
 			width: min(31vw, 33rem);
 			padding-right: calc(max(0px, (100vw - 100rem) / 2) + var(--gutter));
 		}
+	}
+
+	/* A tap on a tile lands with the chapter's rule in view above its name. */
+	.head h2 {
+		scroll-margin-top: 4rem;
 	}
 
 	.story .spot {
