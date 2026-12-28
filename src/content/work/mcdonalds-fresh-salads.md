@@ -24,7 +24,7 @@ hero:
   alt: "The Fresh Salads billboard in Chicago, its letters grown from real lettuce"
   position: "45% 50%"
   whole: true
-turn: "So we grew one."
+turn: "No,\u00a0seriously. We\u00a0just\u00a0did."
 lede: "How do you prove how fresh McDonald's salads are? **You grow one on a billboard, from seeds.**"
 results:
   - figure: "2 weeks"
