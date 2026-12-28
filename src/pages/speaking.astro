@@ -86,6 +86,12 @@ const teaching = [
 					On stage I show people why it’s the best brief they’ll ever get, and what to do with it now that
 					everyone has the same AI.
 				</p>
+				<p>
+					For more than thirty years I’ve presented to some of the largest companies in the&nbsp;world, Samsung and
+					McDonald’s among them, and sold ideas that changed their brands. I’ve briefed the&nbsp;Pentagon and
+					talked to crowds of&nbsp;thousands about where advertising and AI are&nbsp;headed.
+				</p>
+				<p>Keynotes, workshops, panels and live&nbsp;demos.</p>
 				<p><a href={`mailto:${site.email}?subject=Speaking`}>Book a talk</a></p>
 			</div>
 		</div>
@@ -189,6 +195,11 @@ const teaching = [
 	/* Two lines (his note, 2026-12-26). */
 	.opening .prose {
 		margin-top: clamp(1.5rem, 3vw, 2.5rem);
+	}
+
+	.opening .prose > p {
+		max-width: 48rem;
+		text-wrap: balance;
 	}
 
 	.opening .prose p:last-child {
