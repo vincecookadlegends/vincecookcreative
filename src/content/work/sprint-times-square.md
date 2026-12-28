@@ -18,7 +18,7 @@ hero:
   src: ../../assets/work/sprint-times-square/board.jpg
   alt: "Sprint's Unlimited Love billboard over Times Square"
   position: "55% 40%"
-turn: "So Twitter ran it."
+turn: "So we got Twitter to\u00a0do\u00a0it\u00a0for\u00a0us."
 lede: "Sprint was counting on a big launch for its new phone, the EVO, and gave us a pretty large canvas to share a little love with. **With Twitter, we turned the biggest screen in Times Square into a live feed of what New Yorkers love.**"
 story:
   - layout: flow
