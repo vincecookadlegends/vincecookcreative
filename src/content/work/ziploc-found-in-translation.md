@@ -11,7 +11,7 @@ hero:
   src: ../../assets/work/ziploc-found-in-translation/look-green.jpg
   alt: "A model in a clear Ziploc sun visor and a Ziploc sweatshirt"
   position: "50% 20%"
-turn: "So we smuggled it through\u00a0Japan."
+turn: "Unless you stage a tech fashion\u00a0drop."
 lede: "First we partnered with a fashion brand, **BEAMS Japan**. Then we partnered with **Google Translate** and **Fred Segal** to launch it in the US in a fashion drop called Found in Translation."
 results:
   - figure: "1st"
