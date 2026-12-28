@@ -19,7 +19,7 @@ hero:
   src: ../../assets/work/kelloggs-alien/hero.jpg
   alt: "Miles Melman, a reformed alien, reaching for a box of Raisin Bran Crunch"
   position: "78% 50%"
-turn: "He's reformed."
+turn: "Unless it tastes better than\u00a0people."
 lede: "His name is Miles Melman, and as he'll tell you, losing an appetite for flesh is not easy if your diet is people. This very zen, reformed creature discusses his new life and has **Raisin Bran Crunch** to thank for it."
 results:
   - figure: "5M+"
