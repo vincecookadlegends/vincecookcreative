@@ -16,7 +16,7 @@ hero:
   src: ../../assets/work/mcdonalds-academy-awards/hero.jpg
   alt: "A frame of the film: swimmer + ocean + da dum + da dum"
   position: "50% 50%"
-turn: "So we hijacked your\u00a0memory."
+turn: "Unless you can tell a\u00a0story with\u00a0just\u00a0words."
 lede: "This film, set to Debussy and running only once during the Oscars, was **half commercial, half trivia game**. It described the iconic scenes of movies to connect them to the most beloved culinary ingredients of all time."
 results:
   - figure: "1"
