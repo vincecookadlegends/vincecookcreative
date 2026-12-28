@@ -44,23 +44,23 @@ const best: Picture[] = [
 	{ name: 'stars', alt: 'Friends around a campfire by the lake under a sky full of stars' },
 	{ name: 'swing', alt: 'A cushioned swing facing the sunrise over the misty lake' },
 ];
+// A tight mosaic from the first screen on, phones too: no one picture leads, and the red chairs are a small one (his note, 2026-12-27).
 const wide: Node = {
 	col: [
-		{ row: ['sunset', { col: ['kayak-mist', 'lilies'] }, 'a-frame'] },
-		{ row: ['fall', 'stove', 'jump', 'raccoon'] },
-		{ row: [{ col: ['bunks', 'lantern'] }, 'log-cabin', 'reflection'] },
-		{ row: ['wildflowers', 'swing', 'a-frame-stove', 'stars'] },
+		{ row: ['a-frame', { col: ['kayak-mist', 'lantern'] }, 'log-cabin', { col: ['lilies', 'raccoon'] }] },
+		{ row: ['jump', 'stove', 'reflection'] },
+		{ row: [{ col: ['bunks', 'sunset'] }, 'fall', 'swing'] },
+		{ row: ['wildflowers', 'a-frame-stove', 'stars'] },
 	],
 };
 const narrow: Node = {
 	col: [
-		'sunset',
-		{ row: ['a-frame', { col: ['kayak-mist', 'lilies'] }] },
-		{ row: ['jump', 'raccoon'] },
-		{ row: [{ col: ['bunks', 'lantern'] }, 'log-cabin'] },
-		{ row: ['fall', 'stove'] },
-		{ row: ['reflection', { col: ['wildflowers', 'a-frame-stove'] }] },
-		{ row: ['swing', 'stars'] },
+		{ row: ['a-frame', { col: ['kayak-mist', 'lantern'] }] },
+		{ row: ['log-cabin', 'jump'] },
+		{ row: [{ col: ['raccoon', 'lilies'] }, 'reflection'] },
+		{ row: ['swing', 'stove'] },
+		{ row: ['fall', { col: ['bunks', 'sunset'] }] },
+		{ row: ['wildflowers', 'a-frame-stove', 'stars'] },
 	],
 };
 

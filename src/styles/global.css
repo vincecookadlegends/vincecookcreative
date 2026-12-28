@@ -50,13 +50,14 @@ body {
 	flex-direction: column;
 }
 
-/* A white page under the black bar: black shows behind a phone's clock and battery too. */
+/* A white page under the black bar. Safari on an iPhone paints the strip behind the clock in the body's background color, so that is
+   black, and the page's white is laid over it as an image. */
 .black-top {
 	background: #0d0c0b;
 }
 
 .black-top body {
-	background: var(--ground);
+	background: #0d0c0b linear-gradient(var(--ground), var(--ground));
 }
 
 main {
