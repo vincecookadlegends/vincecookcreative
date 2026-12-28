@@ -80,10 +80,12 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   2026-12-23. Cut to the same canvas and feet as before, so
   `src/data/opener.json` and the chair's shadow still fit.
 - Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/off-the-clock` (his own work: the lying-down film and mosaic),
-  `/off-the-clock/photography`, `/off-the-clock/art`, `/off-the-clock/design`, `/off-the-clock/lake-huyck` (his resort, as a story), `/about`, `/404`, plus redirects from every old Squarespace URL. The plan for the rest
+  `/off-the-clock/photography`, `/off-the-clock/art`, `/off-the-clock/design`, `/off-the-clock/lake-huyck` (his resort, as a story; it opens on a mosaic, never one lead photo, his note, 2026-12-27), `/about`, `/404`, plus redirects from every old Squarespace URL. The plan for the rest
   of Off the clock is in `docs/off-the-clock-plan.md`.
 - Both books on the Photography page turn their pages with `src/components/Book.astro`. The Army one (`Album.astro`) is the album he made for the generals: two pages
   at a time even on a phone, since its pictures cross the fold.
+- The big picture on Speaking (`src/assets/speaking/mati-keynote.jpg`) is his retouched version with the audience filled in (his pick, 2026-12-28:
+  the empty table and bottles didn't show how full the room was). Vince and the podium in it come from the original photo, for sharpness. Don't swap the original back.
 - His Namibia diary (`src/components/Diary.astro`) shows two pages at a time on a wide screen, one on a phone. A new page is a
   1400 × 2040 picture in `src/assets/photography/namibia/diary/` plus an entry in its `pages` list, in his own words.
 - On the Photography page a story's text runs as wide as its headline, lines balanced (his note, 2026-12-27).
