@@ -14,6 +14,7 @@ import type { Node, Picture } from '../../lib/mosaic';
 import beachBefore from '../../assets/huyck/beach-before.jpg';
 import beachAfter from '../../assets/huyck/beach-after.jpg';
 import beachDawn from '../../assets/huyck/beach-dawn.jpg';
+import boathouse from '../../assets/huyck/boathouse.jpg';
 import dockBefore from '../../assets/huyck/dock-before.jpg';
 import dockAfter from '../../assets/huyck/dock-after.jpg';
 import mist from '../../assets/huyck/mist.jpg';
@@ -42,14 +43,14 @@ const best: Picture[] = [
 	{ name: 'wildflowers', alt: 'Purple wildflowers beside the long dock, the beach and the lake under a big summer sky' },
 	{ name: 'a-frame-stove', alt: 'The A-frame’s living room in fall, with a fire in the stove and red chairs out on the deck' },
 	{ name: 'stars', alt: 'Friends around a campfire by the lake under a sky full of stars' },
-	{ name: 'swing', alt: 'A cushioned swing facing the sunrise over the misty lake' },
+	{ name: 'from-the-water', alt: 'The camp from the water: a floating dock, the beach with its red chairs, and the A-frame glowing among the trees' },
 ];
 // A tight mosaic from the first screen on, phones too: no one picture leads, and the red chairs are a small one (his note, 2026-12-27).
 const wide: Node = {
 	col: [
 		{ row: ['a-frame', { col: ['kayak-mist', 'lantern'] }, 'log-cabin', { col: ['lilies', 'raccoon'] }] },
 		{ row: ['jump', 'stove', 'reflection'] },
-		{ row: [{ col: ['bunks', 'sunset'] }, 'fall', 'swing'] },
+		{ row: [{ col: ['bunks', 'sunset'] }, 'fall', 'from-the-water'] },
 		{ row: ['wildflowers', 'a-frame-stove', 'stars'] },
 	],
 };
@@ -58,7 +59,7 @@ const narrow: Node = {
 		{ row: ['a-frame', { col: ['kayak-mist', 'lantern'] }] },
 		{ row: ['log-cabin', 'jump'] },
 		{ row: [{ col: ['raccoon', 'lilies'] }, 'reflection'] },
-		{ row: ['swing', 'stove'] },
+		{ row: ['from-the-water', 'stove'] },
 		{ row: ['fall', { col: ['bunks', 'sunset'] }] },
 		{ row: ['wildflowers', 'a-frame-stove', 'stars'] },
 	],
@@ -66,7 +67,7 @@ const narrow: Node = {
 
 type Shot = { src: ImageMetadata; alt: string; note?: string };
 type Slider = { before: ImageMetadata; after: ImageMetadata; alt: string; label: string; wide: string; narrow: string; focus: string };
-type Chapter = { id: string; title: string; words: string; slider: Slider; again?: Shot };
+type Chapter = { id: string; title: string; words: string; slider: Slider; again?: Shot[] };
 
 const chapters: Chapter[] = [
 	{
@@ -82,12 +83,12 @@ const chapters: Chapter[] = [
 			narrow: '5 / 4',
 			focus: '50% 70%',
 		},
-		again: { src: mist, alt: 'Someone standing on the dock at sunrise, a silhouette in gold mist' },
+		again: [{ src: mist, alt: 'Someone standing on the dock at sunrise, a silhouette in gold mist' }],
 	},
 	{
 		id: 'sand',
 		title: 'Just add\u00a0sand.',
-		words: 'It was a\u00a0strip of\u00a0dirt with four plastic chairs. By the\u00a0next summer it was a\u00a0beach.',
+		words: 'It was a\u00a0strip of\u00a0dirt with four plastic chairs. By the\u00a0next summer it was a\u00a0beach, with a\u00a0sun\u00a0deck boathouse overlooking the\u00a0sunsets.',
 		slider: {
 			before: beachBefore,
 			after: beachAfter,
@@ -97,18 +98,21 @@ const chapters: Chapter[] = [
 			narrow: '5 / 4',
 			focus: '92% 100%',
 		},
-		again: { src: beachDawn, alt: 'The finished beach at dawn, with mist on the lake and benches along an L-shaped dock' },
+		again: [
+			{ src: beachDawn, alt: 'The finished beach at dawn, with mist on the lake and benches along an L-shaped dock' },
+			{ src: boathouse, alt: 'The sun deck boathouse lit up at twilight, with sofas under its roof and a rack of kayaks beside it' },
+		],
 	},
 ];
-// "Save me a seat": a gallery in place of the deck's before and after (his ask, 2026-12-27). All six are 4:3, so nothing is cropped,
-// and none of them is anywhere else on the page.
+// "Save me a seat": a gallery in place of the deck's before and after (his ask, 2026-12-27). All but the swing are 4:3; the swing
+// loses its left edge here and opens whole. None of them is anywhere else on the page.
 const seatFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/huyck/seats/*.jpg', { eager: true });
 const seats = await Promise.all(
 	[
 		['firepit', 'Red chairs around a fire by the lake at dusk'],
 		['deck', 'Red chairs on the deck, a long table with striped cushions, and the beach and the lake below'],
 		['sunrise', 'Two red chairs on the lawn beside a rock garden, the sun coming up and mist on the lake'],
-		['pavilion', 'The open-sided pavilion lit up at twilight, kayaks on a rack behind it'],
+		['swing', 'Two swings with red cushions beside a play fort, facing the sunrise over the misty lake'],
 		['lily-dock', 'Two red chairs at the start of a long dock that wraps around the lily pads'],
 		['red-chair', 'One red chair on the dock beside a pontoon boat'],
 	].map(async ([name, alt]) => {
@@ -196,7 +200,13 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 			<Compare {...c.slider} />
 			{c.again && (
 				<div class="wrap">
-					<Image class="again" src={c.again.src} alt={c.again.alt} widths={widths(c.again.src)} sizes="92vw" quality={84} />
+					{c.again.length === 1 ? (
+						<Image class="again" src={c.again[0].src} alt={c.again[0].alt} widths={widths(c.again[0].src)} sizes="92vw" quality={84} />
+					) : (
+						<div class="row again">
+							{c.again.map((s) => <Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 46vw, 92vw" quality={84} />)}
+						</div>
+					)}
 				</div>
 			)}
 		</section>
@@ -211,7 +221,7 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 			{seats.map((s, i) => (
 				<li>
 					<a href={s.full.src} data-view="" data-w={s.full.attributes.width} data-h={s.full.attributes.height}>
-						<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes={i === 0 ? '(min-width: 48rem) 61vw, 92vw' : i === 1 ? '(min-width: 48rem) 30vw, 92vw' : '(min-width: 48rem) 30vw, 46vw'} quality={84} />
+						<Image class:list={{ swing: s.src.width / s.src.height > 1.5 }} src={s.src} alt={s.alt} widths={widths(s.src)} sizes={i === 0 ? '(min-width: 48rem) 61vw, 92vw' : i === 1 ? '(min-width: 48rem) 30vw, 92vw' : '(min-width: 48rem) 30vw, 46vw'} quality={84} />
 					</a>
 				</li>
 			))}
@@ -388,6 +398,11 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		object-fit: cover;
 	}
 
+	/* Wider than the rest: the sun, the fort and the swings stay in, the boat at the left goes. */
+	.seats .swing {
+		object-position: 100% 50%;
+	}
+
 	.six {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
@@ -444,7 +459,7 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		}
 
 		.row > * {
-			flex: var(--grow) 1 0;
+			flex: var(--grow, 1) 1 0;
 			min-width: 0;
 		}
 	}
