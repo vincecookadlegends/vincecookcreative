@@ -16,7 +16,7 @@ hero:
   src: ../../assets/work/art-institute-magritte/magritte.jpg
   alt: "René Magritte in a bowler hat and dark suit, his hand covering his face"
   position: "45% 50%"
-turn: "So we put them on the audio\u00a0tour."
+turn: "So we surrendered the museum."
 lede: "René Magritte taught us to look at the familiar in new ways, to unthink our view of the world. For the opening of his exhibit we partnered with the Art Institute and asked ourselves: **what would he do?**"
 results:
   - figure: "#1"

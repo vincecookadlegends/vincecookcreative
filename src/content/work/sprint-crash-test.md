@@ -15,7 +15,7 @@ hero:
   src: ../../assets/work/sprint-crash-test/phone-woman.jpg
   alt: "A woman on a Chicago train, sharing from her phone"
   position: "45% 40%"
-turn: "So we dared them."
+turn: "So we recruited accomplices."
 lede: "No one loves phone networks; in fact, they despise them. Sprint built a new, faster network in Chicago, but no one believed it. **So we invited the city to try to crash it.**"
 results:
   - figure: "60K"
