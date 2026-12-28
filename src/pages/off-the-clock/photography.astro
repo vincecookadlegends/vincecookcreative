@@ -8,7 +8,6 @@ import Mosaic from '../../components/Mosaic.astro';
 import Sky from '../../components/Sky.astro';
 import Viewer from '../../components/Viewer.astro';
 import { trips } from '../../data/trips';
-import { link } from '../../lib/link';
 import type { Node, Picture } from '../../lib/mosaic';
 
 // Namibia keeps a layout set by hand; how one works is in src/lib/mosaic.ts. The trips, in src/data/trips.ts, lay
@@ -114,7 +113,6 @@ const draft = import.meta.env.DEV;
 	     him on the home page's chair. -->
 	<header class="opening">
 		<div class="page-head words">
-			<p class="label"><a href={link('/off-the-clock/')}>Off the clock</a> / Photography</p>
 			<h1 style="--em: 4.9; --cap: 27cqi"><span>You can’t</span> <span>stop&nbsp;time.</span> <span>Hold&nbsp;still.</span></h1>
 			<ul class="jump" role="list">
 				{jump.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}
@@ -309,14 +307,6 @@ const draft = import.meta.env.DEV;
 			width: min(31vw, 33rem);
 			padding-right: calc(max(0px, (100vw - 100rem) / 2) + var(--gutter));
 		}
-	}
-
-	.label a {
-		text-decoration: none;
-	}
-
-	.label a:hover {
-		text-decoration: underline;
 	}
 
 	.story .spot {

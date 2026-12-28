@@ -5,11 +5,6 @@ import Base from '../../layouts/Base.astro';
 import Flip from '../../components/Flip.astro';
 import Viewer from '../../components/Viewer.astro';
 import data from '../../data/lying-down.json';
-import namibia from '../../assets/photography/namibia/portrait.jpg';
-import house from '../../assets/design/forest/corner.jpg';
-import boy from '../../assets/art/boy-and-cliff.jpg';
-import huyck from '../../assets/huyck/kayak.jpg';
-import { link } from '../../lib/link';
 
 type Shot = { slug: string; place: string; year: number; alt: string; size?: 'big' | 'tall' };
 
@@ -33,17 +28,8 @@ const more = await load(data.more as Shot[]);
 >
 	<header class="opening">
 		<div class="page-head wrap">
-			<p class="label">Off the clock</p>
+			<!-- Three lines on a phone, two from a tablet up, so the film shows as the page opens (his note, 2026-12-26). -->
 			<h1 style="--em: 5.06; --em-wide: 8.7; --cap: 10.5cqi; --lead: 0.98"><span><span>You can’t</span> <span>lie&nbsp;down</span></span> <span>on the&nbsp;job.</span></h1>
-			<!-- The projects sit below a long wall of pictures, so they're one tap away up here too (his note, 2026-12-26). -->
-			<nav aria-label="Off the clock projects">
-				<ul class="jump" role="list">
-					<li><a href={link('/off-the-clock/photography/')}>Photography</a></li>
-					<li><a href={link('/off-the-clock/art/')}>Art</a></li>
-					<li><a href={link('/off-the-clock/design/')}>Design</a></li>
-					<li><a href={link('/off-the-clock/lake-huyck/')}>Lake&nbsp;Huyck</a></li>
-				</ul>
-			</nav>
 		</div>
 	</header>
 
@@ -97,63 +83,11 @@ const more = await load(data.more as Shot[]);
 	</div>
 
 	<Viewer />
-
-	<section class="doors wrap" aria-label="Galleries">
-		<a class="door" href={link('/off-the-clock/photography/')}>
-			<Image
-				src={namibia}
-				alt=""
-				widths={[640, 1080, 1600, 2400]}
-				sizes="(min-width: 48rem) 66vw, 100vw"
-				quality={82}
-			/>
-			<div>
-				<h2 class="display">Photography</h2>
-				<p>One long sky, Namibia, four trips and the&nbsp;Army.</p>
-			</div>
-		</a>
-		<a class="door" href={link('/off-the-clock/art/')}>
-			<Image src={boy} alt="" widths={[640, 1080, 1600, 2400]} sizes="(min-width: 48rem) 66vw, 100vw" quality={82} />
-			<div>
-				<h2 class="display">Art</h2>
-				<p>Drawings, paintings and prints.</p>
-			</div>
-		</a>
-		<a class="door" href={link('/off-the-clock/design/')}>
-			<Image src={house} alt="" widths={[640, 1080, 1600, 1920]} sizes="(min-width: 48rem) 66vw, 100vw" quality={82} />
-			<div>
-				<h2 class="display">Design</h2>
-				<p>Two houses, two cabins and a sketchbook, from the ink to the drawer&nbsp;pulls.</p>
-			</div>
-		</a>
-		<a class="door" href={link('/off-the-clock/lake-huyck/')}>
-			<Image src={huyck} alt="" widths={[640, 1080, 1600, 2400]} sizes="(min-width: 48rem) 66vw, 100vw" quality={82} />
-			<div>
-				<h2 class="display">Lake&nbsp;Huyck</h2>
-				<p>An Eagle Scout, two worn-out cabins and a&nbsp;lake.</p>
-			</div>
-		</a>
-	</section>
 </Base>
 
 <style>
 	.page-head {
 		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
-	}
-
-	/* Three lines on a phone, two from a tablet up, so the film shows as the page opens (his note, 2026-12-26). */
-	/* All four on one line, down to the smallest phone. */
-	.jump {
-		justify-content: space-between;
-		column-gap: 0.75rem;
-		font-size: clamp(0.78rem, 4.1vw, 1rem);
-	}
-
-	@media (min-width: 40rem) {
-		.jump {
-			justify-content: flex-start;
-			column-gap: 1.75rem;
-		}
 	}
 
 	.film {
@@ -164,13 +98,12 @@ const more = await load(data.more as Shot[]);
 		padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4.5rem);
 	}
 
-	/* The same sizes as Photography, Art, Design and Lake Huyck below (his note, 2026-12-27). */
+	/* No bigger than this: he asked for the body copy smaller (his note, 2026-12-27). */
 	.intro {
 		gap: 0.8rem;
 	}
 
-	.intro h2,
-	.door h2 {
+	.intro h2 {
 		font-size: clamp(2.2rem, 4.4vw, 4.2rem);
 	}
 
@@ -294,51 +227,9 @@ const more = await load(data.more as Shot[]);
 		margin-top: 4px;
 	}
 
-	.doors {
-		margin-top: clamp(4rem, 9vw, 8rem);
-	}
-
-	.door + .door {
-		margin-top: clamp(4rem, 9vw, 8rem);
-	}
-
-	.door {
-		display: grid;
-		gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
-		text-decoration: none;
-	}
-
-	.door h2 {
-		text-decoration: underline 0.06em transparent;
-		text-underline-offset: 0.12em;
-		transition: text-decoration-color 0.15s;
-	}
-
-	.door:hover h2,
-	.door:focus-visible h2 {
-		text-decoration-color: currentColor;
-	}
-
-	.door p {
-		margin: 0.8rem 0 0;
-	}
-
 	@media (min-width: 48rem) {
 		.mosaic {
 			grid-template-columns: repeat(6, 1fr);
-		}
-
-		.door {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			align-items: end;
-		}
-
-		.door img {
-			grid-column: 1 / 8;
-		}
-
-		.door div {
-			grid-column: 8 / -1;
 		}
 	}
 </style>

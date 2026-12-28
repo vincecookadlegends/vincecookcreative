@@ -1,0 +1,82 @@
+---
+// The menu on every Off the clock page: one tap to any of the others (his ask, 2026-12-27). It sits on top of the yellow band.
+import { link, sitePath } from '../lib/link';
+
+const pages = [
+	['Lying\u00a0down', '/off-the-clock/'],
+	['Photography', '/off-the-clock/photography/'],
+	['Art', '/off-the-clock/art/'],
+	['Design', '/off-the-clock/design/'],
+	['Lake\u00a0Huyck', '/off-the-clock/lake-huyck/'],
+];
+const here = `${sitePath(Astro.url.pathname).replace(/\/$/, '')}/`;
+---
+
+<nav class="off" aria-label="Off the clock">
+	<div class="wrap">
+		<ul role="list">
+			{pages.map(([name, href]) => <li><a href={link(href)} data-name={name} aria-current={href === here ? 'page' : undefined}>{name}</a></li>)}
+		</ul>
+	</div>
+</nav>
+
+<style>
+	.off {
+		background: var(--yellow);
+		color: #141414;
+	}
+
+	ul {
+		display: flex;
+		gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+		margin: 0;
+		padding: 0;
+		border-bottom: 1px solid rgb(16 9 5 / 0.55);
+		list-style: none;
+	}
+
+	/* The page you're on is bold, its bar sitting on the rule. */
+	a {
+		display: block;
+		margin-bottom: -1px;
+		padding-block: 1.05rem 0.95rem;
+		border-bottom: 4px solid transparent;
+		color: inherit;
+		font-weight: 500;
+		line-height: 1.2;
+		text-decoration: none;
+	}
+
+	/* Holds the bold width, so the words stay put from page to page. */
+	a::after {
+		content: attr(data-name) / '';
+		display: block;
+		height: 0;
+		overflow: hidden;
+		font-weight: 700;
+		visibility: hidden;
+	}
+
+	a:hover,
+	a[aria-current] {
+		border-color: currentColor;
+	}
+
+	a[aria-current] {
+		font-weight: 700;
+	}
+
+	a:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 2px;
+	}
+
+	/* All five on one line, down to the smallest phone. */
+	@media (max-width: 40rem) {
+		ul {
+			justify-content: space-between;
+			gap: 0.3rem;
+			font-size: clamp(0.6rem, 3.35vw, 1rem);
+		}
+	}
+</style>

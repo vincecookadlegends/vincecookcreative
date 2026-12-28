@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { site } from '../site';
 import { link, sitePath } from '../lib/link';
 import InkDefs from '../components/InkDefs.astro';
+import OffMenu from '../components/OffMenu.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 
 interface Props {
@@ -71,6 +72,7 @@ const year = new Date().getFullYear();
 			</nav>
 			</div>
 		</header>
+		{path.startsWith('/off-the-clock') && <OffMenu />}
 
 		<main id="main">
 			<slot />

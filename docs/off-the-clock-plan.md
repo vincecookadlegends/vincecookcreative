@@ -57,7 +57,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   finds the rest; the story is his own text, word for word (2026-12-26).
 
 - **Art** (`src/pages/off-the-clock/art.astro`): public since 2026-12-23, at his word; titles to come. Ten pieces,
-  hung in rows, each whole with a label. Order, titles and years are in `src/data/art.ts`: only what he wrote on the
+  hung in rows, each whole with a label. Since 2026-12-27 it opens on "You can't draw on the walls. So I filled one." (my line, his ask for a
+  can't) over his photo of the whole wall (his idea). Order, titles and years are in `src/data/art.ts`: only what he wrote on the
   piece or tells us, never invented. The dev server shows numbers and the missing titles; the public site doesn't. The
   pictures are his phone snapshots, squared up, trimmed to the paper, and for three of them the lamp's yellow taken
   out. Better photos can replace them file for file. The table and pillows wait for Design; the giant feet are Unthink.
@@ -120,7 +121,8 @@ of something enormous. The line, in the site's own voice: **You can't lie down o
 ## Pages
 
 1. `/off-the-clock/`: the lying-down mosaic, full width, 30 to 40 pictures, each with its place.
-   Click one to see it whole. Below it, three big doors to the galleries.
+   Click one to see it whole. The doors to the other pages came out from under it on 2026-12-27 (his ask): all five
+   pages now share one menu on top of the yellow band (`src/components/OffMenu.astro`).
 2. `/off-the-clock/photography/`: his photographs, in four chapters (his additions, 2026-12-23):
    - **Namibia** opens it: portraits, hands and evening light, July and September 2007. Mostly people, so mostly close and quiet.
    - **180°**: his own form, never shown before. Tall, not wide: he sweeps the phone from the horizon behind him,
