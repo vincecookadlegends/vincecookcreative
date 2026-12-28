@@ -279,7 +279,8 @@ const draft = import.meta.env.DEV;
 	/* One thought on one yellow field, like Design and Lake Huyck. The glass sets the band's height and runs off its top and
 	   its foot. */
 	.words {
-		padding: clamp(3rem, 10vw, 7rem) var(--gutter) 2.5rem;
+		/* The top is .page-head's, so the headline stays put from one Off the clock page to the next. */
+		padding: clamp(1.75rem, 3.5vw, 3.25rem) var(--gutter) 2.5rem;
 	}
 
 	.self {
@@ -299,7 +300,7 @@ const draft = import.meta.env.DEV;
 
 		/* Starts where the rest of the page does, however wide the screen. */
 		.words {
-			padding: 1.5rem clamp(1rem, 2vw, 1.75rem) clamp(1.75rem, 3.5vw, 3rem)
+			padding: clamp(1.75rem, 3.5vw, 3.25rem) clamp(1rem, 2vw, 1.75rem) clamp(1.75rem, 3.5vw, 3rem)
 				calc(max(0px, (100vw - 100rem) / 2) + var(--gutter));
 		}
 
