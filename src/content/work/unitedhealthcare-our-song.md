@@ -28,7 +28,7 @@ hero:
   src: ../../assets/work/unitedhealthcare-our-song/lift.jpg
   alt: "A couple attempting the Dirty Dancing lift in their living room"
   position: "60% 50%"
-turn: "Laughter is medicine."
+turn: "Not until you mock your own\u00a0system."
 lede: "Man do people hate health insurance companies. Other brands in the category offered vague promises of wellness and happy people on beaches. We tried something unheard of in health: **humor**. We used the most complicated part of the system, over 76,000 government medical codes, to tell funny stories of how people got hurt. Then we showed how UnitedHealthcare made it simpler, and way more human."
 results:
   - figure: "74.9M"
