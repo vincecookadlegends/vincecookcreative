@@ -173,7 +173,7 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 			<h1 style="--em: 7.05; --cap: 11cqi"><span>You can’t&nbsp;go</span> <span>back&nbsp;to&nbsp;camp.</span> <span>So I&nbsp;built&nbsp;one.</span></h1>
 		</div>
 	</header>
-	<div class="best">
+	<div class="best night">
 		<Mosaic of="huyck" dir="mosaic" pictures={best} wide={wide} narrow={narrow} eager />
 	</div>
 
@@ -297,8 +297,9 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 		padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
 	}
 
-	/* The mosaic reaches two pixels past the screen's edge. */
+	/* On black, like his other pictures (his note, 2026-12-27). The mosaic reaches two pixels past the screen's edge. */
 	.best {
+		background: var(--ground);
 		overflow-x: clip;
 	}
 
