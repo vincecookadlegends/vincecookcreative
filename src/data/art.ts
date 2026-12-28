@@ -2,6 +2,7 @@
 // `title` and `when` are his: what he wrote on the piece, or what he tells us. Never make one up. A piece without a
 // title hangs without a label on the site and shows a spot for one on the dev server.
 // A `row` hangs side by side at one height; one piece alone gets the wide place; `bleed` runs edge to edge.
+// `opens` is the picture of the whole body of work, right under the yellow band, before the pieces one by one (his idea, 2026-12-27).
 export interface Piece {
 	/** File in src/assets/art. */
 	name: string;
@@ -15,7 +16,12 @@ export interface Piece {
 /** A line or two above the work, in his words. */
 export const story = '';
 
-export const hang: { row: Piece[]; bleed?: boolean }[] = [
+export const hang: { row: Piece[]; bleed?: boolean; opens?: boolean }[] = [
+	{
+		opens: true,
+		bleed: true,
+		row: [{ name: 'wall', alt: 'A dark blue dining room wall hung to the ceiling with his framed paintings and figure drawings, more leaning below' }],
+	},
 	{
 		row: [
 			{
@@ -127,9 +133,5 @@ export const hang: { row: Piece[]; bleed?: boolean }[] = [
 			{ name: 'tattoo-two', alt: 'A second hand-drawn tattoo, of spirals, feathers and dark petals, on a forearm resting over beach sand' },
 			{ name: 'pillows', alt: 'Two white pillows drawn all over in marker, one in yellow herringbone, one in black circles and triangles' },
 		],
-	},
-	{
-		bleed: true,
-		row: [{ name: 'wall', alt: 'A dark blue dining room wall hung to the ceiling with his framed paintings and figure drawings, more leaning below' }],
 	},
 ];

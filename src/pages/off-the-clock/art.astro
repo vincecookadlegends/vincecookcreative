@@ -10,11 +10,11 @@ import { link } from '../../lib/link';
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/art/*.jpg', { eager: true });
 let n = 0;
 const rows = await Promise.all(
-	hang.map(async ({ row, bleed }) => {
-		const pieces = row.map((p) => ({ ...p, n: ++n, src: files[`../../assets/art/${p.name}.jpg`].default }));
+	hang.map(async ({ row, bleed, opens }) => {
+		const pieces = row.map((p) => ({ ...p, n: opens ? 0 : ++n, src: files[`../../assets/art/${p.name}.jpg`].default }));
 		const total = pieces.reduce((s, p) => s + p.src.width / p.src.height, 0);
 		return {
-			kind: bleed ? 'bleed' : pieces.length > 1 ? 'row' : 'one',
+			kind: opens ? 'bleed opens' : bleed ? 'bleed' : pieces.length > 1 ? 'row' : 'one',
 			pieces: await Promise.all(
 				pieces.map(async (p) => ({
 					...p,
@@ -57,10 +57,10 @@ const draft = import.meta.env.DEV;
 								widths={[480, 800, 1200, 1800, 2400].filter((w) => w <= p.src.width)}
 								sizes={`(min-width: 48rem) ${p.vw}vw, 92vw`}
 								quality={84}
-								loading={p.n === 1 ? 'eager' : 'lazy'}
+								loading={p.n < 2 ? 'eager' : 'lazy'}
 							/>
 						</a>
-						{(p.title || p.when || p.made || draft) && (
+						{(p.title || p.when || p.made || (draft && p.n > 0)) && (
 							<p class="card">
 								{draft && <span class="number">{p.n}</span>}
 								{p.title ? <strong>{p.title}</strong> : draft && <strong class="spot">Title to come</strong>}
@@ -106,7 +106,6 @@ const draft = import.meta.env.DEV;
 
 	.show {
 		overflow-x: clip;
-		padding-top: clamp(1.25rem, 4vw, 3.5rem);
 	}
 
 	.hang {
@@ -114,6 +113,7 @@ const draft = import.meta.env.DEV;
 		display: flex;
 		flex-wrap: wrap;
 		gap: clamp(4rem, 9vw, 8.5rem) var(--gap);
+		margin-top: 0;
 		padding-block: 0;
 		list-style: none;
 	}
