@@ -45,7 +45,7 @@ story:
         alt: ""
   - layout: shout
     shout: "\"Never, ever, ever.\""
-    after: "A brand that said it would never, ever, ever use an alien to sell cereal. It did take an autograph from Ozzy Osbourne to get it done."
+    after: "A brand said it would never,\u00a0ever,\u00a0ever make an alien a spokesperson for its breakfast cereal unless it got an autograph from Ozzy Osbourne. So we got an autograph from Ozzy\u00a0Osbourne."
   - layout: strip
     color: "#4b2a7b"
     label: "Miles on…"
