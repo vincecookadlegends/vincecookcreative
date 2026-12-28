@@ -80,7 +80,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   2026-12-23. Cut to the same canvas and feet as before, so
   `src/data/opener.json` and the chair's shadow still fit.
 - Pages: `/`, `/work/[slug]`, `/speaking`, `/ad-legends`, `/off-the-clock` (his own work: the lying-down film and mosaic),
-  `/off-the-clock/photography`, `/off-the-clock/art`, `/off-the-clock/design`, `/off-the-clock/lake-huyck` (his resort, as a story; it opens on a mosaic, never one lead photo, his note, 2026-12-27), `/about`, `/404`, plus redirects from every old Squarespace URL. The plan for the rest
+  `/off-the-clock/photography`, `/off-the-clock/art`, `/off-the-clock/design`, `/off-the-clock/lake-huyck` (his resort, as a story, called Camp Huyck in the menu, his ask, 2026-12-28; the business stays Lake Huyck Resort; it opens on a mosaic, never one lead photo, his note, 2026-12-27), `/about`, `/404`, plus redirects from every old Squarespace URL. The plan for the rest
   of Off the clock is in `docs/off-the-clock-plan.md`.
 - Both books on the Photography page turn their pages with `src/components/Book.astro`. The Army one (`Album.astro`) is the album he made for the generals: two pages
   at a time even on a phone, since its pictures cross the fold.
