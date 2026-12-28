@@ -23,14 +23,17 @@ const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role
 const path = sitePath(Astro.url.pathname).replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>
 	href === '/#work' ? path === '/' || path.startsWith('/work') : `${path}/`.startsWith(href);
+// Every Off the clock page has the black bar on top, the white ones too (his note, 2026-12-27).
+const off = path.startsWith('/off-the-clock');
 const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en" class:list={[{ night }]}>
+<html lang="en" class:list={[{ night, 'black-top': off && !night }]}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		{(night || off) && <meta name="theme-color" content="#0d0c0b" />}
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
@@ -54,7 +57,7 @@ const year = new Date().getFullYear();
 	<body>
 		<InkDefs />
 		<a class="skip visually-hidden" href="#main">Skip to content</a>
-		<header class:list={['site-header', tone]}>
+		<header class:list={['site-header', tone, { night: off }]}>
 			<div class="wrap bar-in">
 			<a class="name" href={link('/')}>{site.name}</a>
 			<nav aria-label="Main">
@@ -72,7 +75,7 @@ const year = new Date().getFullYear();
 			</nav>
 			</div>
 		</header>
-		{path.startsWith('/off-the-clock') && <OffMenu />}
+		{off && <OffMenu />}
 
 		<main id="main">
 			<slot />
@@ -132,6 +135,11 @@ const year = new Date().getFullYear();
 	.site-header {
 		position: relative;
 		z-index: 5;
+	}
+
+	.site-header.night {
+		background: var(--ground);
+		color: var(--ink);
 	}
 
 	.site-header.yellow {

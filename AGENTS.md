@@ -66,7 +66,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
 - Every film on the site must be Public on Vimeo with embedding set to "Anywhere" (all were, 2026-12-23). A new film returns 401 to curl but still plays: check it in a browser.
 - A `wall` block is a mosaic of square portraits around one line (AT&T). It only packs if the cells add up to 72; see `src/content.config.ts`.
 - Off the clock, Photography and Art are black pages (`night` on `Base.astro`; his call, 2026-12-27, after seeing both): black is for looking
-  at pictures. Design and Lake Huyck stay white, for the ink sketches and the rooms. Color them with the variables in `global.css`, never a fixed black or white.
+  at pictures. Design and Lake Huyck stay white, for the ink sketches and the rooms. The top bar is black on all five
+  (his note, 2026-12-27). Color them with the variables in `global.css`, never a fixed black or white.
 - Yellow is rationed: the home opener, and on a case page the one band that answers the can't, the band that opens every other page (`.opening` in `global.css`; his call, 2026-12-26), plus play buttons,
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
   Ad Legends opens on yellow too (his note, 2026-12-26, after a try in black): its eighteen Legends in bronze (his call: it ties to the Ad Legends site), with no gold

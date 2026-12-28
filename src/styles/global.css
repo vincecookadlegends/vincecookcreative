@@ -50,6 +50,15 @@ body {
 	flex-direction: column;
 }
 
+/* A white page under the black bar: black shows behind a phone's clock and battery too. */
+.black-top {
+	background: #0d0c0b;
+}
+
+.black-top body {
+	background: var(--ground);
+}
+
 main {
 	flex: 1;
 }
