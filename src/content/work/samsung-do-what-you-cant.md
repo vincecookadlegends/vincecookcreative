@@ -30,8 +30,8 @@ hero:
   src: ../../assets/work/samsung-do-what-you-cant/headset-trees.jpg
   alt: "An ostrich wearing a Samsung Gear VR headset in the desert"
   position: "27% 50%"
-turn: "Watch a company fly."
-lede: "Remember the exploding batteries? Samsung would have rather forgotten and put their head in the sand. **Do What You Can't** was the ambitious, ridiculous but simple idea we presented to help course correct their brand."
+turn: "Unless you make the\u00a0brand the\u00a0ostrich."
+lede: "Remember those exploding batteries? A good reason to tuck your head in the sand. **Do What You Can't** was the ambitious, ridiculous but simple idea we presented to help Samsung course correct."
 results:
   - figure: "7"
     label: "Cannes Lions"
