@@ -13,7 +13,7 @@ import { link } from '../../lib/link';
 import type { Node, Picture } from '../../lib/mosaic';
 import beachBefore from '../../assets/huyck/beach-before.jpg';
 import beachAfter from '../../assets/huyck/beach-after.jpg';
-import beachDawn from '../../assets/huyck/beach-dawn.jpg';
+import beachDay from '../../assets/huyck/mosaic/wildflowers.jpg';
 import boathouse from '../../assets/huyck/boathouse.jpg';
 import dockBefore from '../../assets/huyck/dock-before.jpg';
 import dockAfter from '../../assets/huyck/dock-after.jpg';
@@ -21,12 +21,21 @@ import mist from '../../assets/huyck/mist.jpg';
 import inside from '../../assets/huyck/inside.jpg';
 import nets from '../../assets/huyck/nets.jpg';
 import dogs from '../../assets/huyck/dogs.jpg';
+import jump from '../../assets/huyck/jump-wide.jpg';
+import canoe from '../../assets/huyck/canoe.jpg';
+import kayaks from '../../assets/huyck/kayaks.jpg';
 import campfire from '../../assets/huyck/campfire.jpg';
 import kayak from '../../assets/huyck/kayak.jpg';
 import printAd from '../../assets/huyck/print-ad.jpg';
 import winter from '../../assets/huyck/winter.jpg';
+import aFramePage from '../../assets/huyck/website/a-frame-page.jpg';
+import logCabinPage from '../../assets/huyck/website/log-cabin-page.jpg';
+import galleryPage from '../../assets/huyck/website/gallery-page.jpg';
+import handbookPage from '../../assets/huyck/website/handbook-page.jpg';
+import fishPoster from '../../assets/huyck/website/fish-poster.jpg';
+import lakeMap from '../../assets/huyck/website/lake-map.jpg';
 
-// The best of his resort site, right under the headline (his ask, 2026-12-26). None of them comes back further down the page.
+// The best of his resort site, right under the headline (his ask, 2026-12-26). Two come back further down, the jump and the beach (his ask, 2026-12-29).
 const best: Picture[] = [
 	{ name: 'sunset', alt: 'A curve of red chairs on the beach, the sky and the lake on fire at sunset' },
 	{ name: 'kayak-mist', alt: 'A yellow kayak tied to the dock on a still, misty lake at dawn' },
@@ -99,7 +108,7 @@ const chapters: Chapter[] = [
 			focus: '92% 100%',
 		},
 		again: [
-			{ src: beachDawn, alt: 'The finished beach at dawn, with mist on the lake and benches along an L-shaped dock' },
+			{ src: beachDay, alt: 'The finished beach on a summer afternoon, purple wildflowers beside the L-shaped dock and big clouds over the lake' },
 			{ src: boathouse, alt: 'The sun deck boathouse lit up at twilight, with sofas under its roof and a rack of kayaks beside it' },
 		],
 	},
@@ -120,9 +129,15 @@ const seats = await Promise.all(
 		return { src, alt, full: await getImage({ src, width: src.width, quality: 86 }) };
 	}),
 );
-const camp: Shot[] = [
-	{ src: nets, alt: 'Three girls on the dock with nets, looking into the lily pads' },
-	{ src: dogs, alt: 'Two dogs with their paws up on the side of a boat, watching the sun go down' },
+const camp: Shot[][] = [
+	[
+		{ src: nets, alt: 'Three girls on the dock with nets, looking into the lily pads' },
+		{ src: dogs, alt: 'Two dogs with their paws up on the side of a boat, watching the sun go down' },
+	],
+	[
+		{ src: canoe, alt: 'The A-frame in full summer, a red canoe hung over its doors and red chairs around the fire pit by the lake' },
+		{ src: kayaks, alt: 'Kayaks and paddleboards tied up along the dock, with crossed paddles, flip-flops and a mug of coffee on the bench' },
+	],
 ];
 // His logos and woodcuts (he confirmed on 2026-12-25 that he designed them).
 const art = import.meta.glob<{ default: ImageMetadata }>('../../assets/huyck/{badges,mugs,woodcuts}/*', { eager: true });
@@ -164,6 +179,21 @@ const woodcuts = from('woodcuts', [
 	['tv.jpg', 'Woodcut of a television'],
 	['wifi.jpg', 'Woodcut of a laptop with a wifi signal'],
 ]);
+// The resort's website in pictures (his ask, 2026-12-29): four of its pages, two by two, then the two posters from its handbook.
+const site: Shot[][] = [
+	[
+		{ src: logCabinPage, note: 'The log cabin', alt: 'The log cabin’s page: its great room under a wood ceiling, with antlers over the lake view' },
+		{ src: aFramePage, note: 'The A-frame', alt: 'The A-frame’s page: its living room in fall, gold leaves filling the tall windows' },
+	],
+	[
+		{ src: galleryPage, note: 'The gallery', alt: 'The photo gallery’s lake and outdoors pictures: the fire pit at dusk, mist on the dock, the boathouse and a water lily' },
+		{ src: handbookPage, note: 'The guest handbook', alt: 'The guest handbook’s page, with tabs from boats and rentals to the lake map, wildlife and fishing' },
+	],
+	[
+		{ src: fishPoster, note: 'What’s biting', alt: 'A poster of the fish of Huyck Lake: bluegill, rock bass, crappie, pickerel, long nose gar, large mouth bass, carp, bowfin, yellow perch and bullhead' },
+		{ src: lakeMap, note: 'How deep it gets', alt: 'A map of the lake with its depths down to 52 feet, its springs, the beach, and where to look for the beaver, the swans and the owls' },
+	],
+];
 const share = <T extends Shot>(list: T[]) => list.map((s) => ({ ...s, grow: s.src.width / s.src.height }));
 const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => w <= s.width);
 ---
@@ -241,25 +271,28 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 			<h2 class="display" id="camp">Camp is in&nbsp;session.</h2>
 			<p>“Play hard, eat lots of&nbsp;s’mores, see more stars, get deep sleep and&nbsp;have big dreams.” That’s from the&nbsp;welcome letter in the&nbsp;cabins.</p>
 		</div>
-		<div class="row">
-			{share(camp).map((s) => (
-				<figure style={`--grow:${s.grow}`}>
-					<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} />
-				</figure>
-			))}
-		</div>
-		<Image class="again" src={campfire} alt="A campfire outside the log cabin at night, porch lights on and clouds lit by the moon" widths={widths(campfire)} sizes="92vw" quality={84} />
+		<Image src={jump} alt="Two girls in mid-air, jumping off the dock into the lake while two friends watch" widths={widths(jump)} sizes="92vw" quality={84} />
+		{camp.map((pair) => (
+			<div class="row again">
+				{share(pair).map((s) => (
+					<figure style={`--grow:${s.grow}`}>
+						<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} />
+					</figure>
+				))}
+			</div>
+		))}
+		<Image class="again" src={campfire} alt="Family and friends around a campfire under tall trees, the lake’s far shore going blue at dusk" widths={widths(campfire)} sizes="92vw" quality={84} />
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="ad">
 		<div class="head pair-up">
 			<h2 class="display" id="ad">Then I&nbsp;built a&nbsp;website and&nbsp;shot&nbsp;it&nbsp;all.</h2>
 			<p>There’s a&nbsp;lot in&nbsp;there: a&nbsp;guest handbook, a&nbsp;local guide, a&nbsp;map of the&nbsp;lake with its depths and springs, a&nbsp;fishing chart, canoes and kayaks to&nbsp;rent, and <a href="https://lakehuyckresort.com">a&nbsp;place to&nbsp;book</a>.</p>
-			<p>The&nbsp;photographs are mine, here and in the&nbsp;ad. One morning in a&nbsp;kayak, the&nbsp;dog got the&nbsp;cover.</p>
+			<p>The&nbsp;photographs are mine, here and in the&nbsp;ad. One morning in a&nbsp;kayak, Maverick got the&nbsp;cover.</p>
 		</div>
 		<div class="row">
 			{share([
-				{ src: kayak, note: 'The shot', alt: 'A dog in the front of a yellow kayak, watching the sun come up through the mist' },
+				{ src: kayak, note: 'The shot', alt: 'Maverick the dog in the front of a yellow kayak, watching the sun come up through the mist' },
 				{ src: printAd, note: 'The ad', alt: 'The resort’s print ad, headed “Your tranquil escape is waiting.” over the photo of the dog in the kayak' },
 			]).map((s) => (
 				<figure style={`--grow:${s.grow}`}>
@@ -268,6 +301,16 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 				</figure>
 			))}
 		</div>
+		{site.map((pair) => (
+			<div class="row again">
+				{share(pair).map((s) => (
+					<figure style={`--grow:${s.grow}`}>
+						<Image class="page" src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 46vw, 92vw" quality={86} />
+						<figcaption>{s.note}</figcaption>
+					</figure>
+				))}
+			</div>
+		))}
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="badges">
@@ -337,6 +380,11 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 	.row img,
 	.bleed {
 		width: 100%;
+	}
+
+	/* The site's own pages are nearly white, so a hairline gives them an edge. */
+	.page {
+		box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14);
 	}
 
 	.again {
