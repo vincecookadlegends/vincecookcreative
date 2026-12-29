@@ -180,7 +180,7 @@ None of this holds up moving the domain.
 His resort as a story of its own at `/off-the-clock/lake-huyck/`: in his words, "how I created a dream lake cabin resort (from my childhood
 memories of being an Eagle Scout, traveling to national parks, and wanting to recreate that experience for families and guests)". The
 shoreline, docks, deck and yard before and after, then camp life, then the marketing. "All those photographs are mine", he said, so
-"Built it. Then shot it." leads into the print ad. The rooms stay on the Design page and the two link to each other.
+"Then I built a website and shot it all." (his words, 2026-12-29), with what the site holds, leads into the print ad. The rooms stay on the Design page and the two link to each other.
 Left out: the retouched beach pictures ("beach add", "adjusted") and the old listing photos. He designed the logos and woodcut icons
 (confirmed 2026-12-25: "Yes, credit me"), so they follow the ad: the logos as badges, six on mugs, then the woodcuts.
 
