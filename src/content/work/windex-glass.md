@@ -17,8 +17,8 @@ hero:
 turn: "Millions of them did."
 lede: "Shot entirely through glass surfaces and built on an insight of how they quietly intersect our lives, it was the perfect recipe for **Windex** to relaunch its brand."
 results:
-  - figure: "Millions"
-    label: "of views in less than a week"
+  - figure: "Google"
+    label: "recorded millions of views in less than a week"
 story:
   - layout: film
     title: "A life, seen through glass."
