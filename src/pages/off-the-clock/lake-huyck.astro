@@ -32,11 +32,11 @@ const best: Picture[] = [
 	{ name: 'kayak-mist', alt: 'A yellow kayak tied to the dock on a still, misty lake at dawn' },
 	{ name: 'lilies', alt: 'Five white water lilies open on dark water' },
 	{ name: 'a-frame', alt: 'The A-frame glowing at dusk among tall trees, string lights along its deck and stairs' },
-	{ name: 'fall', alt: 'Red chairs around the fire pit, the far shore of the lake in full fall color' },
+	{ name: 'fall', alt: 'Tall maples in orange and gold framing the lake, a curve of red chairs on the leaf-covered beach below' },
 	{ name: 'stove', alt: 'A leather butterfly chair with a wool blanket beside a lit wood stove' },
 	{ name: 'jump', alt: 'Two girls in mid-air, jumping off the dock into the lake while friends watch' },
 	{ name: 'raccoon', alt: 'A pillow with a raccoon’s face on a bed in the loft' },
-	{ name: 'bunks', alt: 'The bunk room, with a bear and a rabbit on the pillows and a patterned blanket' },
+	{ name: 'master-suite', alt: 'The log cabin’s master suite, dark green walls over wood paneling, a striped wool blanket on the bed and glass doors to the porch' },
 	{ name: 'lantern', alt: 'An oil lantern lit on a slab table, a painted paddle leaning in the corner' },
 	{ name: 'log-cabin', alt: 'The log cabin’s great room under its wood-paneled ceiling, from the leather sofa to the kitchen' },
 	{ name: 'reflection', alt: 'A whole sky of small clouds mirrored in the lake, the far shore just turning to fall' },
@@ -50,7 +50,7 @@ const wide: Node = {
 	col: [
 		{ row: ['a-frame', { col: ['kayak-mist', 'lantern'] }, 'log-cabin', { col: ['lilies', 'raccoon'] }] },
 		{ row: ['jump', 'stove', 'reflection'] },
-		{ row: [{ col: ['bunks', 'sunset'] }, 'fall', 'from-the-water'] },
+		{ row: [{ col: ['master-suite', 'sunset'] }, 'fall', 'from-the-water'] },
 		{ row: ['wildflowers', 'a-frame-stove', 'stars'] },
 	],
 };
@@ -60,7 +60,7 @@ const narrow: Node = {
 		{ row: ['log-cabin', 'jump'] },
 		{ row: [{ col: ['raccoon', 'lilies'] }, 'reflection'] },
 		{ row: ['from-the-water', 'stove'] },
-		{ row: ['fall', { col: ['bunks', 'sunset'] }] },
+		{ row: ['fall', { col: ['master-suite', 'sunset'] }] },
 		{ row: ['wildflowers', 'a-frame-stove', 'stars'] },
 	],
 };
