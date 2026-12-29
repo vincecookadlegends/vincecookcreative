@@ -129,15 +129,18 @@ const seats = await Promise.all(
 		return { src, alt, full: await getImage({ src, width: src.width, quality: 86 }) };
 	}),
 );
+// Row by row, from the top. A picture alone in its row runs the full width.
 const camp: Shot[][] = [
 	[
 		{ src: nets, alt: 'Three girls on the dock with nets, looking into the lily pads' },
 		{ src: dogs, alt: 'Two dogs with their paws up on the side of a boat, watching the sun go down' },
 	],
+	[{ src: jump, alt: 'Two girls in mid-air, jumping off the dock into the lake while two friends watch' }],
 	[
 		{ src: canoe, alt: 'The A-frame in full summer, a red canoe hung over its doors and red chairs around the fire pit by the lake' },
 		{ src: kayaks, alt: 'Kayaks and paddleboards tied up along the dock, with crossed paddles, flip-flops and a mug of coffee on the bench' },
 	],
+	[{ src: campfire, alt: 'Family and friends around a campfire under tall trees, the lake’s far shore going blue at dusk' }],
 ];
 // His logos and woodcuts (he confirmed on 2026-12-25 that he designed them).
 const art = import.meta.glob<{ default: ImageMetadata }>('../../assets/huyck/{badges,mugs,woodcuts}/*', { eager: true });
@@ -271,17 +274,15 @@ const widths = (s: ImageMetadata) => [480, 800, 1200, 1800, 2600].filter((w) => 
 			<h2 class="display" id="camp">Camp is in&nbsp;session.</h2>
 			<p>“Play hard, eat lots of&nbsp;s’mores, see more stars, get deep sleep and&nbsp;have big dreams.” That’s from the&nbsp;welcome letter in the&nbsp;cabins.</p>
 		</div>
-		<Image src={jump} alt="Two girls in mid-air, jumping off the dock into the lake while two friends watch" widths={widths(jump)} sizes="92vw" quality={84} />
-		{camp.map((pair) => (
-			<div class="row again">
-				{share(pair).map((s) => (
+		{camp.map((row, i) => (
+			<div class:list={['row', { again: i > 0 }]}>
+				{share(row).map((s) => (
 					<figure style={`--grow:${s.grow}`}>
-						<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes="(min-width: 48rem) 60vw, 92vw" quality={84} />
+						<Image src={s.src} alt={s.alt} widths={widths(s.src)} sizes={row.length > 1 ? '(min-width: 48rem) 60vw, 92vw' : '92vw'} quality={84} />
 					</figure>
 				))}
 			</div>
 		))}
-		<Image class="again" src={campfire} alt="Family and friends around a campfire under tall trees, the lake’s far shore going blue at dusk" widths={widths(campfire)} sizes="92vw" quality={84} />
 	</section>
 
 	<section class="chapter wrap" aria-labelledby="ad">
