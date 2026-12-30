@@ -7,10 +7,6 @@ import Laurel from '../components/Laurel.astro';
 import { getWall, stillFor, brandOf } from '../lib/work';
 import { curly, head } from '../lib/typeset';
 import { link } from '../lib/link';
-import cannes from '../assets/lying-down/cannes.jpg';
-import bridge from '../assets/lying-down/brooklyn-bridge.jpg';
-import eye from '../assets/lying-down/dallas-eye.jpg';
-import diner from '../assets/lying-down/milwaukee-diner.jpg';
 
 const wall = await getWall();
 
@@ -95,20 +91,6 @@ const shows: [string, string, number, number][] = [
 			})
 		}
 	</section>
-
-	<a class="off" href={link('/off-the-clock/')}>
-		<div class="strip">
-			{
-				[cannes, bridge, diner, eye].map((src) => (
-					<Image src={src} alt="" widths={[320, 480, 800]} sizes="(min-width: 50rem) 25vw, 50vw" quality={80} />
-				))
-			}
-		</div>
-		<div class="line pair-up wrap">
-			<h2 class="display">You can’t lie down on the job.</h2>
-			<p>What I make off the clock: eleven years of lying down around the&nbsp;world, and my&nbsp;photography.</p>
-		</div>
-	</a>
 </Base>
 
 <style>
@@ -255,51 +237,6 @@ const shows: [string, string, number, number][] = [
 		color: var(--ink);
 	}
 
-	/* Off the clock: one band under the work, edge to edge. */
-	.off {
-		display: block;
-		margin-top: clamp(2.5rem, 5vw, 4.5rem);
-		text-decoration: none;
-	}
-
-	/* The bold rule that opens a new section, between the work and the lying-down pictures (his note, 2026-12-27). */
-	.off::before {
-		content: '';
-		display: block;
-		width: calc(min(100%, 100rem) - 2 * var(--gutter));
-		height: 5px;
-		margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
-		background: var(--ink);
-	}
-
-	.strip {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 4px;
-	}
-
-	.strip img {
-		width: 100%;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-	}
-
-	.line {
-		padding-top: clamp(1.4rem, 2.5vw, 2.25rem);
-	}
-
-	.line h2 {
-		font-size: clamp(2.1rem, 4.4vw, 4.2rem);
-		text-decoration: underline 0.06em transparent;
-		text-underline-offset: 0.12em;
-		transition: text-decoration-color 0.15s;
-	}
-
-	.off:hover h2,
-	.off:focus-visible h2 {
-		text-decoration-color: currentColor;
-	}
-
 	@media (max-width: 56rem) {
 		.shows img {
 			height: calc(var(--h, 2) * 0.72rem);
@@ -318,10 +255,6 @@ const shows: [string, string, number, number][] = [
 	}
 
 	@media (max-width: 50rem) {
-		.strip {
-			grid-template-columns: 1fr 1fr;
-		}
-
 		.wall {
 			grid-template-columns: 1fr;
 			gap: 2.75rem;

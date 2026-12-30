@@ -38,7 +38,7 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   (`src/components/Opener.astro`; one composition for desktop, a stacked one for phones). The
   award show logos sign it off on the same yellow. Then, on white, a wall of tiles, each with the client's name big and white over its still, the
   "You can't …" line and its top award. Order is `wallOrder` in `src/lib/work.ts`. Client names stay in type,
-  not logos (his call).
+  not logos (his call). The page ends on that wall: nothing about Off the clock under it (his call, 2026-12-30).
 - Type is Poppins everywhere, in sentence case; `.display` (ExtraBold, tight) is the big type. The opener's
   headline alone is Samsung Sharp Sans Bold, thickened, kept as drawn shapes in `src/data/opener.json`. It stays:
   Vince's decision, 2026-12-23, after more than ten years of using this lettering. Keep it as drawn shapes and never
