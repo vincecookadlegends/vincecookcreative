@@ -12,7 +12,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/lying-d
 const load = (shots: Shot[]) => Promise.all(
 	shots.map(async (s) => {
 		const src = files[`../../assets/lying-down/${s.slug}.jpg`].default;
-		const full = await getImage({ src, width: Math.min(1800, src.width), quality: 80 });
+		const full = await getImage({ src, width: Math.min(1440, src.width), quality: 74 });
 		return { ...s, src, full, alt: `Vince lying ${s.alt}` };
 	}),
 );
@@ -38,7 +38,7 @@ const more = await load(data.more as Shot[]);
 	</div>
 
 	<div class="intro pair-up wrap">
-		<h2 class="display">Eleven years. Ten&nbsp;countries. One&nbsp;position.</h2>
+		<h2 class="display">Eleven years. Twenty&nbsp;countries. <br />One&nbsp;position.</h2>
 		<p>
 			Wherever I&nbsp;go, I&nbsp;find the&nbsp;spot and lie down. No&nbsp;client, no&nbsp;brief. I&nbsp;hold still and let the&nbsp;world do
 			the&nbsp;work.
@@ -56,9 +56,9 @@ const more = await load(data.more as Shot[]);
 									<Image
 										src={s.src}
 										alt={s.alt}
-										widths={s.size === 'big' ? [480, 800, 1200] : [320, 480, 800]}
+										widths={s.size === 'big' ? [480, 800, 1200] : [320, 640]}
 										sizes={s.size === 'big' ? '(min-width: 48rem) 33vw, 100vw' : '(min-width: 48rem) 17vw, 50vw'}
-										quality={78}
+										quality={72}
 									/>
 									<span class="where" aria-hidden="true">
 										{s.place}, {s.year}
