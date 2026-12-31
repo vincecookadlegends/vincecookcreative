@@ -17,9 +17,9 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
 - `public/share.jpg` is the picture a shared link shows: the home opener without its menu. Remake it when the opener's words change.
 - His title at Ad Legends and the Academy is Chief Creative Officer, never creative director (his correction, 2026-12-31). Titles from
   earlier jobs stay as they were.
-- The Ad Legends logo is the open crest, `src/assets/ad-legends/logo.png`: crown, laurels, face and lettering, with nothing around them. It is the
-  only one to use, here or anywhere else (his rule, 2026-12-31). The version with the gold foil seal around its edge is retired, and so is the
-  crown on its own. The crest is gold with clear gaps, so it goes on black.
+- The Ad Legends logo is the foil crest, `src/assets/ad-legends/logo.png`: the crest on its black shape with the textured gold foil edge all the
+  way around. It is the only one to use, here or anywhere else (his rule, 2026-12-31), and the Academy's crest carries the same foil. The version
+  without the foil is banned: "Never ever use that other one anymore." Never take the foil off, and never use the crown on its own.
 - Films stay on Vimeo and are embedded. The one exception is Ad Legends' own campaign films, which live on its YouTube channel: a `film` or `reel` picture
   takes `youtube` instead of `vimeo`, and still loads only on play.
 - Styles and scripts are built into each page (`astro.config.mjs`), never separate files: a browser holding an older
