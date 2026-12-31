@@ -14,7 +14,9 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
   Build internal links with `link()` from `src/lib/link.ts`, never a bare `/path`.
   The domain is registered at Squarespace and must keep renewing there. Its DNS there points at GitHub; leave the
   mail records (GoDaddy) alone. The old Squarespace site is paid until about 2027-09-27 as a fallback.
-- `public/share.jpg` is the picture a shared link shows: the home opener without its menu.
+- `public/share.jpg` is the picture a shared link shows: the home opener without its menu. Remake it when the opener's words change.
+- His title at Ad Legends and the Academy is Chief Creative Officer, never creative director (his correction, 2026-12-31). Titles from
+  earlier jobs stay as they were.
 - Films stay on Vimeo and are embedded. The one exception is Ad Legends' own campaign films, which live on its YouTube channel: a `film` or `reel` picture
   takes `youtube` instead of `vimeo`, and still loads only on play.
 - Styles and scripts are built into each page (`astro.config.mjs`), never separate files: a browser holding an older
@@ -39,7 +41,9 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   (`src/components/Opener.astro`; one composition for desktop, a stacked one for phones). The
   award show logos sign it off on the same yellow. Then, on white, a wall of tiles, each with the client's name big and white over its still, the
   "You can't …" line and its top award. Order is `wallOrder` in `src/lib/work.ts`.
-  Ad Legends comes first, as the one full-width tile, above Samsung (his ask, 2026-12-30: "the very first thing that we see"). Client names stay in type,
+  Ad Legends comes first, as the one full-width tile, above Samsung (his ask, 2026-12-30: "the very first thing that we see"). That tile
+  is the Legends' portraits, not the founders' photo (his call, 2026-12-31): `src/components/LegendsTile.astro`, faces matched in size by
+  `scripts/legend-tiles.mjs`, names in yellow, agencies under them. Client names stay in type,
   not logos (his call). The page ends on that wall: nothing about Off the clock under it (his call, 2026-12-30).
 - Type is Poppins everywhere, in sentence case; `.display` (ExtraBold, tight) is the big type. The opener's
   headline alone is Samsung Sharp Sans Bold, thickened, kept as drawn shapes in `src/data/opener.json`. It stays:

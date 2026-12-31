@@ -6,7 +6,7 @@ stillFocus: "50% 50%"
 year: 2025
 client: "Ad Legends"
 project: "The AI ad agency"
-role: "Co-founder, co-chief creative officer"
+role: "Co-founder, Chief Creative Officer"
 summary: "Vince Cook co-founded Ad Legends: an AI ad agency built on the judgment of advertising's legends, so any business can have a great one in its pocket."
 visit:
   href: "https://www.adlegends.ai/"

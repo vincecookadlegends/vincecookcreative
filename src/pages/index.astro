@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Opener from '../components/Opener.astro';
 import Laurel from '../components/Laurel.astro';
+import LegendsTile from '../components/LegendsTile.astro';
 import { getWall, stillFor, brandOf } from '../lib/work';
 import { curly, head } from '../lib/typeset';
 import { link } from '../lib/link';
@@ -70,13 +71,14 @@ const shows: [string, string, number, number][] = [
 				return (
 					<a class:list={['tile', { lead, wide }]} href={link(`/work/${w.id}/`)}>
 						<div class:list={['pic', { empty: !still }]}>
-							{still && (
+							{lead && <LegendsTile />}
+							{!lead && still && (
 								<Image
 									src={still}
 									alt=""
 									style={w.data.stillFocus && `object-position: ${w.data.stillFocus}`}
-									widths={lead ? [480, 800, 1200, 1800, 2400] : [480, 800, 1200, 1800]}
-									sizes={lead ? '94vw' : wide ? '(min-width: 50rem) 62vw, 100vw' : '(min-width: 50rem) 30vw, 100vw'}
+									widths={[480, 800, 1200, 1800]}
+									sizes={wide ? '(min-width: 50rem) 62vw, 100vw' : '(min-width: 50rem) 30vw, 100vw'}
 									loading={i < 2 ? 'eager' : 'lazy'}
 								/>
 							)}
@@ -184,8 +186,14 @@ const shows: [string, string, number, number][] = [
 		aspect-ratio: 16 / 8.4;
 	}
 
+	/* The Legends set the tile's height; its name sits under them, never over a face. */
 	.tile.lead .pic {
-		aspect-ratio: 2 / 1;
+		aspect-ratio: auto;
+		background: #050403;
+	}
+
+	.tile.lead .pic::after {
+		content: none;
 	}
 
 	.pic img {
@@ -224,8 +232,9 @@ const shows: [string, string, number, number][] = [
 	}
 
 	.tile.lead .name {
-		left: 2vw;
-		bottom: 1.5vw;
+		position: static;
+		display: block;
+		padding: 1.6vw 2vw 2.2vw;
 		font-size: clamp(2.6rem, 9.5vw, 10.5rem);
 	}
 
@@ -287,7 +296,6 @@ const shows: [string, string, number, number][] = [
 			grid-column: auto;
 		}
 
-		.tile.lead .pic,
 		.tile.wide .pic {
 			aspect-ratio: 4 / 3;
 		}
@@ -297,6 +305,10 @@ const shows: [string, string, number, number][] = [
 			left: 1rem;
 			bottom: 0.7rem;
 			font-size: clamp(1.7rem, 8.6vw, 3.1rem);
+		}
+
+		.tile.lead .name {
+			padding: 0.9rem 1rem 1rem;
 		}
 	}
 </style>
