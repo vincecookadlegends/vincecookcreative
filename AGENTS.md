@@ -17,6 +17,9 @@ repo's rules, design system (Brass Hour), PR gates or merge lanes apply here.
 - `public/share.jpg` is the picture a shared link shows: the home opener without its menu. Remake it when the opener's words change.
 - His title at Ad Legends and the Academy is Chief Creative Officer, never creative director (his correction, 2026-12-31). Titles from
   earlier jobs stay as they were.
+- The Ad Legends logo is the open crest, `src/assets/ad-legends/logo.png`: crown, laurels, face and lettering, with nothing around them. It is the
+  only one to use, here or anywhere else (his rule, 2026-12-31). The version with the gold foil seal around its edge is retired, and so is the
+  crown on its own. The crest is gold with clear gaps, so it goes on black.
 - Films stay on Vimeo and are embedded. The one exception is Ad Legends' own campaign films, which live on its YouTube channel: a `film` or `reel` picture
   takes `youtube` instead of `vimeo`, and still loads only on play.
 - Styles and scripts are built into each page (`astro.config.mjs`), never separate files: a browser holding an older
@@ -43,8 +46,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   "You can't …" line and its top award. Order is `wallOrder` in `src/lib/work.ts`.
   Ad Legends comes first, as the one full-width tile, above Samsung (his ask, 2026-12-30: "the very first thing that we see"). That tile
   is the Legends' portraits, not the founders' photo (his call, 2026-12-31): `src/components/LegendsTile.astro`, faces matched in size by
-  `scripts/legend-tiles.mjs`, names in yellow, agencies under them. Client names stay in type,
-  not logos (his call). The page ends on that wall: nothing about Off the clock under it (his call, 2026-12-30).
+  `scripts/legend-tiles.mjs`, names in yellow, agencies under them on a computer, and the crest
+  in the middle in place of the big white name (his ask, 2026-12-31). Client names stay in type, not logos (his call). The page ends on that wall: nothing about Off the clock under it (his call, 2026-12-30).
 - Type is Poppins everywhere, in sentence case; `.display` (ExtraBold, tight) is the big type. The opener's
   headline alone is Samsung Sharp Sans Bold, thickened, kept as drawn shapes in `src/data/opener.json`. It stays:
   Vince's decision, 2026-12-23, after more than ten years of using this lettering. Keep it as drawn shapes and never
