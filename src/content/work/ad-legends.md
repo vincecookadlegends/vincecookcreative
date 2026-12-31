@@ -99,7 +99,7 @@ story:
       - "Ad Legends makes the ads. The Academy makes the people who make them."
     pictures:
       - src: ../../assets/ad-legends/logo-academy.png
-        alt: "The Ad Legends Academy crest: the Ad Legends crest in a mortarboard"
+        alt: "The Ad Legends Academy crest: the gold foil Ad Legends crest in a graduation cap"
   - layout: film
     vimeo: "1257132470"
     title: "Legends aren't born. They're taught."
