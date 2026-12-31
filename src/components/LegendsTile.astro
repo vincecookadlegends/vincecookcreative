@@ -13,13 +13,13 @@ const face = (name: string) => files[`../assets/ad-legends/tile/${name.toLowerCa
 ---
 
 <span class="faces" aria-hidden="true">
-	<Image class="crest" src={crest} alt="" widths={[320, 640, 1000]} sizes="(min-width: 40rem) 24vw, 45vw" loading="eager" />
+	<Image class="crest" src={crest} alt="" widths={[320, 640, 1000]} sizes="(min-width: 40rem) 19vw, 45vw" loading="eager" />
 	{
 		legends.map((p) => {
 			const [first, last] = p.name.split(' ');
 			return (
 				<span class="one">
-					<Image src={face(p.name)} alt="" widths={[160, 320]} sizes="(min-width: 40rem) 12vw, 19vw" loading="eager" />
+					<Image src={face(p.name)} alt="" widths={[160, 320]} sizes="(min-width: 40rem) 13vw, 19vw" loading="eager" />
 					<span class="who">
 						{first} <span>{last}</span>
 					</span>
@@ -31,8 +31,8 @@ const face = (name: string) => files[`../assets/ad-legends/tile/${name.toLowerCa
 </span>
 
 <style>
-	/* Everyone spans two half columns, so the short rows sit centered. On a phone: 5, 4, the crest, 4, 4. Wider: three on
-	   each side of the crest, twice, then 5 underneath. */
+	/* The faces close in around the crest, which stays small enough not to push them apart (his note, 2026-12-31). On a phone:
+	   5, then two rows with one on each side of the crest, then 4 and 4. Wider: three on each side of it, twice, then 5. */
 	.faces {
 		display: grid;
 		grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -46,7 +46,15 @@ const face = (name: string) => files[`../assets/ad-legends/tile/${name.toLowerCa
 	}
 
 	/* The crest comes first in the markup, so face n is child n + 1. */
-	.one:is(:nth-child(7), :nth-child(11), :nth-child(15)) {
+	.one:is(:nth-child(7), :nth-child(9)) {
+		grid-column: 1 / span 2;
+	}
+
+	.one:is(:nth-child(8), :nth-child(10)) {
+		grid-column: 9 / span 2;
+	}
+
+	.one:is(:nth-child(11), :nth-child(15)) {
 		grid-column: 2 / span 2;
 	}
 
@@ -57,10 +65,11 @@ const face = (name: string) => files[`../assets/ad-legends/tile/${name.toLowerCa
 	}
 
 	.faces .crest {
-		grid-row: 3;
+		grid-row: 2 / span 2;
 		grid-column: 3 / span 6;
-		width: 78%;
-		margin: 0.4rem auto 0.6rem;
+		align-self: center;
+		width: 72%;
+		margin: 0 auto;
 	}
 
 	.who,
@@ -86,25 +95,23 @@ const face = (name: string) => files[`../assets/ad-legends/tile/${name.toLowerCa
 
 	@media (min-width: 40rem) {
 		.faces {
-			grid-template-columns: repeat(16, minmax(0, 1fr));
+			grid-template-columns: repeat(30, minmax(0, 1fr));
 			row-gap: clamp(1rem, 1.8vw, 2rem);
 			padding: 2vw 1.4vw 2.4vw;
 		}
 
-		.one:is(:nth-child(7), :nth-child(11), :nth-child(15)) {
-			grid-column: span 2;
+		.one:nth-child(n) {
+			grid-column: span 4;
 		}
 
 		.one:nth-child(14) {
-			grid-column: 4 / span 2;
+			grid-column: 6 / span 4;
 		}
 
 		.faces .crest {
 			grid-row: 1 / span 2;
-			grid-column: 7 / span 4;
-			align-self: center;
-			width: 88%;
-			margin: 0 auto;
+			grid-column: 13 / span 6;
+			width: 94%;
 		}
 
 		.who {
