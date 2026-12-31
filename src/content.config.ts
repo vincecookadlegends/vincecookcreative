@@ -21,12 +21,18 @@ const picture = (image: () => z.ZodTypeAny) =>
 //   bleed:   one picture, full width, with the words laid over it.
 //   roster:  a gallery of the Ad Legends portraits (`roster`: legends or faculty), with a line over it. The Legends sit on the
 //            turn's yellow; the faculty carries on the dark band of the film before it.
+//   company: a new company opens inside the story (the Ad Legends Academy). The case's own way out (`visit`) comes just before
+//            it, so the first company is finished; then its name huge on the dark, its crest (the picture) and one line.
 //   pair:    two pictures side by side at one height, with the words under them (`apart: false` overlaps them).
 // In text, **two stars** around words set them bold.
 const block = (image: () => z.ZodTypeAny) =>
 	z.object({
-		layout: z.enum(['film', 'flow', 'shout', 'strip', 'reel', 'stagger', 'wall', 'bleed', 'pair', 'roster']),
+		layout: z.enum(['film', 'flow', 'shout', 'strip', 'reel', 'stagger', 'wall', 'bleed', 'pair', 'roster', 'company']),
 		title: z.string().optional(),
+		/** A title that belongs to the chapter before it: set big, with no number and no place in the bar. */
+		within: z.boolean().default(false),
+		/** A way out to the real thing at the end of the block, for a company inside the story. */
+		visit: z.object({ href: z.url(), label: z.string() }).optional(),
 		/** The chapter's short name in the bar at the top, e.g. "The drop". */
 		short: z.string().optional(),
 		text: z.array(z.string()).default([]),

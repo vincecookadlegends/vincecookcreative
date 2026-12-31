@@ -58,9 +58,13 @@ const facts = [data.client, data.project, data.year].filter(Boolean);
 // Number the chapters: a block with a title starts one.
 let n = 0;
 const blocks = story.map((b) => {
-	const num = String(b.title ? ++n : n).padStart(2, '0');
-	return { ...b, n: b.title ? num : '', ch: n ? num : '' };
+	const starts = b.title && !b.within;
+	const num = String(starts ? ++n : n).padStart(2, '0');
+	return { ...b, n: starts ? num : '', ch: n ? num : '' };
 });
+// A company that opens inside the story comes after the case's own way out, not before it.
+const lastWordDown = (name: string) => name.replace(/ /g, '\u00a0').replace(/\u00a0(?=[^\u00a0]*$)/, ' ');
+const company = blocks.findIndex((b) => b.layout === 'company');
 const chapters = blocks.filter((b) => b.n);
 
 // Films a story doesn't play itself go in a band of their own.
@@ -100,8 +104,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		<span class="display who">{curly(brandOf(entry))}</span>
 		{
 			chapters.map((c) => (
-				<a href={`#c${c.n}`}>
-					<span class="cn">{c.n}</span> <span class="ct">{c.short ?? c.title}</span>
+				<a href={`#c${c.n}`} class:list={{ co: c.layout === 'company' }}>
+					<span class="cn">{c.layout === 'company' ? '+' : c.n}</span> <span class="ct">{c.short ?? c.title}</span>
 				</a>
 			))
 		}
@@ -179,12 +183,12 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		{
-			blocks.map((b) => {
+			blocks.map((b, i) => {
 				const id = b.n ? `c${b.n}` : undefined;
 				const ch = b.ch || undefined;
 				const head = b.title && (
-					<div class="chead rise">
-						<span class="num display">{b.n}</span>
+					<div class:list={['chead rise', { bare: !b.n }]}>
+						{b.n && <span class="num display">{b.n}</span>}
 						<h2>{headline(b.title)}</h2>
 					</div>
 				);
@@ -203,6 +207,28 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 						</figure>
 					);
 
+				if (b.layout === 'company') {
+					return (
+						<>
+							{i === company && data.visit && (
+								<section class="go">
+									<p class="display">{headline(data.visit.line)}</p>
+									<p class="visit"><a href={data.visit.href}>{data.visit.label}<span aria-hidden="true">↗</span></a></p>
+								</section>
+							)}
+							<section class="blk dark company" id={id} data-ch={ch}>
+								<div class="co-in">
+									{p1 && <Image class="co-crest" src={p1.src} alt={p1.alt} widths={[320, 640, 920]} sizes="(min-width: 52rem) 26vw, 44vw" />}
+									<div class="co-copy">
+										{b.label && <p class="co-tag rise">{b.label}</p>}
+										<h2 class="co-name display">{lastWordDown(b.title!)}</h2>
+										<div class="co-text">{text}</div>
+									</div>
+								</div>
+							</section>
+						</>
+					);
+				}
 				if (b.layout === 'film') {
 					const film = b.youtube ? { youtube: b.youtube, vimeo: undefined, title: b.label } : filmFor(b.vimeo);
 					return (
@@ -331,6 +357,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 							<div class="people-in">
 								<Roster who={b.roster} />
 							</div>
+							{b.visit && <p class="visit light"><a href={b.visit.href}>{b.visit.label}<span aria-hidden="true">↗</span></a></p>}
 						</section>
 					);
 				}
@@ -441,7 +468,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		}
 
 		{
-			data.visit && (
+			data.visit && company < 0 && (
 				<section class="go">
 					<p class="display">{headline(data.visit.line)}</p>
 					<p class="visit"><a href={data.visit.href}>{data.visit.label}<span aria-hidden="true">↗</span></a></p>
@@ -790,6 +817,20 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		color: #141414;
 	}
 
+	.visit.light {
+		margin-top: 4vw;
+		padding: 0 var(--pad);
+	}
+
+	.visit.light a {
+		background: #f3ede2;
+		color: #141414;
+	}
+
+	.visit.light a:hover {
+		background: var(--yellow);
+	}
+
 	.go {
 		padding: 9vw var(--pad) 0;
 	}
@@ -989,6 +1030,65 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 	.dark .num {
 		color: var(--yellow);
+	}
+
+	/* A second company opens: the name as big as a client's, and its own crest. */
+	.company {
+		padding: 8vw 0 9vw;
+	}
+
+	.co-in {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 2vw;
+		align-items: center;
+		padding: 0 var(--pad);
+	}
+
+	.co-crest {
+		grid-column: 9 / -1;
+		grid-row: 1;
+		justify-self: end;
+		width: min(100%, 25vw);
+		height: auto;
+	}
+
+	.co-copy {
+		grid-column: 1 / 9;
+		grid-row: 1;
+	}
+
+	.co-tag {
+		margin: 0 0 2vw;
+		font-size: clamp(1.1rem, 1.55vw, 1.6rem);
+		font-weight: 700;
+		line-height: 1.3;
+		color: var(--yellow);
+	}
+
+	.co-name {
+		max-width: min-content;
+		margin: 0 0 0 -0.04em;
+		font-size: clamp(3.4rem, 10vw, 10.5rem);
+		line-height: 0.92;
+	}
+
+	.co-text {
+		max-width: 30ch;
+		margin-top: 3vw;
+		font-size: clamp(1.35rem, 2.3vw, 2.6rem);
+		font-weight: 600;
+		line-height: 1.22;
+		letter-spacing: -0.015em;
+	}
+
+	.co-text p {
+		margin: 0;
+		text-wrap: balance;
+	}
+
+	.chead.bare {
+		grid-template-columns: 1fr;
 	}
 
 	.turn + .dark {
@@ -1634,11 +1734,13 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	}
 
 	.dark + .next,
+	.faculty + .next,
 	.bleed + .next {
 		margin-top: 0;
 	}
 
-	.dark + .next {
+	.dark + .next,
+	.faculty + .next {
 		border-top: 1px solid rgb(255 255 255 / 0.25);
 	}
 
@@ -1914,6 +2016,36 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 
 		.film-wide {
 			padding: 0;
+		}
+
+		.company {
+			padding: 14vw 0 16vw;
+		}
+
+		.co-in {
+			display: block;
+		}
+
+		.co-crest {
+			display: block;
+			width: 44vw;
+			margin: 0 auto 9vw 0;
+		}
+
+		.co-tag {
+			margin-bottom: 4vw;
+		}
+
+		.co-name {
+			font-size: 15.6vw;
+		}
+
+		.co-text {
+			margin-top: 7vw;
+		}
+
+		.visit.light {
+			margin-top: 12vw;
 		}
 
 		.people.legends {

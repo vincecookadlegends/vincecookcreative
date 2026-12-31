@@ -88,11 +88,23 @@ story:
     pictures:
       - src: ../../assets/work/ad-legends/site.jpg
         alt: "The Ad Legends home page: Make your brand iconic"
+  - layout: shout
+    shout: "AI is the best tool this business has ever had."
+    after: "And the worst substitute for an idea."
+  - layout: company
+    title: "Ad Legends Academy"
+    short: "Academy"
+    label: "Then we started a second company."
+    text:
+      - "Ad Legends makes the ads. The Academy makes the people who make them."
+    pictures:
+      - src: ../../assets/ad-legends/logo-academy.png
+        alt: "The Ad Legends Academy crest: the Ad Legends crest in a mortarboard"
   - layout: film
     vimeo: "1257132470"
     title: "Legends aren't born. They're taught."
-    short: "The Academy"
-    label: "Ad Legends Academy"
+    within: true
+    label: "Why we built it"
     text:
       - "You used to learn this business by sitting next to a legend. Those seats are disappearing. So we saved you one."
       - "Rick Boyko and I built Ad Legends Academy so the next generation can learn from the people who built this business, in their own words. Students who finish earn Legend Certified, a credential with The Advertising Club of New York. We're working with universities on pilots for spring 2027."
@@ -102,9 +114,9 @@ story:
   - layout: roster
     roster: faculty
     label: "The faculty, and the master classes they teach"
-  - layout: shout
-    shout: "AI is the best tool this business has ever had."
-    after: "And the worst substitute for an idea."
+    visit:
+      href: "https://www.adlegendsacademy.com/"
+      label: "Visit the Academy"
 films:
   - vimeo: "1257132470"
     title: "Legends aren't born. They're taught. The Ad Legends Academy film."
