@@ -54,8 +54,9 @@ const last = (name: string) => name.slice(name.lastIndexOf(' ') + 1);
 		text-align: center;
 	}
 
+	/* Every Legend spans two half columns, so a short last row can sit centered: one of four, five of six, eight of nine. */
 	.legends li:nth-child(17) {
-		grid-column: 3 / span 2;
+		grid-column: 4 / span 2;
 	}
 
 	li :global(img) {
@@ -104,7 +105,7 @@ const last = (name: string) => name.slice(name.lastIndexOf(' ') + 1);
 
 	@media (min-width: 40rem) {
 		.roster {
-			grid-template-columns: repeat(6, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 			gap: 1.5rem 1rem;
 		}
 
@@ -112,9 +113,16 @@ const last = (name: string) => name.slice(name.lastIndexOf(' ') + 1);
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 
-		li,
-		.legends li:nth-child(17) {
+		.faculty li {
 			grid-column: auto;
+		}
+
+		.legends li:nth-child(17) {
+			grid-column: auto / span 2;
+		}
+
+		.legends li:nth-child(13) {
+			grid-column: 2 / span 2;
 		}
 
 		.name {
@@ -129,7 +137,15 @@ const last = (name: string) => name.slice(name.lastIndexOf(' ') + 1);
 
 	@media (min-width: 64rem) {
 		.legends {
-			grid-template-columns: repeat(9, minmax(0, 1fr));
+			grid-template-columns: repeat(18, minmax(0, 1fr));
+		}
+
+		.legends li:nth-child(13) {
+			grid-column: auto / span 2;
+		}
+
+		.legends li:nth-child(10) {
+			grid-column: 2 / span 2;
 		}
 
 		.faculty {

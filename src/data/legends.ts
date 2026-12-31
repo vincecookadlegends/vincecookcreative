@@ -7,7 +7,7 @@ export interface Person {
 }
 
 // The Legends, in the order Ad Legends shows them (his screenshot, 2026-12-26), with the agency and title adlegends.ai lists for
-// each (read the same day). Eighteen fills nine and six across; four across on a phone (his note), with the last two centered.
+// each (read the same day). Lee Clow is Academy faculty only, never a Legend here (his call, 2026-12-31). A short last row sits centered.
 // The portraits are Ad Legends' own bronze ones, 600 × 800, evened to one tone.
 export const legends: Person[] = [
 	{ name: 'Rick Boyko', firm: 'Ogilvy North America', role: 'Co-President, Chief Creative Officer' },
@@ -27,7 +27,6 @@ export const legends: Person[] = [
 	{ name: 'Steffan Postaer', firm: 'Leo Burnett', role: 'Executive Creative Director' },
 	{ name: 'Dave Metcalf', firm: 'Ogilvy', role: 'Executive Creative Director' },
 	{ name: 'Vince Cook', firm: 'BBDO', role: 'Executive Creative Director' },
-	{ name: 'Lee Clow', firm: 'TBWA\\Media Arts Lab', role: 'Chairman Emeritus' },
 ];
 
 // The Academy faculty and their master classes, as adlegends.ai/academy lists them (read 2026-12-21).

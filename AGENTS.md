@@ -74,8 +74,8 @@ The plan is in `docs/redesign-plan.md`: read it before building anything. In sho
   the progress line and chapter numbers on black. Everything else is black and white so the work brings the color.
   Ad Legends is a case like any other (`src/content/work/ad-legends.md`; his ask, 2026-12-30). Its yellow band answers the can't and runs on under the
   Legends in bronze (his call: it ties to the Ad Legends site), with no gold frames. The Legends and the Academy faculty are `roster` blocks
-  (`src/components/Roster.astro`, people in `src/data/legends.ts`), four across on a phone, with agency and title (or class) under each name, small
-  (his note, 2026-12-26). `visit` in a case file adds the button that opens the live thing, under the can't and again at the end.
+  (`src/components/Roster.astro`, people in `src/data/legends.ts`), four across on a phone, a short last row centered, with agency and title (or class) under each name, small
+  (his note, 2026-12-26). Lee Clow is Academy faculty only, not a Legend (his call, 2026-12-31). `visit` in a case file adds the button that opens the live thing, under the can't and again at the end.
 - Headlines on those opening bands run as big as the home page's (his note, 2026-12-26). Each line is a `<span>`; `--em` on the `h1` is the
   width of its longest line in ems (`--em-wide` from 48rem), and the type grows until that line fills the column. Change the words, measure again.
 - The seated photo in the opener (`src/assets/vince-cutout.png`) is the current one, supplied by Vince on
