@@ -36,8 +36,8 @@ story:
     short: "The purpose"
     label: "One Second, a bedtime story"
     text:
-      - "Great ads have always gone to whoever could afford a great agency. The bakery on the corner never got one."
-      - "We want to democratize advertising: give every business the big idea, and give the people who make the ads **their seconds back**. This film is for them."
+      - "Once upon a time, making ads was the best job in the world. Then came the meetings, the revisions and the same ad in every size. One second at a time, they took the nights and the weekends, too."
+      - "We built Ad Legends to democratize advertising: a big idea for every business, and time back for the people who make the ads. **Nobody should miss bedtime over a banner ad.**"
     pictures:
       - src: ../../assets/work/ad-legends/one-second-ad-man.jpg
         alt: ""
