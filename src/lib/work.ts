@@ -11,10 +11,12 @@ export async function getWork(): Promise<Work[]> {
 }
 
 /**
- * The order of the home wall: the best known work first, campaigns and single pieces mixed.
+ * The order of the home wall: Ad Legends leads, as the tile that runs the full width (his call with Dave, 2026-12-30: "you're
+ * burying the lead"), then the best known work, campaigns and single pieces mixed.
  * Anything not named here follows, in its usual order.
  */
 const wallOrder = [
+	'ad-legends',
 	'samsung-do-what-you-cant',
 	'mcdonalds-sundial',
 	'unitedhealthcare-our-song',

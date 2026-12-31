@@ -32,6 +32,8 @@ export default defineConfig({
 	vite: { build: { assetsInlineLimit: (file) => (/\.(astro|js|ts)\b/.test(file) ? true : undefined) } },
 	redirects: {
 		...legacy,
+		// Its own page until it became the first case (2026-12-30).
+		'/ad-legends': to('/work/ad-legends/'),
 		'/awards': to('/about/'),
 		'/home': to('/'),
 		'/vince-index': to('/'),

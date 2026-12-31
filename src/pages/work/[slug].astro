@@ -9,6 +9,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Film from '../../components/Film.astro';
+import Roster from '../../components/Roster.astro';
 import Laurel from '../../components/Laurel.astro';
 import { getWall, stillFor, brandOf, type Work } from '../../lib/work';
 import { curly, head as headline, inline } from '../../lib/typeset';
@@ -131,6 +132,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 				<div class="open-copy">
 					<p class="eyebrow">{facts.join(' · ')}</p>
 					<h1>{headline(data.cant)}</h1>
+					{data.visit && <p class="visit"><a href={data.visit.href}>{data.visit.label}<span aria-hidden="true">↗</span></a></p>}
 					{
 						data.awards.length > 0 && (
 							<ul class="awards" role="list" aria-label="Awards">
@@ -202,7 +204,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 					);
 
 				if (b.layout === 'film') {
-					const film = filmFor(b.vimeo);
+					const film = b.youtube ? { youtube: b.youtube, vimeo: undefined, title: b.label } : filmFor(b.vimeo);
 					return (
 						<section class="blk dark" id={id} data-ch={ch}>
 							{head}
@@ -210,6 +212,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 								<div class="film-wide reveal">
 									<Film
 										vimeo={film.vimeo}
+										youtube={b.youtube}
 										title={film.title}
 										posters={b.pictures}
 										poster={b.pictures.length ? undefined : stillFor(entry.id)}
@@ -308,9 +311,25 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 								</div>
 							)}
 							<div class="reel-grid">
-								{b.pictures.map((p) => p.vimeo && (
-									<Film vimeo={p.vimeo} title={p.alt} poster={p.src} caption={p.alt} shape="16 / 9" />
+								{b.pictures.map((p) => (p.vimeo || p.youtube) && (
+									<Film vimeo={p.vimeo} youtube={p.youtube} title={p.alt} poster={p.src} caption={p.alt} shape="16 / 9" />
 								))}
+							</div>
+						</section>
+					);
+				}
+				if (b.layout === 'roster' && b.roster) {
+					return (
+						<section class:list={['blk', 'people', b.roster]} id={id} data-ch={ch}>
+							{head}
+							{(text.length > 0 || b.label) && (
+								<div class="people-text">
+									{b.label && <p class="tag rise">{b.label}</p>}
+									{text}
+								</div>
+							)}
+							<div class="people-in">
+								<Roster who={b.roster} />
 							</div>
 						</section>
 					);
@@ -417,6 +436,15 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 							))}
 						</div>
 					)}
+				</section>
+			)
+		}
+
+		{
+			data.visit && (
+				<section class="go">
+					<p class="display">{headline(data.visit.line)}</p>
+					<p class="visit"><a href={data.visit.href}>{data.visit.label}<span aria-hidden="true">↗</span></a></p>
 				</section>
 			)
 		}
@@ -738,6 +766,41 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		color: var(--ink);
 	}
 
+	/* The way out to the real thing, for a case that is one (Ad Legends). */
+	.visit {
+		margin: 2rem 0 0;
+	}
+
+	.visit a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 3.25rem;
+		padding-inline: 1.6rem;
+		border-radius: 3.25rem;
+		background: #141414;
+		color: #fff;
+		font-weight: 600;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	.visit a:hover {
+		background: var(--yellow);
+		color: #141414;
+	}
+
+	.go {
+		padding: 9vw var(--pad) 0;
+	}
+
+	.go .display {
+		max-width: 12ch;
+		margin: 0;
+		font-size: clamp(2.6rem, 8vw, 9rem);
+		text-wrap: balance;
+	}
+
 	/* 2. The turn */
 	.turn {
 		display: grid;
@@ -983,6 +1046,47 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		padding: 3vw var(--pad) 0;
 	}
 
+	/* roster: the Legends on the turn's yellow, the faculty on the film's dark band */
+	.people-in {
+		padding: 0 var(--pad);
+	}
+
+	.people-text {
+		margin: -2vw 0 3.5vw;
+		padding: 0 var(--pad);
+		font-size: clamp(1.2rem, 1.8vw, 1.9rem);
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.people-text p {
+		margin: 0;
+	}
+
+	.people.legends {
+		padding: 3vw 0 6vw;
+		background: var(--yellow);
+		color: #000;
+	}
+
+	.people.faculty {
+		padding: 0 0 8vw;
+		background: var(--night);
+		color: #f3ede2;
+	}
+
+	.people.faculty .people-text {
+		margin-top: 0;
+	}
+
+	.people + .dark {
+		margin-top: 0;
+	}
+
+	.dark:has(+ .faculty) {
+		padding-bottom: 5vw;
+	}
+
 	/* flow: a big picture, then the words */
 	.flow-body {
 		/* Starts on column 3 of the page's twelve. */
@@ -1086,6 +1190,7 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 	.dark + .shout,
 	.strip + .shout,
 	.bleed + .shout,
+	.people + .shout,
 	.flow:is(.half, .ten, .full) + .shout:not([id]) {
 		padding-top: 7vw;
 	}
@@ -1802,6 +1907,22 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 			padding: 0;
 		}
 
+		.people.legends {
+			padding-block: 4vw 14vw;
+		}
+
+		.people.faculty {
+			padding-block: 0 16vw;
+		}
+
+		.people-text {
+			margin: -3vw 0 7vw;
+		}
+
+		.go {
+			padding-top: 18vw;
+		}
+
 		.film-note {
 			display: block;
 			padding-top: 7vw;
@@ -1824,7 +1945,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		.turn + .shout,
 		.dark + .shout,
 		.strip + .shout,
-		.bleed + .shout {
+		.bleed + .shout,
+		.people + .shout {
 			padding-top: 12vw;
 		}
 

@@ -4,9 +4,9 @@ import { z } from 'astro/zod';
 
 // A picture in a case study's story. Paths are relative to the case file, e.g.
 // ../../assets/work/<slug>/tote.jpg. `position` is a CSS object-position, for crops. `big` is a double tile in a wall.
-// `vimeo` makes the picture the poster of a film, in a reel or a flow.
+// `vimeo` makes the picture the poster of a film, in a reel or a flow; `youtube` does the same in a reel.
 const picture = (image: () => z.ZodTypeAny) =>
-	z.object({ src: image(), alt: z.string(), position: z.string().optional(), big: z.boolean().default(false), vimeo: z.string().optional() });
+	z.object({ src: image(), alt: z.string(), position: z.string().optional(), big: z.boolean().default(false), vimeo: z.string().optional(), youtube: z.string().optional() });
 
 // One block of a case study's story, laid out in one of a few ways. A block with a title starts a
 // new numbered chapter and shows in the chapter bar; one without carries on the chapter before it.
@@ -19,11 +19,13 @@ const picture = (image: () => z.ZodTypeAny) =>
 //   wall:    a full-width mosaic of square portraits around one line (`shout`). It packs into 12 columns, or 6 on a phone:
 //            the line takes 8 cells, a `big` picture 4 and the rest 1, and they must add up to 72. `label` describes it.
 //   bleed:   one picture, full width, with the words laid over it.
+//   roster:  a gallery of the Ad Legends portraits (`roster`: legends or faculty), with a line over it. The Legends sit on the
+//            turn's yellow; the faculty carries on the dark band of the film before it.
 //   pair:    two pictures side by side at one height, with the words under them (`apart: false` overlaps them).
 // In text, **two stars** around words set them bold.
 const block = (image: () => z.ZodTypeAny) =>
 	z.object({
-		layout: z.enum(['film', 'flow', 'shout', 'strip', 'reel', 'stagger', 'wall', 'bleed', 'pair']),
+		layout: z.enum(['film', 'flow', 'shout', 'strip', 'reel', 'stagger', 'wall', 'bleed', 'pair', 'roster']),
 		title: z.string().optional(),
 		/** The chapter's short name in the bar at the top, e.g. "The drop". */
 		short: z.string().optional(),
@@ -40,6 +42,10 @@ const block = (image: () => z.ZodTypeAny) =>
 		color: z.string().optional(),
 		/** For a film block: which of the case's films to play. The first, if left out. */
 		vimeo: z.string().optional(),
+		/** For a film block: a film on YouTube, for the Ad Legends films, which aren't on Vimeo. */
+		youtube: z.string().optional(),
+		/** For a roster: whose portraits. */
+		roster: z.enum(['legends', 'faculty']).optional(),
 		/** For a pair: side by side, so neither picture covers the other. */
 		apart: z.boolean().default(true),
 		pictures: z.array(picture(image)).default([]),
@@ -76,6 +82,8 @@ const work = defineCollection({
 		hero: picture(image).extend({ whole: z.boolean().default(false) }).optional(),
 		/** The answer to the can't, set big on a yellow band under the opener, e.g. "Yup, you can." */
 		turn: z.string().optional(),
+		/** A button to the real thing, in the opener and again before the next case. `line` is the big line over the second one. */
+		visit: z.object({ href: z.url(), label: z.string(), line: z.string() }).optional(),
 		/** The opening paragraph, set large beside the results. */
 		lede: z.string().optional(),
 		/** The case told in blocks. With a story, the Markdown body is not shown. */

@@ -21,8 +21,11 @@ interface Props {
 const { title, description = site.description, tone, night, short } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
 const path = sitePath(Astro.url.pathname).replace(/\/$/, '') || '/';
+// Ad Legends is a case like the others, with a menu item of its own: there, only that item is marked.
 const isCurrent = (href: string) =>
-	href === '/#work' ? path === '/' || path.startsWith('/work') : `${path}/`.startsWith(href);
+	href === '/#work'
+		? path === '/' || (path.startsWith('/work') && path !== '/work/ad-legends')
+		: `${path}/`.startsWith(href);
 // Every Off the clock page has the black bar on top, the white ones too (his note, 2026-12-27).
 const off = path.startsWith('/off-the-clock');
 const year = new Date().getFullYear();
