@@ -31,15 +31,15 @@ story:
     text:
       - "So we built an AI ad agency that thinks like them. Their thinking, their standards, their taste."
   - layout: film
-    youtube: "i-XI7_nzHcc"
+    youtube: "PbKHdib0GsE"
     title: "Great advertising, for everyone."
     short: "The purpose"
     label: "One Second, a bedtime story"
     text:
-      - "Great ads have always gone to whoever could afford a great agency. The bakery on the corner never got one. The mom with a small shop made her own, at midnight."
-      - "We want to democratize advertising: give every business the big idea, and give the people who run it **their seconds back**. This film is for them."
+      - "Great ads have always gone to whoever could afford a great agency. The bakery on the corner never got one."
+      - "We want to democratize advertising: give every business the big idea, and give the people who make the ads **their seconds back**. This film is for them."
     pictures:
-      - src: ../../assets/work/ad-legends/one-second-shop.jpg
+      - src: ../../assets/work/ad-legends/one-second-ad-man.jpg
         alt: ""
         position: "50% 50%"
   - layout: shout
@@ -71,9 +71,9 @@ story:
       - src: ../../assets/work/ad-legends/pigtails.jpg
         alt: "Where’s the idea? With Donna Weinheim"
         youtube: "ym21PiI03zY"
-      - src: ../../assets/work/ad-legends/one-second-ad-man.jpg
-        alt: "One Second, the ad man’s story"
-        youtube: "_-2SRGujbqQ"
+      - src: ../../assets/work/ad-legends/one-second-shop.jpg
+        alt: "One Second, the shop owner’s story"
+        youtube: "i-XI7_nzHcc"
   - layout: flow
     title: "I don't just creative direct it. I build it."
     short: "The build"
