@@ -1181,6 +1181,15 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		border-top: 1px solid #c9c9c9;
 	}
 
+	/* A press clipping after the portraits: room above it, and a frame, so a white page doesn't melt into this one. */
+	.people + .flow {
+		padding-top: 7vw;
+	}
+
+	.people + .flow .flow-pic img {
+		border: 1px solid #c9c9c9;
+	}
+
 	/* shout */
 	.shout {
 		padding-top: 2vw;
@@ -1946,7 +1955,8 @@ const nextStill = stillFor(next.id) ?? next.data.hero?.src;
 		.dark + .shout,
 		.strip + .shout,
 		.bleed + .shout,
-		.people + .shout {
+		.people + .shout,
+		.people + .flow {
 			padding-top: 12vw;
 		}
 

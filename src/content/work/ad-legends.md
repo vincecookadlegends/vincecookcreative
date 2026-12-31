@@ -30,6 +30,12 @@ story:
     short: "The Legends"
     text:
       - "So we built an AI ad agency that thinks like them. Their thinking, their standards, their taste."
+  - layout: flow
+    text:
+      - "**Ten months in, we were the lead story on Ad Age's front page.** They asked, “Is it a gimmick or a sign of where the industry is heading?” Good question. Keep scrolling."
+    pictures:
+      - src: ../../assets/work/ad-legends/press-ad-age.png
+        alt: "The Ad Age front page, October 21, 2025, led by the story: This AI platform helps you work with famous ad creatives—or at least their avatars"
   - layout: film
     youtube: "PbKHdib0GsE"
     title: "Great advertising, for everyone."
