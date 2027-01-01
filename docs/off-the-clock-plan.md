@@ -7,13 +7,14 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 
 - **The film** (`src/components/Flip.astro`), his idea, third version (2026-12-25): one man, many places. He asked for only "the ones that
   look like this in a line", pointing at the movie theater, the Oculus and a Paris street: wide, him small and flat on the middle line.
-  123 frames since 2026-12-31 (48 before; "a bigger, longer loop") in `public/flip/` (three digits, by year, theater last because it holds), two sizes; places and years in
+  120 frames (48 before 2026-12-31; "a bigger, longer loop") in `public/flip/` (three digits, by year, theater last because it holds), two sizes; places and years in
   `src/data/lying-down.json`. Each is cropped to 3:2 so he is about 21% of the width, centered, 76% of the way down. A photo joins only if it can do that
   while filling the frame: never tight, medium or upright, never stretched, never one he is hard to find in. The Oculus sits lower (no
-  more floor in the photo) and stays because it is one of his three. 240 ms a picture, so people can follow it; never under 170, which can set off a
+  more floor in the photo) and stays because it is one of his three. The Wheaton pool jump is in at his ask (2026-12-31): a little larger and
+  higher than the rest, because the photo has no more sky above him. 240 ms a picture, so people can follow it; never under 170, which can set off a
   seizure. The first version also held him still, but its pictures were different sizes and their edges showed in a pile, which he found odd.
   The second was a speed run of all 146, whole: "increasing size, widening, shortening". Sheets of what is in and out are in `upload/flip/` (not in git).
-- **Mosaic**: 506 pictures (148 until 2026-12-31, when he asked for all his Instagram lineups: "grab as many as you can, if not
+- **Mosaic**: 496 pictures (148 until 2026-12-31, when he asked for all his Instagram lineups: "grab as many as you can, if not
   all of them, after they're on there. I might pull some") in `src/assets/lying-down/`, same data file: he asked for all of them on 2026-12-24 ("Add them
   all and I'll cut later"). `wall` is the opening 43, picked and ordered by hand; `more` is the rest by year, behind the
   "See all" button, which counts them itself. The three from the Maldives open the page at his ask. Places come from his own Instagram tags
@@ -24,6 +25,8 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
 - **Flat or it's out** (his rule, 2026-12-24): only pictures where he is completely flat on his back, in the film and the
   mosaic. Nothing where he sits up, props up his head, bends his knees or turns over: it breaks the sequence. Nine came out
   that day, two of them because the person lying down looks like someone else. Hands up is fine, and so is lying on a slope.
+  Ten more came out on 2027-01-01, after he spotted one on the live page; four of those were in the film. Check a new picture
+  zoomed in on him: a lifted head does not show at thumbnail size.
 - He has said yes to all the people in his own photos, from 2026-12-23 on. "Twenty countries" counts the pictures on the page:
   adding or cutting one can change it.
 - **The opening** (2026-12-26, his idea): the can't on a yellow band, with Vince reflected in a glass of beer
