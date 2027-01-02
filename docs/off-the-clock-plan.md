@@ -14,7 +14,7 @@ Army) are built, linked from the menu and the home page. 180° opens Photography
   higher than the rest, because the photo has no more sky above him. 240 ms a picture, so people can follow it; never under 170, which can set off a
   seizure. The first version also held him still, but its pictures were different sizes and their edges showed in a pile, which he found odd.
   The second was a speed run of all 146, whole: "increasing size, widening, shortening". Sheets of what is in and out are in `upload/flip/` (not in git).
-- **Mosaic**: 496 pictures (148 until 2026-12-31, when he asked for all his Instagram lineups: "grab as many as you can, if not
+- **Mosaic**: 495 pictures (148 until 2026-12-31, when he asked for all his Instagram lineups: "grab as many as you can, if not
   all of them, after they're on there. I might pull some") in `src/assets/lying-down/`, same data file: he asked for all of them on 2026-12-24 ("Add them
   all and I'll cut later"). `wall` is the opening 43, picked and ordered by hand; `more` is the rest by year, behind the
   "See all" button, which counts them itself. The three from the Maldives open the page at his ask. Places come from his own Instagram tags
